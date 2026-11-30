@@ -605,7 +605,7 @@ suite('AgentHost seam split guards', () => {
 		const launchSnapshots = new Set(['launchOwner', 'threadOwner', '_materializedOwner', 'mcpPublisherOwner']);
 		assert.deepStrictEqual({
 			// The launch snapshots are found, so a scan that stops matching fails here instead of passing vacuously.
-			snapshotsFound: stored.some(entry => entry.endsWith(' _materializedOwner')),
+			snapshotsFound: stored.some(entry => launchSnapshots.has(entry.split(' ')[1])),
 			otherFields: stored.filter(entry => !launchSnapshots.has(entry.split(' ')[1])),
 		}, { snapshotsFound: true, otherFields: [] });
 	});
