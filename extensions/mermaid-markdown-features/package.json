@@ -279,7 +279,8 @@
     "mermaid": "^11.16.1"
   },
   "overrides": {
-    "lodash-es": "4.18.1"
+    "lodash-es": "4.18.1",
+    "katex": "^0.18.2"
   },
   "allowScripts": {
     "fsevents@2.3.3": true
