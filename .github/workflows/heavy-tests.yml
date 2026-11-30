@@ -1,0 +1,120 @@
+name: Heavy tests
+
+# The runner pass of the tiered testing rule (docs/rules/55-tiered-testing.md), on GitHub-hosted
+# ubuntu runners. Started by hand only, once per PR when it is ready, never per commit:
+#   node build/klawly/test-tier.ts --dispatch
+# Test lists left empty are picked from the ref against main by build/klawly/test-tier.ts.
+# Tier 3 runs the full node and Electron suites. The inputs match what --dispatch sends;
+# `os` is accepted for that and ignored (this workflow always runs on ubuntu-latest).
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or commit to test (for a PR, its head branch)
+        required: true
+      tier:
+        description: Test tier (node build/klawly/test-tier.ts picks it)
+        type: choice
+        options: ['1', '2', '3']
+        default: '1'
+      electron-tests:
+        description: Electron test files (scripts/test.sh --run), space separated; empty picks them from the diff
+        required: false
+        default: ''
+      node-tests:
+        description: Node test files (npm run test-node -- --run), space separated; empty picks them from the diff
+        required: false
+        default: ''
+      typecheck:
+        description: Run npm run typecheck-client
+        type: boolean
+        default: true
+      os:
+        description: Ignored; kept so test-tier.ts --dispatch works
+        type: choice
+        options: [any, Windows, macOS]
+        default: any
+
+permissions:
+  contents: read
+
+# Per ref, so a new run replaces the branch's queued or running one.
+concurrency:
+  group: heavy-tests-${{ inputs.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tier ${{ inputs.tier }} ${{ inputs.ref }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: System libraries
+        run: sudo apt-get update && sudo apt-get install -y xvfb libxkbfile-dev libx11-dev libx11-xcb-dev libsecret-1-dev libkrb5-dev libgtk-3-0t64 libgbm1 libnss3 libasound2t64
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+          ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+
+      - name: Pick tests
+        id: plan
+        env:
+          TIER: ${{ inputs.tier }}
+          NODE_TESTS: ${{ inputs.node-tests }}
+          ELECTRON_TESTS: ${{ inputs.electron-tests }}
+        run: |
+          if [ "$TIER" = 3 ]; then
+            echo "Tier 3: the full suites."
+          elif [ -n "${NODE_TESTS// }" ] || [ -n "${ELECTRON_TESTS// }" ]; then
+            echo "node-tests=$NODE_TESTS" >> "$GITHUB_OUTPUT"
+            echo "electron-tests=$ELECTRON_TESTS" >> "$GITHUB_OUTPUT"
+          else
+            git fetch --no-tags --filter=blob:none origin +refs/heads/main:refs/remotes/origin/main
+            REQUESTED_TIER="$TIER" node build/klawly/test-tier.ts --base origin/main --head HEAD --github-output
+          fi
+
+      - name: Typecheck
+        if: inputs.typecheck
+        run: npm run typecheck-client
+
+      - name: Transpile
+        run: npm run transpile-client
+
+      - name: Node tests
+        if: inputs.tier == '3' || steps.plan.outputs.node-tests != ''
+        env:
+          FILES: ${{ steps.plan.outputs.node-tests }}
+        run: |
+          args=()
+          for f in $FILES; do
+            [[ "$f" =~ ^[A-Za-z0-9_./-]+\.ts$ ]] || { echo "::error::Not a test file path: $f"; exit 1; }
+            args+=(--run "$f")
+          done
+          npm run test-node -- "${args[@]}"
+
+      - name: Electron tests
+        if: inputs.tier == '3' || steps.plan.outputs.electron-tests != ''
+        env:
+          FILES: ${{ steps.plan.outputs.electron-tests }}
+        run: |
+          args=()
+          for f in $FILES; do
+            [[ "$f" =~ ^[A-Za-z0-9_./-]+\.ts$ ]] || { echo "::error::Not a test file path: $f"; exit 1; }
+            args+=(--run "$f")
+          done
+          xvfb-run -a ./scripts/test.sh "${args[@]}"
