@@ -69,6 +69,11 @@ suite('Objects', () => {
 		assert.strictEqual(foo.bar[2], 3);
 	});
 
+	test('mixin - ignores prototype pollution keys', function () {
+		objects.mixin({}, JSON.parse('{"__proto__":{"polluted":true},"constructor":{"prototype":{"polluted":true}}}'));
+		assert.strictEqual(({} as any).polluted, undefined);
+	});
+
 	test('mixin - no overwrite', function () {
 		const foo: any = {
 			bar: '123'
