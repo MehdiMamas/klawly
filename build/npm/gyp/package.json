@@ -1,4 +1,7 @@
 {
+  "overrides": {
+    "minimatch": "^11.0.1"
+  },
   "name": "klawly-dev-build",
   "version": "1.0.0",
   "private": true,

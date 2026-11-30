@@ -1,4 +1,7 @@
 {
+  "overrides": {
+    "katex": "^0.18.2"
+  },
   "name": "markdown-math",
   "displayName": "%displayName%",
   "description": "%description%",

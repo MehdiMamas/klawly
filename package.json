@@ -157,7 +157,7 @@
     "http-proxy-agent": "^7.0.0",
     "https-proxy-agent": "^7.0.2",
     "jschardet": "3.1.4",
-    "katex": "^0.16.22",
+    "katex": "^0.18.2",
     "kerberos": "2.1.1",
     "libsodium-wrappers": "^0.8.4",
     "minimist": "^1.2.8",
@@ -290,7 +290,29 @@
     },
     "koffi": "3.2.1",
     "serialize-javascript": "^7.0.3",
-    "yauzl": "^3.3.1"
+    "yauzl": "^3.3.1",
+    "decode-uri-component": "^0.5.1",
+    "@ts-morph/common": {
+      "minimatch": "^11.0.1"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.1"
+    },
+    "@vscode/l10n-dev": {
+      "minimatch": "^11.0.1"
+    },
+    "@vscode/test-cli": {
+      "minimatch": "^11.0.1"
+    },
+    "eslint": {
+      "minimatch": "^11.0.1"
+    },
+    "vite-plugin-istanbul": {
+      "minimatch": "^11.0.1"
+    },
+    "@github/copilot-sdk": {
+      "zod": "^4.6.6"
+    }
   },
   "repository": {
     "type": "git",
