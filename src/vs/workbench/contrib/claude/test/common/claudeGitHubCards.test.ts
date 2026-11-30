@@ -31,6 +31,7 @@ suite('Claude GitHub cards', () => {
 			describe(issue, { status: 'loaded', details: { kind: 'issue', title: 'Crash', body: '', state: 'closed', notPlanned: true, author: 'octo' } }),
 			describe(pullRequest, { status: 'loading' }),
 			describe(pullRequest, { status: 'signIn' }),
+			describe(issue, { status: 'signIn' }),
 			describe(pullRequest, { status: 'unavailable' }),
 		], [
 			['Fix the cache', 'open', 'Open', 'Checks failed', 'fix/cache → main', 'by octo', undefined],
@@ -40,7 +41,8 @@ suite('Claude GitHub cards', () => {
 			['Fix the cache', 'closed', 'Closed', undefined, 'fix/cache → main', 'by octo', undefined],
 			['Crash', 'notPlanned', 'Not planned', undefined, undefined, 'by octo', undefined],
 			[undefined, undefined, undefined, undefined, undefined, undefined, 'Loading...'],
-			[undefined, undefined, undefined, undefined, undefined, undefined, 'Klawly needs access to this repository to show the pull request'],
+			[undefined, undefined, undefined, undefined, undefined, undefined, 'Sign in to GitHub to see this. It is separate from your Claude account.'],
+			[undefined, undefined, undefined, undefined, undefined, undefined, 'Sign in to GitHub to see this. It is separate from your Claude account.'],
 			[undefined, undefined, undefined, undefined, undefined, undefined, undefined],
 		]);
 	});

@@ -425,7 +425,7 @@ class DeviceCodeFlow implements IFlow {
 			l10n.t({ message: 'Your Code: {0}', args: [json.user_code], comment: ['The {0} will be a code, e.g. 123-456'] }),
 			{
 				modal: true,
-				detail: l10n.t('To finish authenticating, navigate to GitHub and paste in the above one-time code.')
+				detail: l10n.t('Click Copy & Continue, then paste the code on the GitHub page that opens and approve Klawly. There is no token to create.')
 			}, button);
 
 		if (modalResult !== button) {

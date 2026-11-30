@@ -335,7 +335,7 @@ registerAction2(class extends Action2 {
 		const state = reviewers.get(session.id, pullRequest);
 		if (state.status === 'needsAccess') {
 			notifications.prompt(Severity.Info, localize('claudeSuggestReviewersNeedsAccess', "Klawly needs access to this repository to suggest reviewers."), [{
-				label: localize('claudeSuggestReviewersSignIn', "Sign In with Repository Access"),
+				label: localize('claudeSuggestReviewersSignIn', "Sign In to GitHub"),
 				run: () => reviewers.signIn(session.id, pullRequest),
 			}]);
 		} else if (state.status === 'unavailable') {
