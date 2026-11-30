@@ -75,6 +75,16 @@ export interface SentPromptRecord {
 	readonly images?: readonly SentImage[];
 	/** The other chips attached to the turn (files, folders, symbols, terminals), which its message shows (issue 759). */
 	readonly chips?: readonly SentChip[];
+	/** The pasted texts the message shows as pills; the bubble opens them (issue 1623). */
+	readonly pastes?: readonly SentPaste[];
+}
+
+/** A paste a turn was sent with: the pill's label and the text it stands for, clipped to the attachment limit (issue 1623). */
+export interface SentPaste {
+	readonly label: string;
+	readonly text: string;
+	readonly lineCount: number;
+	readonly clipped: boolean;
 }
 
 /** A chip a turn was sent with, as its message shows it: the kind picks the icon (issue 759). */
@@ -117,6 +127,17 @@ export function sentChips(attachments: readonly ContextAttachment[] | undefined)
 export function sentImages(attachments: readonly ContextAttachment[] | undefined): SentImage[] | undefined {
 	const images = (attachments ?? []).flatMap(attachment => attachment.kind === 'image' ? [{ uri: attachment.localUri, ...(attachment.name ? { name: attachment.name } : {}) }] : []);
 	return images.length ? images : undefined;
+}
+
+/** The labeled pasted texts of a turn, for its message to open (issue 1623). */
+export function sentPastes(attachments: readonly ContextAttachment[] | undefined): SentPaste[] | undefined {
+	const pastes: SentPaste[] = [];
+	for (const attachment of attachments ?? []) {
+		if (attachment.kind === 'pasted-text' && attachment.label) {
+			pastes.push({ label: attachment.label, text: attachment.text.slice(0, CLAUDE_ATTACHMENT_CHAR_LIMIT), lineCount: attachment.lineCount, clipped: attachment.text.length > CLAUDE_ATTACHMENT_CHAR_LIMIT });
+		}
+	}
+	return pastes.length ? pastes : undefined;
 }
 
 export interface ActionCatalog {
