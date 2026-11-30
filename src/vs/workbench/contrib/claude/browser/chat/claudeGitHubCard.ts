@@ -153,7 +153,7 @@ export function renderGitHubCard(parent: HTMLElement, reference: ClaudeGitHubRef
 			const button = append(parent, $<HTMLButtonElement>('button.claude-github-card-signin'));
 			button.type = 'button';
 			append(button, $(ThemeIcon.asCSSSelector(Codicon.signIn)));
-			append(button, $('span')).textContent = localize('claudeGitHubSignInRepository', "Sign In with Repository Access");
+			append(button, $('span')).textContent = localize('claudeGitHubSignInRepository', "Sign In to GitHub");
 			signIn.add({ dispose: () => button.remove() });
 			signIn.add(addDisposableListener(button, EventType.CLICK, event => {
 				event.preventDefault();
@@ -224,7 +224,7 @@ export function renderGitHubCard(parent: HTMLElement, reference: ClaudeGitHubRef
 					const signInButton = append(panel, $<HTMLButtonElement>('button.claude-github-card-signin.claude-github-card-reviewers'));
 					signInButton.type = 'button';
 					append(signInButton, $(ThemeIcon.asCSSSelector(Codicon.signIn)));
-					append(signInButton, $('span')).textContent = localize('claudeGitHubReviewersSignIn', "Sign In with Repository Access");
+					append(signInButton, $('span')).textContent = localize('claudeGitHubReviewersSignIn', "Sign In to GitHub");
 					suggest.add(addDisposableListener(signInButton, EventType.CLICK, event => {
 						event.preventDefault();
 						event.stopPropagation();
