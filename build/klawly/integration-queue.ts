@@ -39,7 +39,7 @@ function main(): void {
 	const args = process.argv.slice(2);
 	const arg = (name: string, fallback: string) => args.includes(name) ? args[args.indexOf(name) + 1] : fallback;
 	const label = arg('--label', 'ready-batch');
-	const repo = arg('--repo', 'MehdiMamas/klawly-ide');
+	const repo = arg('--repo', 'MehdiMamas/klawly');
 	const push = !args.includes('--no-push');
 	const root = git(process.cwd(), 'rev-parse', '--show-toplevel');
 	const dir = path.join(root, '.worktrees', 'integration-queue-tmp');

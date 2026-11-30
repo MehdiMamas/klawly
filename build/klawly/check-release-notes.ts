@@ -8,7 +8,7 @@
 //
 // Usage: node build/klawly/check-release-notes.ts <tag>     reads the notes of that GitHub release
 //        node build/klawly/check-release-notes.ts --file <notes.md>
-// Env (tag form): GH_TOKEN or GITHUB_TOKEN, GITHUB_REPOSITORY (default MehdiMamas/klawly-ide).
+// Env (tag form): GH_TOKEN or GITHUB_TOKEN, GITHUB_REPOSITORY (default MehdiMamas/klawly).
 // The Package workflow runs it for every alpha before it packages, so a bad note blocks the publish.
 
 import { readFileSync } from 'fs';
@@ -41,7 +41,7 @@ async function main(): Promise<number> {
 	if (args[0] === '--file' && args[1]) {
 		notes = readFileSync(args[1], 'utf8');
 	} else if (args[0] && !args[0].startsWith('-')) {
-		const repo = process.env.GITHUB_REPOSITORY || 'MehdiMamas/klawly-ide';
+		const repo = process.env.GITHUB_REPOSITORY || 'MehdiMamas/klawly';
 		const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
 		// The tag lookup (releases/tags/<tag>) skips drafts, and a release is a draft until its files are attached,
 		// so the list is read and the tag found in it (as package.yml does).
