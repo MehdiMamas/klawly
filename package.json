@@ -312,6 +312,18 @@
     },
     "@github/copilot-sdk": {
       "zod": "^4.6.6"
+    },
+    "@gulp-sourcemaps/identity-map": {
+      "postcss": "^8.5.23"
+    },
+    "micromatch": {
+      "braces": "^3.0.3"
+    },
+    "@microsoft/dev-tunnels-connections": {
+      "uuid": "^11.1.1"
+    },
+    "chokidar@2.1.8": {
+      "braces": "^3.0.3"
     }
   },
   "repository": {
