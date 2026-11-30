@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { URI } from '../../../../base/common/uri.js';
 import { TodoItem, UsageInfo } from '../../../../platform/claude/common/claudeProtocol.js';
 import { AgentReducerEvent, AgentViewState } from '../../../services/claude/common/claudeAgentState.js';
 
@@ -133,4 +134,39 @@ export function claudeSlashDraftWithText(name: string, text: string, draft: stri
 		return prefill;
 	}
 	return `${prefill}\n${typed}`;
+}
+
+/**
+ * Decides what a drop onto the composer attaches (issue 1621). Only png, jpeg,
+ * gif and webp files count as images, because the image store writes anything
+ * else as `.png`. An image with no path, or a path outside the workspace, is
+ * attached as bytes (`images`, indexes into `files` in drop order) so it never
+ * opens the outside-workspace dialog. Every other file, an image inside the
+ * workspace, and the editor drop data go to `paths` (normalized, de-duplicated,
+ * minus the paths of the byte-attached images). `nothing` is true when the drop
+ * carried files but neither list has anything, so the composer can say so.
+ */
+export function claudeDropPlan(
+	files: readonly { name: string; type: string; path: string | undefined }[],
+	editorPaths: readonly string[],
+	isInsideWorkspace: (path: string) => boolean,
+): { images: number[]; paths: string[]; nothing: boolean } {
+	const normalize = (path: string) => URI.file(path).fsPath;
+	const images: number[] = [];
+	const imagePaths = new Set<string>();
+	const candidates: string[] = editorPaths.map(normalize);
+	files.forEach((file, index) => {
+		const path = file.path ? normalize(file.path) : undefined;
+		const isImage = /^image\/(png|jpeg|gif|webp)$/.test(file.type);
+		if (isImage && (!path || !isInsideWorkspace(path))) {
+			images.push(index);
+			if (path) {
+				imagePaths.add(path);
+			}
+		} else if (path) {
+			candidates.push(path);
+		}
+	});
+	const paths = [...new Set(candidates)].filter(path => !imagePaths.has(path));
+	return { images, paths, nothing: images.length === 0 && paths.length === 0 && files.length > 0 };
 }
