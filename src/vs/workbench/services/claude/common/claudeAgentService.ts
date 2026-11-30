@@ -13,7 +13,7 @@ import { localize } from '../../../../nls.js';
 import { generateUuid } from '../../../../base/common/uuid.js';
 import { CLAUDE_CHAT_REFERENCE_SUMMARY_DEFAULT, ChatReferenceInput, forkSessionSeed } from '../../../../platform/claude/common/claudeChatReference.js';
 import { ClaudeLimitPolicy } from '../../../../platform/claude/common/claudeLimitPolicy.js';
-import { rankContextCandidate, SentPromptRecord, sentChips, sentImages } from '../../../../platform/claude/common/claudePrompt.js';
+import { rankContextCandidate, SentPromptRecord, sentChips, sentImages, sentPastes } from '../../../../platform/claude/common/claudePrompt.js';
 import { ClaudeAutoModelPick, ClaudeAutoModelClassification, CLAUDE_MODELS_AUTO_SETTING, estimateClaudeAutoComplexity, pickClaudeAutoModel, readClaudeAutoOn } from '../../../../platform/claude/common/claudeAutoModel.js';
 import { ChatReferenceFileSpec, JsonlSessionStore } from '../../../../platform/claude/common/claudeSessionStore.js';
 import { IFileService } from '../../../../platform/files/common/files.js';
@@ -1535,6 +1535,7 @@ export class ClaudeAgentService extends Disposable implements IClaudeAgentServic
 		const modelOverride = explicitModel || (routable || this._delegateHandler ? undefined : this._autoModel.get(sessionId)?.last?.modelId);
 		const images = sentImages(options?.attachments);
 		const chips = sentChips(options?.attachments);
+		const pastes = sentPastes(options?.attachments);
 		const sent: SentPromptRecord = {
 			compiled: prompt,
 			resolution: options?.resolution,
@@ -1543,6 +1544,7 @@ export class ClaudeAgentService extends Disposable implements IClaudeAgentServic
 			additionalDirectories: this.directoriesForTurn(session).slice(),
 			...(images ? { images } : {}),
 			...(chips ? { chips } : {}),
+			...(pastes ? { pastes } : {}),
 		};
 		this.fireSessionChange('context');
 		// A message of images alone shows its images, not the compiled prompt that carries them (issue 744).
