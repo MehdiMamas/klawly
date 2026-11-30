@@ -67,5 +67,12 @@
 		"postinstall": "tsx script/postinstall.js",
 		"test": "vitest run",
 		"test:watch": "vitest"
+	},
+	"overrides": {
+		"@vitest/mocker": "^4.1.12",
+		"vite": "^8.1.6",
+		"glob": {
+			"minimatch": "^11.0.1"
+		}
 	}
 }
