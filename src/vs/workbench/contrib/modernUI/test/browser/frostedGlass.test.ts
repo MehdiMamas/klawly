@@ -394,8 +394,8 @@ suite('Frosted glass styles', () => {
 			holderRadius: targetWindow.getComputedStyle(menubarMenuContainer).borderRadius,
 			glassRadius: targetWindow.getComputedStyle(menubarMenuContainer, '::before').borderRadius,
 		}, {
-			holderRadius: '8px',
-			glassRadius: '8px',
+			holderRadius: '12px',
+			glassRadius: '12px',
 		});
 	});
 

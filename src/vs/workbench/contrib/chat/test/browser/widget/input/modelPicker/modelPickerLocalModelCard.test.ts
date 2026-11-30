@@ -121,7 +121,7 @@ suite('LocalModelCard', () => {
 					'Download size: 56.7 GB. Free space needed during setup: 57.2 GB.',
 					'Source: Azure ML registry. License: MIT.',
 					'Stored in ~/.copilot/azureml-models and shared with other Copilot apps.',
-					'Loading Example Flash 1.0 needs llama.cpp, which VS Code doesn\'t install. You can get it while the model downloads.',
+					'Loading Example Flash 1.0 needs llama.cpp, which Klawly doesn\'t install. You can get it while the model downloads.',
 					'You can keep using Copilot while it downloads.',
 					'View the MIT license',
 				],

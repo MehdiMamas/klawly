@@ -44,7 +44,7 @@ suite('LocalModelSetupFlow', () => {
 			});
 		});
 
-		test('no llama.cpp and nothing on the device: Download says loading needs llama.cpp, which VS Code doesn\'t install; it says nothing about Auto or local model safety', () => {
+		test('no llama.cpp and nothing on the device: Download says loading needs llama.cpp, which Klawly doesn\'t install; it says nothing about Auto or local model safety', () => {
 			assert.deepStrictEqual(consentOf(createStatus([offeredFamily], { useInAuto: false }), offeredFamily), {
 				kind: 'consent',
 				title: 'Download',
@@ -52,7 +52,7 @@ suite('LocalModelSetupFlow', () => {
 					'Download size: 56.7 GB. Free space needed during setup: 57.2 GB on C:.',
 					'Source: Azure ML registry. License: MIT.',
 					'Stored in ~/.copilot/azureml-models and shared with other Copilot apps.',
-					'Loading Example Flash 1.0 needs llama.cpp, which VS Code doesn\'t install. You can get it while the model downloads.',
+					'Loading Example Flash 1.0 needs llama.cpp, which Klawly doesn\'t install. You can get it while the model downloads.',
 					KEEP_WORKING,
 				],
 				license: { name: 'MIT', url: 'https://example.com/license' },
@@ -63,7 +63,7 @@ suite('LocalModelSetupFlow', () => {
 
 		test('no llama.cpp, model files on the device: Set Up says loading needs llama.cpp', () => {
 			const family: ILocalModelFamilyV1 = { ...offeredFamily, entry: { modelFilesPresent: true } };
-			assert.deepStrictEqual(consentOf(createStatus([family]), family).details, ['Uses Example Flash 1.0, which is already on this device.', 'Loading Example Flash 1.0 needs llama.cpp, which VS Code doesn\'t install.']);
+			assert.deepStrictEqual(consentOf(createStatus([family]), family).details, ['Uses Example Flash 1.0, which is already on this device.', 'Loading Example Flash 1.0 needs llama.cpp, which Klawly doesn\'t install.']);
 		});
 
 		test('the download can\'t start without enough disk space (no button)', () => {

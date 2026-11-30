@@ -238,7 +238,7 @@ suite('QuickInput', () => { // https://github.com/microsoft/vscode/issues/147543
 			headerHeight: header.getBoundingClientRect().height,
 			dividers: fixture.querySelectorAll('.quick-input-list-separator-empty').length,
 			active: picker.activeItems.map(item => item.label),
-		}, { inline: 'Inline section', headerHeight: 30, dividers: 0, active: ['Second item'] });
+		}, { inline: '', headerHeight: 24, dividers: 0, active: ['Second item'] });
 	});
 
 	test('previous section targets visible matches instead of hidden first children', async () => {
@@ -367,7 +367,7 @@ suite('QuickInput', () => { // https://github.com/microsoft/vscode/issues/147543
 			states.push({
 				query,
 				active: picker.activeItems.map(item => item.label),
-				sections: Array.from(fixture.querySelectorAll<HTMLElement>('.quick-input-list-separator'))
+				sections: Array.from(fixture.querySelectorAll<HTMLElement>('.quick-input-list-separator-as-item'))
 					.filter(element => element.style.display !== 'none')
 					.map(element => element.textContent),
 			});

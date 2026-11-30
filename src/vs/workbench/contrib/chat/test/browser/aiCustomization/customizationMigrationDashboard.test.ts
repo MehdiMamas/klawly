@@ -319,7 +319,7 @@ suite('CustomizationMigrationDashboard', () => {
 				'Migrate eligible MCP servers (Workspace)',
 				'Migrate plugin marketplaces to Copilot settings (User)',
 				'Migrate user data customizations to the active harness (User)',
-				'Migrate customizations from VS Code-configured locations (Workspace)',
+				'Migrate customizations from Klawly-configured locations (Workspace)',
 			],
 			initialFocus: 'Migrate...: Convert Prompt to Skills (Workspace)',
 			focus: 'Change destination for user prompt migrations',

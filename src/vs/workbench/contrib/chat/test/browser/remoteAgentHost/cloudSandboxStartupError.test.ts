@@ -60,7 +60,7 @@ suite('CloudSandboxStartupError', () => {
 	test('distinguishes a connection failure after cloud setup started', () => {
 		const failure = new CloudSandboxStartupError(new CloudSandboxRequestError(404, 'private'), 'connection', commandService);
 		assert.deepStrictEqual(failure.detailsCommand.command.arguments, [
-			'Cloud setup started, but VS Code couldn\'t connect. GitHub couldn\'t find or allow access to a required resource.',
+			'Cloud setup started, but Klawly couldn\'t connect. GitHub couldn\'t find or allow access to a required resource.',
 			'Step: Connect to cloud session\nHTTP status: 404',
 		]);
 	});

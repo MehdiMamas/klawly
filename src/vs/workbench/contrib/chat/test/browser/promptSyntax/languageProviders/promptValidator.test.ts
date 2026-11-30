@@ -592,7 +592,7 @@ suite('PromptValidator', () => {
 			assert.deepStrictEqual(
 				markers.map(m => ({ severity: m.severity, message: m.message, tags: m.tags })),
 				[
-					{ severity: MarkerSeverity.Hint, message: `Attribute 'applyTo' is not supported in VS Code agent files. Supported: agents, argument-hint, description, disable-model-invocation, github, handoffs, hooks, model, name, reasoning-effort, target, tools, user-invocable.`, tags: [MarkerTag.Unnecessary] },
+					{ severity: MarkerSeverity.Hint, message: `Attribute 'applyTo' is not supported in Klawly agent files. Supported: agents, argument-hint, description, disable-model-invocation, github, handoffs, hooks, model, name, reasoning-effort, target, tools, user-invocable.`, tags: [MarkerTag.Unnecessary] },
 				]
 			);
 		});
@@ -1445,11 +1445,11 @@ suite('PromptValidator', () => {
 
 		const mcpServersCases: [name: string, header: string[], expected: string[]][] = [
 			['vscode target agent with mcp-servers and github-tools', ['target: vscode', `tools: ['tool1', 'edit']`], [
-				'Attribute \'mcp-servers\' is ignored when running locally in VS Code.',
+				'Attribute \'mcp-servers\' is ignored when running locally in Klawly.',
 				'Unknown tool \'edit\' will be ignored.',
 			]],
 			['undefined target with mcp-servers and github-tools', [`tools: ['tool1', 'shell']`], [
-				'Attribute \'mcp-servers\' is ignored when running locally in VS Code.',
+				'Attribute \'mcp-servers\' is ignored when running locally in Klawly.',
 			]],
 		];
 		for (const [name, header, expected] of mcpServersCases) {
@@ -2837,7 +2837,7 @@ suite('PromptValidator', () => {
 			assert.strictEqual(markers.length, 1);
 			assert.strictEqual(markers[0].severity, MarkerSeverity.Hint);
 			assert.deepStrictEqual(markers[0].tags, [MarkerTag.Unnecessary]);
-			assert.ok(markers[0].message.includes(`Attribute 'applyTo' is not supported in rules files by VS Code agents.`));
+			assert.ok(markers[0].message.includes(`Attribute 'applyTo' is not supported in rules files by Klawly agents.`));
 		});
 
 		test('claude rules with multiple validation errors', async () => {

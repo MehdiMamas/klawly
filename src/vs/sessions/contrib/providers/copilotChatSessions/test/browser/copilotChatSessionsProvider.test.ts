@@ -1823,7 +1823,7 @@ suite('CopilotChatSessionsProvider', () => {
 		}));
 		applications.push(session.application.get());
 		assert.deepStrictEqual({ applications, external: session.isExternal?.get() }, {
-			applications: [{ id: 'slack', label: 'Slack' }, { id: 'vscode', label: 'VS Code' }],
+			applications: [{ id: 'slack', label: 'Slack' }, { id: 'vscode', label: 'Klawly' }],
 			external: false,
 		});
 	});

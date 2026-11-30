@@ -195,7 +195,7 @@ suite('AgentCustomizationItemProvider', () => {
 		));
 		provider.setDraftCustomAgents(observableValue<readonly AgentCustomization[]>('draft', [agents[0]]));
 		const result = await provider.provideCustomAgents(URI.parse('other-session:/opaque'), CancellationToken.None);
-		assert.deepStrictEqual(result.map(agent => agent.source.label), ['VS Code', 'Agent Host']);
+		assert.deepStrictEqual(result.map(agent => agent.source.label), ['Klawly', 'Agent Host']);
 	});
 
 	test('retains agents and logs failures when optional extension label discovery fails', async () => {
@@ -296,7 +296,7 @@ suite('AgentCustomizationItemProvider', () => {
 			));
 			const result = await provider.provideCustomAgents(URI.parse('other-session:/opaque'), CancellationToken.None);
 			assert.deepStrictEqual(result.map(agent => ({ id: agent.id, source: agent.source.label })), [
-				{ id: createAgentHostResourceUriMapper('remote').fromAgentHost(URI.parse(agents[0].uri)).toString(), source: 'VS Code' },
+				{ id: createAgentHostResourceUriMapper('remote').fromAgentHost(URI.parse(agents[0].uri)).toString(), source: 'Klawly' },
 			]);
 		});
 	}
@@ -315,7 +315,7 @@ suite('AgentCustomizationItemProvider', () => {
 			{ type: CustomizationType.Plugin, id: 'bundle', uri: `${SYNCED_CUSTOMIZATION_SCHEME}:/bundle`, name: 'VS Code Synced Data' },
 		]));
 		const agents = await provider.provideCustomAgents(URI.parse('agent-host-copilotcli:/draft'), CancellationToken.None);
-		assert.deepStrictEqual(agents.map(agent => agent.source.label), ['Plugin: review-tools', 'VS Code']);
+		assert.deepStrictEqual(agents.map(agent => agent.source.label), ['Plugin: review-tools', 'Klawly']);
 	});
 
 	test('labels agent origins using their declared containers rather than backend URI conventions', async () => {
@@ -339,7 +339,7 @@ suite('AgentCustomizationItemProvider', () => {
 		));
 		const result = await provider.provideCustomAgents(URI.parse('remote-agent-host-test-copilot:/session'), CancellationToken.None);
 		assert.deepStrictEqual(result.map(agent => ({ id: agent.id, name: agent.name, source: agent.source.label })), [
-			{ id: createAgentHostResourceUriMapper('remote').fromAgentHost(URI.parse(agents[0].uri)).toString(), name: 'Reviewer', source: 'VS Code' },
+			{ id: createAgentHostResourceUriMapper('remote').fromAgentHost(URI.parse(agents[0].uri)).toString(), name: 'Reviewer', source: 'Klawly' },
 			{ id: createAgentHostResourceUriMapper('remote').fromAgentHost(URI.parse(agents[1].uri)).toString(), name: 'Reviewer', source: 'Plugin: review-tools' },
 		]);
 	});
@@ -414,7 +414,7 @@ suite('AgentCustomizationItemProvider', () => {
 		));
 		const result = await provider.provideCustomAgents(URI.parse('agent-host-copilotcli:/session'), CancellationToken.None);
 		assert.deepStrictEqual(result.map(agent => agent.source.label), [
-			'VS Code (/extensions/first/\u2026)', 'VS Code (/extensions/second/\u2026)',
+			'Klawly (/extensions/first/\u2026)', 'Klawly (/extensions/second/\u2026)',
 		]);
 	});
 

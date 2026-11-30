@@ -280,7 +280,7 @@ suite('Workbench - RunTestTool', () => {
 			const result = await invoke({});
 			assert.deepStrictEqual({
 				error: !!result.toolResultError,
-				noTests: resultText(result).includes('No tests are available to run through VS Code\'s test extensions'),
+				noTests: resultText(result).includes('No tests are available to run through Klawly\'s test extensions'),
 				unavailable: resultText(result).includes('discovery is unavailable'),
 				noRun: resultText(result).includes('No tests were run'),
 				passing: resultText(result).includes('<summary'),
@@ -299,7 +299,7 @@ suite('Workbench - RunTestTool', () => {
 				const result = await invoke({});
 				assert.deepStrictEqual({
 					error: !!result.toolResultError,
-					noTests: resultText(result).includes('No tests are available to run through VS Code\'s test extensions'),
+					noTests: resultText(result).includes('No tests are available to run through Klawly\'s test extensions'),
 					noRun: resultText(result).includes('No tests were run'),
 					limitedDiscovery: resultText(result).includes('This does not establish that the workspace contains no tests'),
 					conditionalFallback: resultText(result).includes('configured test command if one is defined'),

@@ -333,7 +333,7 @@ suite('exportAgentHostDebugLogs progress', () => {
 				successNotifications: context.notifications.filter(notification => notification.actions?.primary?.length).length,
 			}, {
 				savedClientOnly: true,
-				warnings: unsupported ? [] : ['Only VS Code logs were exported. Agent Host logs could not be collected: Host collection unavailable'],
+				warnings: unsupported ? [] : ['Only Klawly logs were exported. Agent Host logs could not be collected: Host collection unavailable'],
 				successNotifications: 1,
 			});
 		});

@@ -2253,8 +2253,8 @@ suite('AgentHostAutomationStore', () => {
 				} else {
 					// Saving replaces every trigger, so anything the editor cannot faithfully rewrite must stay read-only.
 					const automation = store.getAutomation(id)!;
-					await assert.rejects(store.updateAutomation(id, { name: 'Renamed' }), /cannot be edited in VS Code/);
-					await assert.rejects(store.updateAutomationIfUnchanged(id, { enabled: false }, automation), /cannot be edited in VS Code/);
+					await assert.rejects(store.updateAutomation(id, { name: 'Renamed' }), /cannot be edited in Klawly/);
+					await assert.rejects(store.updateAutomationIfUnchanged(id, { enabled: false }, automation), /cannot be edited in Klawly/);
 					assert.deepStrictEqual({
 						schedule: automation.schedule, canUpdate: store.canUpdateAutomation(id),
 						dispatched: connection.dispatched, automation: store.getAutomation(id),

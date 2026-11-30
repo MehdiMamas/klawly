@@ -40,6 +40,10 @@ import { issueReporterAvifFixture, issueReporterGifFixture, issueReporterImageFi
 
 suite('IssueFormService', () => {
 	const store = ensureNoDisposablesAreLeakedInTestSuite();
+	// Klawly: the product report URL is a private repo; these tests cover upstream's public-product destination logic, so they run against it (UPSTREAM.md, 1.145 tests).
+	const productIssueUrl = product.reportIssueUrl;
+	setup(() => Object.assign(product, { reportIssueUrl: 'https://github.com/microsoft/vscode/issues/new' }));
+	teardown(() => Object.assign(product, { reportIssueUrl: productIssueUrl }));
 	teardown(() => restore());
 
 	function capturedScreenshot(screenshot: IIssueReporterScreenshot, id = 'screenshot'): IssueReporterAttachment {
