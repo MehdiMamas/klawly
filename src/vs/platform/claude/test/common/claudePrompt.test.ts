@@ -8,7 +8,7 @@ import { URI } from '../../../../base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../base/test/common/utils.js';
 import { ContextAttachment } from '../../common/claudeContext.js';
 import { formatLineAlignedDiff, resolveContextEnvelope, sliceRange } from '../../common/claudeContextResolve.js';
-import { actionAvailable, actionNeedsEditorSelection, actionRequestText, actionTurnLabel, compilePrompt, compileSubmission, decidePaste, decideWorkspaceDrop, escapeAttr, formatSentPrompt, pinnedCommandResolution, rankContextCandidate, resolveAgentAction, selectionIsStale, sentImages, symbolChipRange } from '../../common/claudePrompt.js';
+import { CLAUDE_ATTACHMENT_CHAR_LIMIT, actionAvailable, actionNeedsEditorSelection, actionRequestText, actionTurnLabel, compilePrompt, compileSubmission, decidePaste, decideWorkspaceDrop, escapeAttr, formatSentPrompt, pinnedCommandResolution, rankContextCandidate, resolveAgentAction, selectionIsStale, sentImages, sentPastes, symbolChipRange } from '../../common/claudePrompt.js';
 
 suite('Claude prompt compiler', () => {
 	ensureNoDisposablesAreLeakedInTestSuite();
@@ -214,6 +214,29 @@ suite('Claude prompt compiler', () => {
 			paths: [URI.parse('file:///repo/shots/cart.png').fsPath, URI.parse('file:///repo/shots/menu.png').fsPath],
 			sent: [{ uri: 'file:///repo/shots/cart.png', name: 'Pasted image' }, { uri: 'file:///repo/shots/menu.png' }],
 			none: undefined,
+		});
+	});
+
+	test('sentPastes keeps the labeled pastes, skips unlabeled ones, and clips at the limit (issue 1623)', () => {
+		const long = 'x'.repeat(CLAUDE_ATTACHMENT_CHAR_LIMIT + 5);
+		const paste = (id: string, text: string, label?: string): ContextAttachment => ({ kind: 'pasted-text', id, text, lineCount: 3, ...(label ? { label } : {}) });
+		const clipped = sentPastes([paste('a', long, 'Pasted text #1 +3 lines')]);
+		assert.deepStrictEqual({
+			happy: sentPastes([paste('a', 'one\ntwo\nthree', 'Pasted text #1 +3 lines'), { kind: 'file', uri: 'file:///repo/a.ts' }]),
+			unlabeled: sentPastes([paste('a', 'diff')]),
+			none: sentPastes([{ kind: 'file', uri: 'file:///repo/a.ts' }]),
+			missing: sentPastes(undefined),
+			clippedLength: clipped?.[0].text.length,
+			clipped: clipped?.[0].clipped,
+			exact: sentPastes([paste('a', 'x'.repeat(CLAUDE_ATTACHMENT_CHAR_LIMIT), 'p')])?.[0].clipped,
+		}, {
+			happy: [{ label: 'Pasted text #1 +3 lines', text: 'one\ntwo\nthree', lineCount: 3, clipped: false }],
+			unlabeled: undefined,
+			none: undefined,
+			missing: undefined,
+			clippedLength: CLAUDE_ATTACHMENT_CHAR_LIMIT,
+			clipped: true,
+			exact: false,
 		});
 	});
 

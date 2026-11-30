@@ -1408,6 +1408,10 @@ code, kbd, pre { font-family: var(--k-font-mono); }
 .k-prompt-images { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .k-prompt-image { display: inline-flex; border-radius: var(--k-radius-md); overflow: hidden; cursor: pointer; }
 .k-prompt-image .k-image-thumb { width: 96px; height: 64px; border-radius: 0; }
+/* DL-74: a pasted text a message carried is a collapsed chip row that opens its text (issue 1623). */
+.k-prompt-pastes { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 8px; }
+.k-prompt-paste { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 4px 0 6px; border-radius: var(--k-radius-sm); background: var(--k-fill-4, rgba(128, 128, 128, 0.12)); font-size: 11px; cursor: pointer; }
+.k-prompt-paste-text { box-sizing: border-box; width: 100%; max-height: 12lh; margin: 0; padding: 6px 8px; border-radius: var(--k-radius-md); background: var(--k-bg-code, rgba(128, 128, 128, 0.1)); font-family: var(--k-font-mono, monospace); font-size: 11px; white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; }
 
 /* Timeline steps */
 .k-step {

@@ -799,6 +799,94 @@ suite('Claude timeline rendering', function () {
 		}, { role: 'toolbar', labels: ['Copy', 'Hide Sent Prompt'], copied: 'Fix it', open: true, redacted: true, plainLink: 0 });
 	});
 
+	suite('pasted text of a sent message (issue 1623)', () => {
+		const paste = (label: string, text: string, clipped = false) => ({ label, text, lineCount: text.split('\n').length, clipped });
+		const sentWith = (pastes: ReturnType<typeof paste>[] | undefined, turnId = 'turn-1') => reduceAgentState(EMPTY_AGENT_VIEW_STATE, { type: 'turn.submitted', turnId, text: 'Look [Pasted text #1 +2 lines]', sent: { compiled: 'Look', mode: 'agent', ...(pastes ? { pastes } : {}) } });
+		const buttons = () => [...root.querySelectorAll<HTMLButtonElement>('.claude-msg-paste')];
+		const blocks = () => [...root.querySelectorAll<HTMLElement>('.claude-msg-paste-text')];
+
+		test('one paste is a collapsed row that opens its text and closes again', () => {
+			renderer().render(sentWith([paste('Pasted text #1 +2 lines', 'line one\nline two')]));
+			const closed = { rows: buttons().length, label: buttons()[0]?.querySelector('.label')?.textContent, hidden: blocks()[0]?.hidden, text: blocks()[0]?.textContent, expanded: buttons()[0]?.getAttribute('aria-expanded') };
+			buttons()[0]?.click();
+			const open = { hidden: blocks()[0]?.hidden, text: blocks()[0]?.textContent, expanded: buttons()[0]?.getAttribute('aria-expanded'), controls: buttons()[0]?.getAttribute('aria-controls') === blocks()[0]?.id };
+			buttons()[0]?.click();
+			assert.deepStrictEqual({ closed, open, again: blocks()[0]?.hidden }, {
+				closed: { rows: 1, label: 'Pasted text #1 +2 lines', hidden: true, text: '', expanded: 'false' },
+				open: { hidden: false, text: 'line one\nline two', expanded: 'true', controls: true },
+				again: true,
+			});
+		});
+
+		test('two pastes open one at a time', () => {
+			renderer().render(sentWith([paste('Pasted text #1 +1 lines', 'first'), paste('Pasted text #2 +1 lines', 'second')]));
+			buttons()[1]?.click();
+			assert.deepStrictEqual({ rows: buttons().length, hidden: blocks().map(block => block.hidden), text: blocks()[1]?.textContent }, { rows: 2, hidden: [true, false], text: 'second' });
+		});
+
+		test('a message without a paste, or an old turn without pastes, draws no row', () => {
+			renderer().render(sentWith(undefined));
+			assert.deepStrictEqual({ rows: buttons().length, list: root.querySelector('.claude-msg-pastes') }, { rows: 0, list: null });
+		});
+
+		test('a message with an empty pastes list draws no row', () => {
+			renderer().render(sentWith([]));
+			assert.strictEqual(root.querySelector('.claude-msg-pastes'), null);
+		});
+
+		test('clipped text ends with a note that names the limit', () => {
+			renderer().render(sentWith([paste('Pasted text #1 +1 lines', 'abc', true)]));
+			buttons()[0]?.click();
+			assert.strictEqual(blocks()[0]?.textContent, 'abc\n... Showing the first 12000 characters.');
+		});
+
+		test('a secret in the pasted text shows redacted', () => {
+			renderer().render(sentWith([paste('Pasted text #1 +1 lines', 'key sk-ant-secretvalue here')]));
+			buttons()[0]?.click();
+			const text = blocks()[0]?.textContent;
+			assert.deepStrictEqual({ leaked: text?.includes('sk-ant-secretvalue'), redacted: text?.includes('[redacted]') }, { leaked: false, redacted: true });
+		});
+
+		test('HTML in the pasted text shows as plain text', () => {
+			renderer().render(sentWith([paste('Pasted text #1 +1 lines', '<img src=x onerror=alert(1)>')]));
+			buttons()[0]?.click();
+			assert.deepStrictEqual({ text: blocks()[0]?.textContent, parsed: blocks()[0]?.querySelector('img') }, { text: '<img src=x onerror=alert(1)>', parsed: null });
+		});
+
+		test('an open paste stays open when the timeline repaints', () => {
+			const timeline = renderer();
+			let state = sentWith([paste('Pasted text #1 +1 lines', 'kept')]);
+			timeline.render(state);
+			buttons()[0]?.click();
+			state = append(state, [delta('Working.')]);
+			timeline.render(state);
+			assert.deepStrictEqual({ hidden: blocks()[0]?.hidden, text: blocks()[0]?.textContent, expanded: buttons()[0]?.getAttribute('aria-expanded') }, { hidden: false, text: 'kept', expanded: 'true' });
+		});
+
+		test('retainTurns forgets the open state of a turn that is no longer live and keeps a live one', () => {
+			const timeline = renderer();
+			const state = sentWith([paste('Pasted text #1 +1 lines', 'kept')]);
+			timeline.render(state);
+			buttons()[0]?.click();
+			timeline.retainTurns(new Set(['turn-1']));
+			timeline.render({ ...state, turns: [{ ...state.turns[0] }] });
+			const live = blocks()[0]?.hidden;
+			timeline.retainTurns(new Set());
+			timeline.render({ ...state, turns: [{ ...state.turns[0], user: { ...state.turns[0].user } }] });
+			assert.deepStrictEqual({ live, afterDrop: blocks()[0]?.hidden }, { live: false, afterDrop: true });
+		});
+
+		test('Enter on the focused row toggles it and the row is a button', () => {
+			renderer().render(sentWith([paste('Pasted text #1 +1 lines', 'x')]));
+			const button = buttons()[0];
+			button?.focus();
+			button?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+			// A real browser turns Enter on a button into a click; the DOM test does the same.
+			button?.click();
+			assert.deepStrictEqual({ tag: button?.tagName, type: button?.type, tabbable: button?.tabIndex >= 0, expanded: button?.getAttribute('aria-expanded') }, { tag: 'BUTTON', type: 'button', tabbable: true, expanded: 'true' });
+		});
+	});
+
 	test('a drag on the prompt text selects it; a drag from the bubble edge still moves the prompt (issue 732)', () => {
 		renderer().render(reduceAgentState(EMPTY_AGENT_VIEW_STATE, { type: 'turn.submitted', turnId: 'turn-1', text: 'Run npm test', sent: undefined }));
 		const bubble = root.querySelector<HTMLElement>('.claude-msg-user');

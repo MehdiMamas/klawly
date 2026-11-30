@@ -55,7 +55,7 @@ import { ClaudeElicitationAnswer } from '../../../../../platform/claude/common/c
 import { formatElapsed, ToolCardModel } from '../../../../services/claude/common/claudeToolCards.js';
 import { ReviewFile, TurnReview } from '../../../../services/claude/common/claudeReview.js';
 import { redactSecrets } from '../../../../services/claude/common/claudeAgentLog.js';
-import { DiagnosticSummary, formatSentPrompt, SentChip, SentImage } from '../../../../../platform/claude/common/claudePrompt.js';
+import { CLAUDE_ATTACHMENT_CHAR_LIMIT, DiagnosticSummary, formatSentPrompt, SentChip, SentImage, SentPaste } from '../../../../../platform/claude/common/claudePrompt.js';
 import { CLAUDE_CHAT_DRAG_MIME, encodeChatDrag } from '../../../../../platform/claude/common/claudeChatReference.js';
 import { ClaudeGitHubReference } from '../../../../../platform/claude/common/claudeProtocol.js';
 import { findFileReferences, parseWorkspacePath, SessionWorkFolders, sessionWorkFolders, WorkspacePathReference } from '../../common/claudeFileReferences.js';
@@ -284,6 +284,8 @@ export class ClaudeTimelineRenderer extends Disposable {
 	private readonly _workOpen = new Map<string, boolean>();
 	/** Turns whose sent prompt is expanded. Kept here so a repaint does not close it. */
 	private readonly _sentOpen = new Set<string>();
+	/** Pasted texts a message shows open, by turn id and paste index (issue 1623). Kept here so a repaint does not close them. */
+	private readonly _pasteOpen = new Map<string, Set<number>>();
 	/** The Show Sent Prompt toggle and its text, per painted turn. */
 	private readonly _sentNodes = new Map<string, { readonly toggle: HTMLElement; readonly detail: HTMLElement }>();
 	private _dragSessionId: string | undefined;
@@ -727,7 +729,7 @@ export class ClaudeTimelineRenderer extends Disposable {
 	 * the turns of a closed session.
 	 */
 	retainTurns(liveTurnIds: ReadonlySet<string>): void {
-		for (const kept of [this._planEdits, this._planEditing, this._planNotes, this._planShown, this._sentOpen, this._hiddenFailures, this._userExpanded, this._workOpen]) {
+		for (const kept of [this._planEdits, this._planEditing, this._planNotes, this._planShown, this._sentOpen, this._pasteOpen, this._hiddenFailures, this._userExpanded, this._workOpen]) {
 			for (const turnId of [...kept.keys()]) {
 				if (!liveTurnIds.has(turnId)) {
 					kept.delete(turnId);
@@ -1033,6 +1035,7 @@ export class ClaudeTimelineRenderer extends Disposable {
 		this.renderPromptText(user, turn.id, handoff ? handoff.body : turn.user.text, store);
 		this.renderSentImages(user, turn.user.sent?.images, store);
 		this.renderSentChips(user, turn.user.sent?.chips);
+		this.renderSentPastes(user, turn.id, turn.user.sent?.pastes, store);
 		const stop = this._callbacks.stop ? this.iconAction(user, store, Codicon.debugStop, localize('claudeStop', "Stop"), () => this._callbacks.stop?.()) : undefined;
 		stop?.classList.add('claude-msg-stop');
 		const restore = this._callbacks.restoreCheckpoint ? this.iconAction(user, store, Codicon.discard, localize('claudeRestoreCheckpointHere', "Restore Checkpoint"), () => this._callbacks.restoreCheckpoint?.(turn.id)) : undefined;
@@ -1260,6 +1263,46 @@ ${key}`);
 			append(chip, $(ThemeIcon.asCSSSelector(sentChipIcon(sentChip.kind))));
 			append(chip, $('span.label')).textContent = sentChip.label;
 		}
+	}
+
+	/** The pasted texts a message was sent with, each a collapsed row that opens its text (issue 1623, DL-74). */
+	private renderSentPastes(user: HTMLElement, turnId: string, pastes: readonly SentPaste[] | undefined, store: DisposableStore): void {
+		if (!pastes?.length) {
+			return;
+		}
+		const list = append(user, $('.claude-msg-pastes'));
+		pastes.forEach((paste, index) => {
+			const button = append(list, $<HTMLButtonElement>('button.claude-msg-paste'));
+			button.type = 'button';
+			const chevron = append(button, $('span'));
+			append(button, $('span.label')).textContent = paste.label;
+			const block = append(list, $<HTMLPreElement>('pre.claude-msg-paste-text'));
+			block.id = `claude-paste-${turnId.replace(/[^A-Za-z0-9_-]/g, '_')}-${index}`;
+			button.setAttribute('aria-controls', block.id);
+			const show = (open: boolean) => {
+				button.setAttribute('aria-expanded', open ? 'true' : 'false');
+				chevron.className = ThemeIcon.asClassName(open ? Codicon.chevronDown : Codicon.chevronRight);
+				block.hidden = !open;
+				if (open) {
+					block.textContent = redactSecrets(paste.text) + (paste.clipped ? '\n' + localize('claudePasteClipped', "... Showing the first {0} characters.", CLAUDE_ATTACHMENT_CHAR_LIMIT) : '');
+				}
+			};
+			show(this._pasteOpen.get(turnId)?.has(index) ?? false);
+			store.add(addDisposableListener(button, EventType.CLICK, () => {
+				const open = !!block.hidden;
+				const opened = this._pasteOpen.get(turnId) ?? new Set<number>();
+				if (open) {
+					opened.add(index);
+					this._pasteOpen.set(turnId, opened);
+				} else {
+					opened.delete(index);
+					if (!opened.size) {
+						this._pasteOpen.delete(turnId);
+					}
+				}
+				show(open);
+			}));
+		});
 	}
 
 	private renderPromptText(user: HTMLElement, turnId: string, text: string, store: DisposableStore): void {
