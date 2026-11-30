@@ -1,24 +1,8 @@
 version: 2
+# Only Klawly's own workflows get version bumps. npm, cargo and docker folders are upstream
+# Code - OSS: their versions arrive with each upstream merge, and bumping them here makes
+# the fork drift and conflict. Security updates for those folders still come as their own PRs.
 updates:
-  - package-ecosystem: npm
-    directories:
-      - "/"
-      - "/build"
-      - "/remote"
-      - "/remote/web"
-      - "/scripts"
-    schedule:
-      interval: weekly
-  - package-ecosystem: cargo
-    directories:
-      - "/cli"
-      - "/build/win32"
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker
-    directory: "/.devcontainer"
-    schedule:
-      interval: weekly
   - package-ecosystem: github-actions
     directories:
       - "/"
