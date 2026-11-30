@@ -21,7 +21,7 @@ import { IContextMenuService, IContextViewService } from '../../../../../platfor
 import { IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';
 import { IDialogService } from '../../../../../platform/dialogs/common/dialogs.js';
 import { IQuickInputService, IQuickPickItem } from '../../../../../platform/quickinput/common/quickInput.js';
-import { extractEditorsDropData } from '../../../../../platform/dnd/browser/dnd.js';
+import { extractEditorsDropData, getPathForFile } from '../../../../../platform/dnd/browser/dnd.js';
 import { IFileService } from '../../../../../platform/files/common/files.js';
 import { IHoverService } from '../../../../../platform/hover/browser/hover.js';
 import { IInstantiationService } from '../../../../../platform/instantiation/common/instantiation.js';
@@ -57,7 +57,7 @@ import { ClaudeAutoStatusActionId, ClaudeAutoStatusInput, ClaudeAutoStatusState,
 import { IStorageService } from '../../../../../platform/storage/common/storage.js';
 import { setClaudeAutoEnabled } from '../../common/claudeAutoSwitch.js';
 import { claudeAutoPickLabel, claudeFastModeDropNotice, claudeModelQualifier, isLongClaudePrompt } from '../../common/claudeModelControls.js';
-import { claudeComposerMeta, ClaudeComposerMeta, claudeContextUsage, claudeRuntimeModel, EMPTY_COMPOSER_META, foldClaudeRuntimeModel, claudeSlashDraftWithText, showClaudeTodos, spliceClaudeMention } from '../../common/claudeComposerState.js';
+import { claudeComposerMeta, claudeDropPlan, ClaudeComposerMeta, claudeContextUsage, claudeRuntimeModel, EMPTY_COMPOSER_META, foldClaudeRuntimeModel, claudeSlashDraftWithText, showClaudeTodos, spliceClaudeMention } from '../../common/claudeComposerState.js';
 import { withClaudeDelegateTemplateSlash } from '../../common/claudeDelegateTemplateSlash.js';
 import { withClaudeVisualize } from '../../common/claudeVisualize.js';
 import { withClaudeCanvas } from '../../common/claudeCanvasSlash.js';
@@ -806,25 +806,25 @@ export class ClaudeComposer extends Disposable {
 			}));
 			return;
 		}
-		const uris: URI[] = [];
+		// The DataTransfer is cleared once this handler yields, so read it all first.
+		const files = Array.from(event.dataTransfer?.files ?? []);
+		const dropped = files.map(file => ({ name: file.name, type: file.type, path: getPathForFile(file) || undefined }));
+		const editorPaths: string[] = [];
 		for (const editor of extractEditorsDropData(event)) {
 			if (editor.resource) {
-				uris.push(editor.resource);
+				editorPaths.push(editor.resource.fsPath);
 			}
 		}
-		const files = event.dataTransfer?.files;
-		if (files) {
-			for (const file of files) {
-				const path = (file as File & { path?: string }).path;
-				if (path) {
-					uris.push(URI.file(path));
-				} else if (file.type.startsWith('image/')) {
-					await this.attachImageFile(file, file.name);
-				}
-			}
+		const plan = claudeDropPlan(dropped, editorPaths, path => isInsideWorkspace(URI.file(path), this._workspace));
+		if (plan.nothing) {
+			this._notifications.info(localize('claudeDropNothing', "Nothing in that drop could be attached. Drop an image or a file from the workspace."));
+			return;
 		}
-		for (const uri of uris) {
-			await this.attachDropped(uri);
+		for (const index of plan.images) {
+			await this.attachImageFile(files[index], files[index].name);
+		}
+		for (const path of plan.paths) {
+			await this.attachDropped(URI.file(path));
 		}
 	}
 
