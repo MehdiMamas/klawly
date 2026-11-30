@@ -369,3 +369,21 @@ Listed from the new files under `src/vs/workbench/contrib/chat/**`, `src/vs/sess
 | Dev container sandbox, session isolation tools, pull request resolver, background work stop | `devContainerSandbox.ts`, `sessionIsolationTools.ts`, `pullRequestResolver.ts`, `agentHostBackgroundWorkStopMeta.ts` | Skip | Agent host (Copilot harness) internals. Where a session runs is tracked in #425 |
 | Agent host chat catalog v2 and storage migration, protocol compatibility | `agentHostChatCatalogV2.ts`, `agentHostChatCatalogMigration.ts`, `agentHostProtocolCompatibility.ts` | Skip | Agent host storage; Klawly keeps sessions in Claude Code's own history |
 | Terminal sandbox engine no longer uses the mxc sandbox runtime | `platform/sandbox/`, `terminalSandboxEngine` | Covered | Klawly never shipped mxc-sdk; Claude Code's own sandbox is used (#432) |
+
+### 1.145 (merged 2026-11-30, issue #96)
+
+Listed from the new files under `src/vs/workbench/contrib/chat/**`, `src/vs/sessions/**`, `src/vs/platform/agentHost/**` and `src/vs/platform/chat/**` between the 1.142.0 and 1.145.2 snapshots, and the release notes. Changed files were only skimmed.
+
+| VS Code Copilot feature | Upstream reference | Decision | Klawly |
+|---|---|---|---|
+| Signed-out operation always on | `chat.shared.contribution.ts`, `agentHostPolicyReadiness.ts` | Covered | Klawly needs no Copilot sign-in; its own allow-signed-out setting is removed |
+| Extension API `vscode.github` | `extHost.api.impl.ts` (`createGitHubApi`) | Covered | Ships with the workbench API next to the `klawly` namespace |
+| Multiple chat providers setting | `ChatProvidersSettingId`, `seedMultipleChatProvidersFromEnvironment` | Skip | Klawly's one chat is Claude Code |
+| Agent host wire log in JSONL | `chat.agentHost.ahpJsonlLoggingEnabled`, `chatDebugWireLogView.ts` | Skip | Copilot agent host debugging; Klawly's Claude protocol has its own log |
+| Computer use setting | agent host computer-use config | Wait | Revisit when the Claude Code CLI exposes it headless |
+| Chat pet widget | `/pet` slash command | Skip | Decoration, not part of Klawly's agent pane |
+| Customization migration dashboard and migrate with agent | `customizationMigration*.ts` | Skip | Moves Copilot customizations; Klawly reads Claude Code's own files |
+| Saved Claude chat reader through the Agent SDK | `agentHost/node/claude/claudeSavedChatReader.ts` | Skip | Klawly drives the installed CLI and bundles no Agent SDK (issue 1654) |
+| `core-ci-pr` task, Copilot CLI shim | `.vscode/tasks.json`, `extensions/copilot` | Skip | Not shipped by Klawly |
+
+No row is a Port, so no follow-up issue is filed.

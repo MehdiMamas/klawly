@@ -92,6 +92,9 @@ jobs:
         if: inputs.typecheck
         run: npm run typecheck-client
 
+      - name: Copy codicon font
+        run: npm run gulp copy-codicons
+
       - name: Transpile
         run: npm run transpile-client
 

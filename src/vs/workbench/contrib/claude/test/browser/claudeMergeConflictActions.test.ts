@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import assert from 'assert';
+import { IDisposable } from '../../../../../base/common/lifecycle.js';
 import { VSBuffer } from '../../../../../base/common/buffer.js';
 import { isWindows } from '../../../../../base/common/platform.js';
 import { URI } from '../../../../../base/common/uri.js';
@@ -16,15 +17,19 @@ import { AgentActionRequest, IClaudeActionService } from '../../../../../platfor
 import { IEditorService } from '../../../../services/editor/common/editorService.js';
 import { IViewsService } from '../../../../services/views/common/viewsService.js';
 import { ISCMService } from '../../../scm/common/scm.js';
+import { captureRegistrations } from '../common/captureRegistrations.js';
 import { CLAUDE_RESOLVE_CONFLICTS_COMMAND_ID, registerClaudeMergeConflictActions } from '../../browser/claudeMergeConflictActions.js';
 
 suite('Claude merge conflict actions', () => {
 	ensureNoDisposablesAreLeakedInTestSuite();
 
+	let registered: IDisposable | undefined;
+	suiteSetup(() => {
+		registered = captureRegistrations(registerClaudeMergeConflictActions);
+	});
+	suiteTeardown(() => registered?.dispose());
+
 	test('Resolve with Claude attaches both sides and recent commits of the clicked Merge Changes group, and says so when there is nothing to resolve', async () => {
-		if (!CommandsRegistry.getCommand(CLAUDE_RESOLVE_CONFLICTS_COMMAND_ID)) {
-			registerClaudeMergeConflictActions();
-		}
 		const root = URI.file(isWindows ? 'C:\\repo' : '/repo');
 		const prices = URI.joinPath(root, 'src', 'prices.ts');
 		const texts = new Map<string, string>([

@@ -102,4 +102,17 @@ suite('Claude GitHub cards', () => {
 			checksFromRest(undefined),
 		], ['pending', 'failure', 'success', undefined, undefined]);
 	});
+
+	test('legacy commit statuses join the check runs', () => {
+		const status = (...states: string[]) => ({ statuses: states.map(state => ({ state })) });
+		const runs = { check_runs: [{ status: 'completed', conclusion: 'success' }] };
+		assert.deepStrictEqual([
+			checksFromRest({ check_runs: [] }, status('success', 'pending')),
+			checksFromRest({ check_runs: [] }, status('success', 'error')),
+			checksFromRest({ check_runs: [] }, status('success')),
+			checksFromRest(runs, status('failure')),
+			checksFromRest(runs, status()),
+			checksFromRest({ check_runs: [] }, status()),
+		], ['pending', 'failure', 'success', 'failure', 'success', undefined]);
+	});
 });

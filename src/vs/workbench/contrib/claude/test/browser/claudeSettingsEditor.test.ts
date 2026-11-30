@@ -670,7 +670,7 @@ suite('Klawly settings editor', () => {
 		editor.search('zzz');
 		assert.deepStrictEqual({ shown, commands, noHint: buttons().map(button => button.textContent) }, {
 			shown: {
-				text: ['No Klawly setting matches "theme".', 'The color theme is chosen in VS Code, not in Klawly Settings.'],
+				text: ['No Klawly setting matches "theme".', 'The color theme is chosen from the Command Palette, not in Klawly Settings.'],
 				buttons: ['Choose Color Theme', 'Search All Settings'],
 			},
 			commands: [['workbench.action.selectTheme', []], ['workbench.action.selectIconTheme', []]],

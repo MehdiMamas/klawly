@@ -4,21 +4,21 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Emitter, Event } from '../../../../../base/common/event.js';
-import { Disposable, IReference, MutableDisposable, toDisposable } from '../../../../../base/common/lifecycle.js';
+import { Disposable, toDisposable } from '../../../../../base/common/lifecycle.js';
 import { URI } from '../../../../../base/common/uri.js';
 import { localize, localize2 } from '../../../../../nls.js';
 import { Action2, registerAction2 } from '../../../../../platform/actions/common/actions.js';
 import { ClaudeGitHubReference } from '../../../../../platform/claude/common/claudeProtocol.js';
-import { IGitHubAnonymousClient } from '../../../../../platform/github/common/githubService.js';
 import { GitHubRequestError } from '../../../../../platform/github/common/githubTypes.js';
 import { InstantiationType, registerSingleton } from '../../../../../platform/instantiation/common/extensions.js';
 import { createDecorator, ServicesAccessor } from '../../../../../platform/instantiation/common/instantiation.js';
 import { ILogService } from '../../../../../platform/log/common/log.js';
 import { INotificationService, Severity } from '../../../../../platform/notification/common/notification.js';
 import { IOpenerService } from '../../../../../platform/opener/common/opener.js';
+import { IRequestService } from '../../../../../platform/request/common/request.js';
 import { AuthenticationSession, IAuthenticationService } from '../../../../services/authentication/common/authentication.js';
 import { IClaudeAgentService } from '../../../../services/claude/common/claudeAgentService.js';
-import { IWorkbenchGitHubService } from '../../../../services/github/common/githubService.js';
+import { githubRest } from '../claudeGitHubRest.js';
 import { CLAUDE_AGENT_ENABLED } from '../../common/claudeContextKeys.js';
 import {
 	CODEOWNERS_PATHS, HISTORY_WINDOW_MS, OAUTH_RESTRICTIONS_DOCS_URL, orgAccessRestriction, orgOAuthPolicyUrl, hasRepositoryAccess, isRepositoryAccessError, pickGitHubSession, ReviewerChangedFile, ReviewerHistoryCommit, ReviewerSuggestions, filesForHistory, parseChangedFiles, parseContentsText, parseHistory,
@@ -29,7 +29,6 @@ import { KLAWLY_CATEGORY } from '../../common/claudeViews.js';
 export const CLAUDE_SUGGEST_REVIEWERS_COMMAND_ID = 'claude.suggestReviewers';
 
 const GITHUB_PROVIDER = 'github';
-const GITHUB_API = 'https://api.github.com';
 const REQUEST_TIMEOUT = 15_000;
 /** Pull requests with more changed files than this read only their first pages of files. */
 const MAX_FILE_PAGES = 3;
@@ -91,10 +90,9 @@ export class ClaudeReviewerSuggestionService extends Disposable implements IClau
 
 	private readonly _states = new Map<string, ClaudeReviewerState>();
 	private readonly _running = new Map<string, AbortController>();
-	private readonly _anonymous = this._register(new MutableDisposable<IReference<IGitHubAnonymousClient>>());
 
 	constructor(
-		@IWorkbenchGitHubService private readonly _github: IWorkbenchGitHubService,
+		@IRequestService private readonly _requests: IRequestService,
 		@IAuthenticationService private readonly _authentication: IAuthenticationService,
 		@IOpenerService private readonly _opener: IOpenerService,
 		@ILogService private readonly _log: ILogService,
@@ -232,10 +230,10 @@ export class ClaudeReviewerSuggestionService extends Disposable implements IClau
 	/** A GET with the GitHub sign-in when there is one, otherwise anonymously for public repositories. */
 	private async get_(path: string, signal: AbortSignal): Promise<{ readonly data: unknown }> {
 		const session = await this.githubSession();
+		const timeout = AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT)]);
 		if (session) {
 			try {
-				return await this.withClient(session.id, signal, (client, credential) =>
-					client.transport.rest<unknown>(credential.account, credential.token, { caller: 'github.query', method: 'GET', url: `${client.endpoint.getApiBaseUri()}${path}`, priority: 'interactive' }, signal));
+				return await githubRest(this._requests, 'GET', path, timeout, { token: session.accessToken });
 			} catch (error) {
 				if (orgAccessRestriction(error, '')) {
 					// The organization limits third-party access: an anonymous read would only say "not found".
@@ -245,15 +243,7 @@ export class ClaudeReviewerSuggestionService extends Disposable implements IClau
 				this._log.debug('[Claude] Suggest Reviewers read with the signed-in account failed', error);
 			}
 		}
-		this._anonymous.value ??= this._github.acquireAnonymousClient({ apiBaseUri: GITHUB_API });
-		const response = await this._anonymous.value.object.get<unknown>(path, signal, { caller: 'github.query', deadline: Date.now() + REQUEST_TIMEOUT });
-		if (response.statusCode === 404) {
-			throw new GitHubRequestError('Not found', 'notFound', 404);
-		}
-		if (response.statusCode === 401 || response.statusCode === 403) {
-			throw new GitHubRequestError(`GitHub answered ${response.statusCode}`, response.statusCode === 401 ? 'authentication' : 'authorization', response.statusCode);
-		}
-		return response;
+		return githubRest(this._requests, 'GET', path, timeout);
 	}
 
 	private async send(reference: ClaudeGitHubReference, logins: readonly string[]): Promise<readonly string[]> {
@@ -265,8 +255,7 @@ export class ClaudeReviewerSuggestionService extends Disposable implements IClau
 		const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
 		try {
 			const path = reviewerRestPaths(reference.owner, reference.repo, reference.number).requestedReviewers;
-			const response = await this.withClient(session.id, controller.signal, (client, credential) =>
-				client.transport.rest<unknown>(credential.account, credential.token, { caller: 'github.query', method: 'POST', url: `${client.endpoint.getApiBaseUri()}${path}`, body: requestReviewersBody(logins), priority: 'interactive' }, controller.signal));
+			const response = await githubRest(this._requests, 'POST', path, controller.signal, { token: session.accessToken, body: requestReviewersBody(logins) });
 			if (response.statusCode < 200 || response.statusCode >= 300) {
 				throw new GitHubRequestError(`GitHub answered ${response.statusCode}`, 'unknown', response.statusCode, JSON.stringify(response.data));
 			}
@@ -274,19 +263,6 @@ export class ClaudeReviewerSuggestionService extends Disposable implements IClau
 			return missingRequestedReviewers(logins, response.data);
 		} finally {
 			clearTimeout(timeout);
-		}
-	}
-
-	private async withClient<T>(sessionId: string, signal: AbortSignal, run: (client: Awaited<ReturnType<IWorkbenchGitHubService['acquireSessionClient']>>['object'], credential: Awaited<ReturnType<Awaited<ReturnType<IWorkbenchGitHubService['acquireSessionClient']>>['object']['credentials']['getCredential']>>) => Promise<T>): Promise<T> {
-		const reference = await this._github.acquireSessionClient(GITHUB_PROVIDER, sessionId, signal);
-		try {
-			const credential = await reference.object.credentials.getCredential(signal);
-			if (credential.account.host.toLowerCase() !== 'api.github.com') {
-				throw new UnavailableError();
-			}
-			return await run(reference.object, credential);
-		} finally {
-			reference.dispose();
 		}
 	}
 

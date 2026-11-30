@@ -288,14 +288,20 @@ function isPlanArtifact(value: unknown): value is PlanArtifact {
 	return typeof value === 'object' && value !== null && typeof (value as Partial<PlanArtifact>).title === 'string' && Array.isArray((value as Partial<PlanArtifact>).steps);
 }
 
+let planContributionsRegistered = false;
+
 export function registerClaudePlanEditor(): void {
 	Registry.as<IEditorPaneRegistry>(EditorExtensions.EditorPane).registerEditorPane(
 		EditorPaneDescriptor.create(ClaudePlanEditor, ClaudePlanEditor.ID, localize('claudePlanEditor', "Plan")),
 		[new SyncDescriptor(ClaudePlanInput)],
 	);
 	Registry.as<IEditorFactoryRegistry>(EditorExtensions.EditorFactory).registerEditorSerializer(ClaudePlanInput.ID, ClaudePlanInputSerializer);
-	registerWorkbenchContribution2(ClaudePlanEditorResolver.ID, ClaudePlanEditorResolver, WorkbenchPhase.BlockStartup);
-	registerWorkbenchContribution2(ClaudeLegacyPlansMigration.ID, ClaudeLegacyPlansMigration, WorkbenchPhase.Eventually);
+	// Workbench contributions cannot be unregistered, so a second call (tests) must not register them again.
+	if (!planContributionsRegistered) {
+		planContributionsRegistered = true;
+		registerWorkbenchContribution2(ClaudePlanEditorResolver.ID, ClaudePlanEditorResolver, WorkbenchPhase.BlockStartup);
+		registerWorkbenchContribution2(ClaudeLegacyPlansMigration.ID, ClaudeLegacyPlansMigration, WorkbenchPhase.Eventually);
+	}
 	registerAction2(class extends Action2 {
 		constructor() {
 			super({

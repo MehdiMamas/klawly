@@ -218,15 +218,20 @@ export function issueFromRest(data: unknown): ClaudeGitHubIssueDetails | undefin
 
 const FAILED_CONCLUSIONS = new Set(['failure', 'timed_out', 'cancelled', 'action_required', 'startup_failure']);
 
-/** The checks of GitHub's REST `GET /repos/{owner}/{repo}/commits/{sha}/check-runs`, summed up: any pending, else any failed, else passed. */
-export function checksFromRest(data: unknown): ClaudeGitHubChecks | undefined {
-	const runs = record(data)?.check_runs;
-	if (!Array.isArray(runs) || runs.length === 0) {
+/**
+ * The checks of GitHub's REST `GET /repos/{owner}/{repo}/commits/{sha}/check-runs` plus the legacy commit statuses of
+ * `.../commits/{sha}/status`, summed up: any pending, else any failed, else passed.
+ */
+export function checksFromRest(runsData: unknown, statusData?: unknown): ClaudeGitHubChecks | undefined {
+	const runs = record(runsData)?.check_runs;
+	const statuses = record(statusData)?.statuses;
+	const runList = Array.isArray(runs) ? runs.map(record) : [];
+	const statusList = Array.isArray(statuses) ? statuses.map(record) : [];
+	if (runList.length === 0 && statusList.length === 0) {
 		return undefined;
 	}
-	const all = runs.map(record);
-	if (all.some(run => run?.status !== 'completed')) {
+	if (runList.some(run => run?.status !== 'completed') || statusList.some(status => status?.state === 'pending')) {
 		return 'pending';
 	}
-	return all.some(run => FAILED_CONCLUSIONS.has(text(run?.conclusion) ?? '')) ? 'failure' : 'success';
+	return runList.some(run => FAILED_CONCLUSIONS.has(text(run?.conclusion) ?? '')) || statusList.some(status => status?.state === 'failure' || status?.state === 'error') ? 'failure' : 'success';
 }

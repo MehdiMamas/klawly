@@ -32,6 +32,8 @@ import { IPathService } from '../../../../services/path/common/pathService.js';
 import { ITextFileService } from '../../../../services/textfile/common/textfiles.js';
 import { TestPathService } from '../../../../test/browser/workbenchTestServices.js';
 import { TestContextService, TestStorageService } from '../../../../test/common/workbenchTestServices.js';
+import { captureRegistrations } from '../common/captureRegistrations.js';
+import { IDisposable } from '../../../../../base/common/lifecycle.js';
 import { migrateLegacyPlans, planEditorGlobs, registerClaudePlanEditor } from '../../browser/plan/claudePlan.contribution.js';
 import { CLAUDE_OPEN_CHAT_PLAN_COMMAND_ID, CLAUDE_SAVE_PLAN_TO_WORKSPACE_COMMAND_ID } from '../../browser/plan/claudePlanCommands.js';
 
@@ -49,11 +51,13 @@ suite('Claude plan storage', () => {
 	let infos: string[];
 	let confirm: boolean;
 
+	let registered: IDisposable | undefined;
 	suiteSetup(() => {
 		if (!CommandsRegistry.getCommand(CLAUDE_SAVE_PLAN_TO_WORKSPACE_COMMAND_ID)) {
-			registerClaudePlanEditor();
+			registered = captureRegistrations(registerClaudePlanEditor);
 		}
 	});
+	suiteTeardown(() => registered?.dispose());
 
 	setup(() => {
 		opened = [];

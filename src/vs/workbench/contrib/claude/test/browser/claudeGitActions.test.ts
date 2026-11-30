@@ -40,9 +40,20 @@ import { ClaudeContextService } from '../../browser/claudeContextService.js';
 import { commitMessageAfterRun, registerClaudeGitActions, runCommitAcceptedChanges } from '../../browser/claudeGitActions.js';
 import { CLAUDE_GENERATE_COMMIT_MESSAGE_COMMAND_ID } from '../../common/claudeViews.js';
 import { ClaudeReviewCardController, renderClaudeChangesCard } from '../../browser/review/claudeChangesCard.js';
+import { captureRegistrations } from '../common/captureRegistrations.js';
+import { IDisposable } from '../../../../../base/common/lifecycle.js';
 
 suite('Claude git actions', () => {
 	const disposables = ensureNoDisposablesAreLeakedInTestSuite();
+
+	let registered: IDisposable | undefined;
+	suiteSetup(() => {
+		// Another suite may already have registered them in this process.
+		if (!CommandsRegistry.getCommand(CLAUDE_GENERATE_COMMIT_MESSAGE_COMMAND_ID)) {
+			registered = captureRegistrations(registerClaudeGitActions);
+		}
+	});
+	suiteTeardown(() => registered?.dispose());
 
 	test('readGit uses the index for staged content and keeps names when the patch is filtered', async () => {
 		const root = URI.file(isWindows ? 'C:\\repo' : '/repo');
@@ -490,9 +501,6 @@ suite('Claude git actions', () => {
 	});
 
 	test('generate commit message finds the commit box repository, refuses a bad root, confirms a filled box, and a cancelled token writes nothing', async () => {
-		if (!CommandsRegistry.getCommand(CLAUDE_GENERATE_COMMIT_MESSAGE_COMMAND_ID)) {
-			registerClaudeGitActions();
-		}
 		const label = actionTurnLabel('generateCommitMessage', { kind: 'prompt', templateId: 'generate-commit-message' });
 		const root = URI.file(isWindows ? 'C:\\repo' : '/repo');
 		const infos: string[] = [];
@@ -593,9 +601,6 @@ suite('Claude git actions', () => {
 	});
 
 	test('generate commit message uses staged changes first, else the uncommitted ones, and shows one notice when there is nothing (issue 748)', async () => {
-		if (!CommandsRegistry.getCommand(CLAUDE_GENERATE_COMMIT_MESSAGE_COMMAND_ID)) {
-			registerClaudeGitActions();
-		}
 		const root = URI.file(isWindows ? 'C:\\repo' : '/repo');
 		const indexGroup = group('index', 'Staged Changes');
 		const workingGroup = group('workingTree', 'Changes');

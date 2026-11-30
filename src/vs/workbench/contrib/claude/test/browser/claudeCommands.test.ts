@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import assert from 'assert';
+import { captureRegistrations } from '../common/captureRegistrations.js';
 import { decodeKeybinding } from '../../../../../base/common/keybindings.js';
 import { KeyChord, KeyCode, KeyMod } from '../../../../../base/common/keyCodes.js';
 import { CancellationToken } from '../../../../../base/common/cancellation.js';
@@ -363,14 +364,18 @@ suite('Claude commands (spec 45)', () => {
 
 	let unregisterBackground: () => void = () => undefined;
 	let menuItems: IDisposable | undefined;
+	let registered: IDisposable | undefined;
 	suiteSetup(() => {
-		registerAll();
-		unregisterBackground = registerBackground();
-		menuItems = registerClaudeMenuItems();
+		registered = captureRegistrations(() => {
+			registerAll();
+			unregisterBackground = registerBackground();
+			menuItems = registerClaudeMenuItems();
+		});
 	});
 	suiteTeardown(() => {
 		unregisterBackground();
 		menuItems?.dispose();
+		registered?.dispose();
 	});
 
 	test('every required command is in the Command Palette with the spec 45 title', () => {

@@ -21,12 +21,13 @@ import { InstantiationType, registerSingleton } from '../../../../../platform/in
 import { createDecorator } from '../../../../../platform/instantiation/common/instantiation.js';
 import { INotificationService } from '../../../../../platform/notification/common/notification.js';
 import { IOpenerService } from '../../../../../platform/opener/common/opener.js';
+import { IRequestService } from '../../../../../platform/request/common/request.js';
 import { IQuickInputService } from '../../../../../platform/quickinput/common/quickInput.js';
 import { IWorkspaceContextService } from '../../../../../platform/workspace/common/workspace.js';
 import { AuthenticationSession, IAuthenticationService } from '../../../../services/authentication/common/authentication.js';
 import { IClaudeAgentService } from '../../../../services/claude/common/claudeAgentService.js';
 import { IClaudeContextService } from '../../../../services/claude/common/claudeContextService.js';
-import { IWorkbenchGitHubService } from '../../../../services/github/common/githubService.js';
+import { githubRest } from '../claudeGitHubRest.js';
 
 const GITHUB_PROVIDER = 'github';
 const REQUEST_TIMEOUT = 30_000;
@@ -145,7 +146,7 @@ export function claudeSessionPullRequest(agent: Pick<IClaudeAgentService, 'getVi
 /** The person's own GitHub sign-in from the accounts menu (issue 872). */
 class SessionReviewBotGitHub implements ClaudeReviewBotGitHub {
 	constructor(
-		private readonly _github: IWorkbenchGitHubService,
+		private readonly _requests: IRequestService,
 		private readonly _authentication: IAuthenticationService,
 	) { }
 
@@ -180,24 +181,12 @@ class SessionReviewBotGitHub implements ClaudeReviewBotGitHub {
 		if (!session) {
 			throw new GitHubRequestError('Sign in to GitHub from the accounts menu first', 'authentication');
 		}
-		const reference = await this._github.acquireSessionClient(GITHUB_PROVIDER, session.id, signal);
-		try {
-			const client = reference.object;
-			const credential = await client.credentials.getCredential(signal);
-			if (credential.account.host.toLowerCase() !== 'api.github.com') {
-				throw new GitHubRequestError('The GitHub sign-in is not for github.com', 'authentication');
-			}
-			const url = `${client.endpoint.getApiBaseUri()}/repos/${pullRequest.owner}/${pullRequest.repo}/${route}`;
-			const response = await client.transport.rest<unknown>(credential.account, credential.token, method === 'POST'
-				? { caller: 'github.mutations', method, url, body, priority: 'mutation' }
-				: { caller: 'github.query', method, url, priority: 'interactive' }, signal);
-			if (response.statusCode < 200 || response.statusCode >= 300) {
-				throw new GitHubRequestError(`GitHub answered ${response.statusCode}`, 'unknown', response.statusCode);
-			}
-			return response;
-		} finally {
-			reference.dispose();
+		const path = `/repos/${encodeURIComponent(pullRequest.owner)}/${encodeURIComponent(pullRequest.repo)}/${route}`;
+		const response = await githubRest(this._requests, method, path, signal, { token: session.accessToken, body });
+		if (response.statusCode < 200 || response.statusCode >= 300) {
+			throw new GitHubRequestError(`GitHub answered ${response.statusCode}`, 'unknown', response.statusCode);
 		}
+		return response;
 	}
 
 	/** Prefers a sign-in that can reach private repositories; never prompts. */
@@ -231,7 +220,7 @@ export class ClaudeReviewBotService implements IClaudeReviewBotService {
 	private readonly _bot: ClaudeReviewBot;
 
 	constructor(
-		@IWorkbenchGitHubService github: IWorkbenchGitHubService,
+		@IRequestService requests: IRequestService,
 		@IAuthenticationService authentication: IAuthenticationService,
 		@IDialogService dialogs: IDialogService,
 		@IClaudeAgentService private readonly _agent: IClaudeAgentService,
@@ -242,7 +231,7 @@ export class ClaudeReviewBotService implements IClaudeReviewBotService {
 		@IWorkspaceContextService private readonly _workspace: IWorkspaceContextService,
 		@IOpenerService private readonly _opener: IOpenerService,
 	) {
-		this._bot = new ClaudeReviewBot(new SessionReviewBotGitHub(github, authentication), dialogs, _agent, context, files);
+		this._bot = new ClaudeReviewBot(new SessionReviewBotGitHub(requests, authentication), dialogs, _agent, context, files);
 	}
 
 	private get folder(): URI | undefined {
