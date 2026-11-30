@@ -1324,6 +1324,69 @@
 	margin-top: var(--claude-space-3);
 }
 
+/* DL-74: a pasted text a message carried is a collapsed chip row that opens its text under it (issue 1623). */
+.claude-msg-pastes {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--claude-space-2);
+}
+
+.claude-msg-user .text:not(:empty) + .claude-msg-pastes,
+.claude-msg-user .claude-msg-images + .claude-msg-pastes,
+.claude-msg-user .claude-msg-chips + .claude-msg-pastes {
+	margin-top: var(--claude-space-3);
+}
+
+.claude-msg-paste {
+	box-sizing: border-box;
+	height: 20px;
+	max-width: 100%;
+	padding: 0 var(--claude-space-2) 0 var(--claude-space-3);
+	display: inline-flex;
+	align-items: center;
+	gap: var(--claude-space-2);
+	border: 1px solid transparent;
+	border-radius: var(--claude-radius-sm);
+	background: var(--claude-fill-4);
+	color: var(--claude-fg);
+	font: inherit;
+	font-size: var(--claude-text-xs);
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.claude-msg-paste:hover {
+	background: var(--claude-state-hover);
+	color: var(--claude-fg-strong);
+}
+
+.claude-msg-paste .label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.claude-msg-paste-text {
+	box-sizing: border-box;
+	width: 100%;
+	max-height: 12lh;
+	margin: 0;
+	padding: var(--claude-space-3) var(--claude-space-4);
+	border-radius: var(--claude-radius-md);
+	background: var(--claude-bg-code);
+	color: var(--claude-fg);
+	font-family: var(--claude-font-mono);
+	font-size: var(--claude-text-xs);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	overflow: auto;
+	user-select: text;
+}
+
+.claude-msg-paste-text[hidden] {
+	display: none;
+}
+
 .claude-msg-image {
 	display: inline-flex;
 	padding: 0;
@@ -9337,6 +9400,7 @@ button.claude-setup-link + button.claude-setup-link {
 	margin: var(--claude-space-2) 0;
 	padding: var(--claude-space-4) var(--claude-space-5);
 	/* DL-07: tone, not an outline; high contrast keeps the edge (DL-02). */
+	border: 0; /* A <button> draws the platform border otherwise (issue 101). */
 	border-radius: var(--claude-radius-xl); /* DL-03: a card */
 	background: var(--claude-bg-card);
 	color: var(--claude-fg);

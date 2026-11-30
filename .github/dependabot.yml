@@ -1,7 +1,8 @@
 version: 2
-# Only Klawly's own workflows get version bumps. npm, cargo and docker folders are upstream
+# Only Klawly's own workflows get version bumps. npm and cargo folders are upstream
 # Code - OSS: their versions arrive with each upstream merge, and bumping them here makes
-# the fork drift and conflict. Security updates for those folders still come as their own PRs.
+# the fork drift and conflict. Their security updates still come, grouped into one PR per
+# folder (open-pull-requests-limit 0 turns off version updates, not security updates).
 updates:
   - package-ecosystem: github-actions
     directories:
@@ -9,3 +10,26 @@ updates:
       - "/.github/actions/*"
     schedule:
       interval: weekly
+  - package-ecosystem: npm
+    directories:
+      - "/**"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+  - package-ecosystem: cargo
+    directories:
+      - "/cli"
+      - "/build/win32"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      cargo-security:
+        applies-to: security-updates
+        patterns:
+          - "*"

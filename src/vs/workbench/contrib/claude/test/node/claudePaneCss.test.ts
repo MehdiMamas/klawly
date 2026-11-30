@@ -645,6 +645,7 @@ suite('Claude pane CSS', () => {
 			notesField: /border-color: var\(--claude-field-edge\);/.test(blocks('.claude-plan-notes:hover')),
 			lightCard: /--claude-bg-card: color-mix\(in srgb, var\(--claude-fg-strong\) 5%, var\(--vscode-sideBar-background/.test(blocks('.monaco-workbench.vs .claude-pane')),
 			highContrast: cards.filter(card => !['hc-black', 'hc-light'].every(theme => /border: 1px solid var\(--claude-border\);/.test(blocks(`.monaco-workbench.${theme} ${card}`)))),
+			githubCardNoPlatformBorder: /border: 0;/.test(blocks('.claude-github-card')),
 		}, {
 			outlined: [],
 			floating: [],
@@ -654,6 +655,7 @@ suite('Claude pane CSS', () => {
 			notesField: true,
 			lightCard: true,
 			highContrast: [],
+			githubCardNoPlatformBorder: true,
 		});
 	});
 

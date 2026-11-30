@@ -1599,6 +1599,14 @@ function createTestShellManager(disposables: DisposableStore, workingDirectory: 
 }
 
 suite('CopilotAgentSession', () => {
+	async function waitUntil(predicate: () => boolean | Promise<boolean>, ms = 1000): Promise<boolean> {
+		const deadline = Date.now() + ms;
+		while (!(await predicate()) && Date.now() < deadline) {
+			await timeout(5);
+		}
+		return predicate();
+	}
+
 
 	const disposables = new DisposableStore();
 
@@ -4667,18 +4675,15 @@ suite('CopilotAgentSession', () => {
 		assert.strictEqual(mockSession.usageMetricsCalls, 1);
 
 		slowFirstRead.complete();
-		for (let i = 0; i < 5; i++) {
-			await timeout(0);
-		}
+		await waitUntil(() => !(mockSession.usageMetricsCalls < 2));
 
 		// One follow-up read for the three events that queued behind the first, and it
 		// observed the newest total rather than any earlier snapshot.
 		assert.strictEqual(mockSession.usageMetricsCalls, 2);
 		session.resetTurnState('turn-after-overlap');
 		fireUsage(250_000_000);
-		for (let i = 0; i < 5; i++) {
-			await timeout(0);
-		}
+		const latestUsageTotal = () => ((getActions(signals).filter(a => a.type === ActionType.ChatUsage) as ChatUsageAction[]).at(-1)?.usage._meta as UsageInfoMeta | undefined)?.copilotUsage?.sessionTotalNanoAiu;
+		await waitUntil(() => !(latestUsageTotal() !== 2_250_000_000));
 		const usageActions = getActions(signals).filter(a => a.type === ActionType.ChatUsage) as ChatUsageAction[];
 		assert.strictEqual(
 			(usageActions.at(-1)?.usage._meta as UsageInfoMeta | undefined)?.copilotUsage?.sessionTotalNanoAiu,

@@ -10,7 +10,7 @@
 //   node build/klawly/sourcemaps.ts collect <out folder, e.g. out-vscode-min> <zip>
 //   node build/klawly/sourcemaps.ts decode <maps zip or folder> [stack trace file; stdin when absent]
 // Download the maps of a release with:
-//   gh release download <tag> -R MehdiMamas/klawly-ide -p "klawly-sourcemaps-*"
+//   gh release download <tag> -R MehdiMamas/klawly -p "klawly-sourcemaps-*"
 
 import { existsSync, readdirSync, readFileSync, statSync, createWriteStream } from 'fs';
 import { join, relative, resolve } from 'path';

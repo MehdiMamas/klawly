@@ -85,7 +85,7 @@ export interface GitHubDetailsLabels {
 	/** `head → base`. */
 	readonly branches?: string;
 	readonly author?: string;
-	/** "Loading…" or "Private or hidden repository: sign in to show this pull request". */
+	/** "Loading…" or "Sign in to GitHub to see this. It is separate from your Claude account.". */
 	readonly notice?: string;
 	readonly ariaLabel: string;
 }
@@ -125,12 +125,7 @@ export function describeGitHubDetails(reference: ClaudeGitHubReference, state: C
 		case 'loading':
 			return { notice: localize('claudeGitHubLoading', "Loading..."), ariaLabel: base.ariaLabel };
 		case 'signIn':
-			return {
-				notice: reference.kind === 'issue'
-					? localize('claudeGitHubSignInIssue', "Private or hidden repository: sign in to show this issue")
-					: localize('claudeGitHubSignInPullRequest', "Private or hidden repository: sign in to show this pull request"),
-				ariaLabel: base.ariaLabel
-			};
+			return { notice: localize('claudeGitHubSignIn', "Sign in to GitHub to see this. It is separate from your Claude account."), ariaLabel: base.ariaLabel };
 		case 'unavailable':
 			return { ariaLabel: base.ariaLabel };
 	}

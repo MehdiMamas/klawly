@@ -1487,6 +1487,14 @@ async function disposeAgent(agent: CopilotAgent): Promise<void> {
 }
 
 suite('CopilotAgent', () => {
+	async function waitUntil(predicate: () => boolean | Promise<boolean>, ms = 1000): Promise<boolean> {
+		const deadline = Date.now() + ms;
+		while (!(await predicate()) && Date.now() < deadline) {
+			await timeout(5);
+		}
+		return predicate();
+	}
+
 
 	const disposables = ensureNoDisposablesAreLeakedInTestSuite();
 	const proxyEnvironmentKeys = ['HTTPS_PROXY', 'https_proxy', 'HTTP_PROXY', 'http_proxy', 'ALL_PROXY', 'all_proxy', 'NO_PROXY', 'no_proxy'] as const;
@@ -4172,9 +4180,7 @@ suite('CopilotAgent', () => {
 			const authentication = agent.authenticate('https://api.github.com', 'fresh-token');
 			await credentialUpdateStarted.p;
 			proxyResolutionGate.complete();
-			for (let i = 0; i < 20 && pendingRestartCount() === 0 && client.stopCallCount === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(pendingRestartCount() === 0 && client.stopCallCount === 0));
 			const duringUpdate = {
 				stops: client.stopCallCount,
 				disposed: session.disposed,
@@ -4996,9 +5002,7 @@ suite('CopilotAgent', () => {
 		try {
 			await agent.listChatsToMigrate();
 			const abort = agent.chats.abort(cancelledChat, exactChatContext(AgentSession.uri('copilotcli', 'cancelled'), cancelledChat));
-			for (let i = 0; i < 100 && calls.cancelled.discard === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(calls.cancelled.discard === 0));
 			const internals = agent as unknown as RecoveryInternals;
 			const second = internals._handleClientOperationFailure(new Error('Connection is closed.'), 'modelRefresh');
 			client.stopGate.complete();
@@ -8083,9 +8087,7 @@ suite('CopilotAgent', () => {
 				const first = ensureClient();
 				// Wait until attempt 1 has aborted (config-changed) and attempt 2 has
 				// begun and parked on its gate: the sequence is now mid-retry.
-				for (let i = 0; i < 50 && client.startCallCount < 2; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(client.startCallCount < 2));
 				// The late joiner arrives while attempt 2 is in flight.
 				const second = ensureClient();
 				releaseAttempt2.complete();
@@ -8370,9 +8372,7 @@ suite('CopilotAgent', () => {
 
 				resolveProxyGate.complete();
 				proxyResolutionCompleted = true;
-				for (let i = 0; i < 20 && client.stopCallCount < 1; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(client.stopCallCount < 1));
 				await agent.listChatsToMigrate();
 
 				assert.deepStrictEqual({
@@ -8415,9 +8415,7 @@ suite('CopilotAgent', () => {
 			};
 			const startup = agent.listChatsToMigrate();
 			try {
-				for (let i = 0; i < 20 && client.startCallCount < 1; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(client.startCallCount < 1));
 				assert.deepStrictEqual({
 					startCallCount: client.startCallCount,
 					resolveProxyCalls: proxyResolver.resolveProxyCalls,
@@ -8427,17 +8425,13 @@ suite('CopilotAgent', () => {
 				});
 
 				resolveProxyGate.complete();
-				for (let i = 0; i < 20 && proxyState._resolvedProxy !== firstProxy; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(proxyState._resolvedProxy !== firstProxy));
 				assert.strictEqual(proxyState._resolvedProxy, firstProxy);
 
 				proxyResolver.resolvedProxy = undefined;
 				proxyResolver.resolveProxyGate = undefined;
 				proxyState._refreshProxy();
-				for (let i = 0; i < 20 && proxyState._resolvedProxy !== undefined; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(proxyState._resolvedProxy !== undefined));
 				assert.strictEqual(proxyState._resolvedProxy, undefined);
 
 				startGate.complete();
@@ -8512,9 +8506,7 @@ suite('CopilotAgent', () => {
 				await agent.listChatsToMigrate();
 				proxyResolver.resolvedProxy = proxy;
 				configurationService.updateRootConfig({ [AgentHostSystemProxyEnabledConfigKey]: true });
-				for (let i = 0; i < 20 && client.stopCallCount < 1; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(client.stopCallCount < 1));
 				await agent.listChatsToMigrate();
 
 				assert.deepStrictEqual({
@@ -8566,9 +8558,7 @@ suite('CopilotAgent', () => {
 				proxyResolver.resolvedProxy = enterpriseProxy;
 				enterpriseUri = 'https://github.example.com';
 				endpointChange.fire();
-				for (let i = 0; i < 20 && client.stopCallCount < 1; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(client.stopCallCount < 1));
 				await agent.listChatsToMigrate();
 
 				assert.deepStrictEqual({
@@ -8598,9 +8588,7 @@ suite('CopilotAgent', () => {
 				await agent.listChatsToMigrate();
 				proxyResolver.resolvedProxy = proxy;
 				proxyResolver.fireConfigurationChange();
-				for (let i = 0; i < 20 && client.stopCallCount < 1; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(client.stopCallCount < 1));
 				await agent.listChatsToMigrate();
 
 				assert.deepStrictEqual({
@@ -8633,9 +8621,7 @@ suite('CopilotAgent', () => {
 				await agent.listChatsToMigrate();
 				configurationService.updateRootConfig({ [AgentHostProxyConfigKey.NoProxy]: ['127.0.0.1', 'localhost'] });
 				proxyResolver.fireConfigurationChange();
-				for (let i = 0; i < 20 && client.stopCallCount < 1; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(client.stopCallCount < 1));
 				await agent.listChatsToMigrate();
 
 				assert.deepStrictEqual({
@@ -8708,9 +8694,7 @@ suite('CopilotAgent', () => {
 				await agent.listChatsToMigrate();
 				configurationService.updateRootConfig({ [AgentHostProxyConfigKey.ProxyKerberosServicePrincipal]: changedSpn });
 				proxyResolver.fireConfigurationChange();
-				for (let i = 0; i < 20 && client.stopCallCount < 1; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(client.stopCallCount < 1));
 				await agent.listChatsToMigrate();
 
 				assert.deepStrictEqual({
@@ -8742,9 +8726,7 @@ suite('CopilotAgent', () => {
 				const resolveProxyCallsBefore = proxyResolver.resolveProxyCalls;
 				configurationService.updateRootConfig({ [AgentHostProxyConfigKey.ProxyKerberosServicePrincipal]: '' });
 				proxyResolver.fireConfigurationChange();
-				for (let i = 0; i < 20; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(proxyResolver.resolveProxyCalls <= resolveProxyCallsBefore));
 
 				assert.deepStrictEqual({
 					startCallCount: client.startCallCount,
@@ -8783,9 +8765,7 @@ suite('CopilotAgent', () => {
 				await agent.listChatsToMigrate();
 				configurationService.updateRootConfig({ [AgentHostProxyConfigKey.ProxyKerberosServicePrincipal]: '' });
 				proxyResolver.fireConfigurationChange();
-				for (let i = 0; i < 20 && client.stopCallCount < 1; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(client.stopCallCount < 1));
 				await agent.listChatsToMigrate();
 
 				assert.deepStrictEqual({
@@ -8816,9 +8796,7 @@ suite('CopilotAgent', () => {
 				await timeout(0);
 				proxyResolver.resolvedProxy = proxy;
 				await agent.listChatsToMigrate();
-				for (let i = 0; i < 20 && client.stopCallCount < 1; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(client.stopCallCount < 1));
 				await agent.listChatsToMigrate();
 
 				assert.deepStrictEqual({
@@ -8870,9 +8848,7 @@ suite('CopilotAgent', () => {
 				};
 
 				secondResolutionGate.complete();
-				for (let i = 0; i < 20 && client.stopCallCount < 2; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(client.stopCallCount < 2));
 				proxyResolver.resolveProxyGate = undefined;
 				await agent.listChatsToMigrate();
 				await timeout(0);
@@ -11344,9 +11320,7 @@ suite('CopilotAgent', () => {
 			const listener = agent.onDidDiscoverChats(chats => discoveredChats.push(chats));
 			try {
 				void agent.startChatDiscovery();
-				for (let i = 0; i < 50 && discoveredChats.length === 0; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(discoveredChats.length === 0));
 				assert.deepStrictEqual(discoveredChats.map(chats => chats.map(chat => sessionIdOfChat(chat.chat))), [[sessionId]]);
 			} finally {
 				listener.dispose();
@@ -11408,9 +11382,7 @@ suite('CopilotAgent', () => {
 			const listener = agent.onDidDiscoverChats(chats => discoveredChats.push(chats));
 			try {
 				void agent.startChatDiscovery();
-				for (let i = 0; i < 50 && discoveredChats.length === 0; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(discoveredChats.length === 0));
 				assert.deepStrictEqual(discoveredChats.flatMap(chats => chats.map(chat => sessionIdOfChat(chat.chat))), []);
 			} finally {
 				listener.dispose();
@@ -17204,9 +17176,7 @@ suite('CopilotAgent', () => {
 				const first = agent.chats.getMessages(firstPeer, exactChatContext(session, firstPeer));
 				const duplicate = agent.chats.getMessages(firstPeer, exactChatContext(session, firstPeer));
 				const second = agent.chats.getMessages(secondPeer, exactChatContext(session, secondPeer));
-				for (let i = 0; i < 50 && started.size < 2; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(started.size < 2));
 				const startedBeforeCompletion = [...started].sort();
 				gates.get('sdk-a')!.complete();
 				gates.get('sdk-b')!.complete();
@@ -17282,9 +17252,7 @@ suite('CopilotAgent', () => {
 				};
 
 				const messages = agent.chats.getMessages(chat, exactChatContext(session, chat));
-				for (let i = 0; i < 50 && !initialized; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !!initialized);
 				let released = false;
 				const release = agent.chats.releaseChat(chat, exactChatContext(session, chat)).then(() => { released = true; });
 				await timeout(0);
@@ -17341,9 +17309,7 @@ suite('CopilotAgent', () => {
 				};
 
 				const firstMessages = agent.chats.getMessages(firstPeer, exactChatContext(session, firstPeer));
-				for (let i = 0; i < 50 && !initialized.has('sdk-a'); i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !!initialized.has('sdk-a'));
 				let firstReleased = false;
 				const firstRelease = agent.chats.releaseChat(firstPeer, exactChatContext(session, firstPeer)).then(() => { firstReleased = true; });
 				await timeout(0);
@@ -17352,9 +17318,7 @@ suite('CopilotAgent', () => {
 				await Promise.all([firstMessages, firstRelease]);
 
 				const secondMessages = agent.chats.getMessages(secondPeer, exactChatContext(session, secondPeer));
-				for (let i = 0; i < 50 && !initialized.has('sdk-b'); i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !!initialized.has('sdk-b'));
 				let secondReleased = false;
 				const secondRelease = agent.chats.releaseChat(secondPeer, exactChatContext(session, secondPeer)).then(() => { secondReleased = true; });
 				await timeout(0);
@@ -17409,9 +17373,7 @@ suite('CopilotAgent', () => {
 				};
 
 				const release = agent.chats.releaseChat(chat, exactChatContext(session, chat));
-				for (let i = 0; i < 50 && !releaseStarted; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !!releaseStarted);
 				const messages = agent.chats.getMessages(chat, exactChatContext(session, chat));
 				await timeout(0);
 				const initializedDuringRelease = initializations;
@@ -17465,14 +17427,10 @@ suite('CopilotAgent', () => {
 					await enterPeerResume.p;
 					return agent.chats.getMessages(chat, exactChatContext(session, chat));
 				});
-				for (let i = 0; i < 50 && !sequencedOperationStarted; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !!sequencedOperationStarted);
 				const release = agent.chats.releaseChat(chat, exactChatContext(session, chat));
 				enterPeerResume.complete();
-				for (let i = 0; i < 50 && !initialized; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !!initialized);
 				const initializedBeforeRelease = initialized;
 				initialize.complete();
 				await Promise.all([sequencedPeerResume, release]);
@@ -17510,9 +17468,7 @@ suite('CopilotAgent', () => {
 				await agent.materializeChat(afterShutdownChat, exactChatContext(session, afterShutdownChat), JSON.stringify({ sdkSessionId: 'sdk-b' }));
 
 				const release = agent.chats.releaseChat(waitingChat, exactChatContext(session, waitingChat));
-				for (let i = 0; i < 50 && !releaseStarted; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !!releaseStarted);
 				const waitingMessages = agent.chats.getMessages(waitingChat, exactChatContext(session, waitingChat));
 				const shutdown = agent.shutdown();
 				const messagesAfterShutdown = await agent.chats.getMessages(afterShutdownChat, exactChatContext(session, afterShutdownChat));
@@ -17591,9 +17547,7 @@ suite('CopilotAgent', () => {
 				};
 
 				const messages = agent.chats.getMessages(chat, exactChatContext(session, chat));
-				for (let i = 0; i < 50 && !initialized; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !!initialized);
 				const dispose = agent.chats.disposeChat(chat, exactChatContext(session, chat));
 				await timeout(0);
 				const deletedBeforeResume = client.deletedSessionIds.includes('sdk-a');
@@ -20234,9 +20188,7 @@ suite('CopilotAgent', () => {
 				const p1 = internals._resumeSession('s1');
 				const p2 = internals._resumeSession('s1');
 				assert.strictEqual(p1, p2);
-				for (let i = 0; i < 50 && doResumeCalls === 0; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !(doResumeCalls === 0));
 				assert.strictEqual(doResumeCalls, 1);
 
 				const session = makeFakeSession();
@@ -20378,9 +20330,7 @@ suite('CopilotAgent', () => {
 			try {
 				await agent.authenticate(GITHUB_COPILOT_PROTECTED_RESOURCE.resource, 'token');
 				const resumePromise = internals._resumeSession('s1');
-				for (let i = 0; i < 200 && !resumeCalled; i++) {
-					await timeout(0);
-				}
+				await waitUntil(() => !!resumeCalled);
 				assert.strictEqual(resumeCalled, true);
 
 				const shutdown = agent.shutdown();

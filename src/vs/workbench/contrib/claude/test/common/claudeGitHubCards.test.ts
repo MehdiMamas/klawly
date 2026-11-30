@@ -41,8 +41,8 @@ suite('Claude GitHub cards', () => {
 			['Fix the cache', 'closed', 'Closed', undefined, 'fix/cache → main', 'by octo', undefined],
 			['Crash', 'notPlanned', 'Not planned', undefined, undefined, 'by octo', undefined],
 			[undefined, undefined, undefined, undefined, undefined, undefined, 'Loading...'],
-			[undefined, undefined, undefined, undefined, undefined, undefined, 'Private or hidden repository: sign in to show this pull request'],
-			[undefined, undefined, undefined, undefined, undefined, undefined, 'Private or hidden repository: sign in to show this issue'],
+			[undefined, undefined, undefined, undefined, undefined, undefined, 'Sign in to GitHub to see this. It is separate from your Claude account.'],
+			[undefined, undefined, undefined, undefined, undefined, undefined, 'Sign in to GitHub to see this. It is separate from your Claude account.'],
 			[undefined, undefined, undefined, undefined, undefined, undefined, undefined],
 		]);
 	});

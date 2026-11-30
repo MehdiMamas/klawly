@@ -1327,6 +1327,14 @@ const nullPullRequestResolver: IAgentHostPullRequestResolver = {
 };
 
 suite('AgentService (node dispatcher)', () => {
+	async function waitUntil(predicate: () => boolean | Promise<boolean>, ms = 1000): Promise<boolean> {
+		const deadline = Date.now() + ms;
+		while (!(await predicate()) && Date.now() < deadline) {
+			await timeout(5);
+		}
+		return predicate();
+	}
+
 	async function waitForCondition(predicate: () => boolean | Promise<boolean>, message: string): Promise<void> {
 		for (let i = 0; i < 20; i++) {
 			if (await predicate()) {
@@ -8462,9 +8470,7 @@ suite('AgentService (node dispatcher)', () => {
 			internals._queueCatalogSync(session, { [SESSION_CUSTOM_TITLE_KEY]: 'in-flight', [AH_META_WORKSPACELESS_DB_KEY]: 'true' });
 			let deletionComplete = false;
 			const deletion = svc.disposeSession(session).then(() => { deletionComplete = true; });
-			for (let i = 0; i < 50 && !internals._catalogSyncService.isSessionDeletionFenced(session); i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !!internals._catalogSyncService.isSessionDeletionFenced(session));
 			internals._queueCatalogSync(session, { [SESSION_CUSTOM_TITLE_KEY]: 'fenced' });
 			await timeout(0);
 			const deletionWaited = !deletionComplete;
@@ -12447,9 +12453,7 @@ suite('AgentService (node dispatcher)', () => {
 			exposeListedSessions(svc, initiallyListed);
 			(svc as unknown as { _queueSessionListReconciliation(): void })._queueSessionListReconciliation();
 			await waitForSessionListReconciliation(svc);
-			for (let i = 0; i < 20 && notifications.length < initiallyListed.length; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(notifications.length < initiallyListed.length));
 			notifications.length = 0;
 
 			agent.addSession('third', now);
@@ -12670,9 +12674,7 @@ suite('AgentService (node dispatcher)', () => {
 
 			const session = AgentSession.uri('copilot', 'provider-internal');
 			agent.fireDiscoveredChats([discoveredChat(session, false)]);
-			for (let i = 0; i < 50 && (await svc.getRegisteredSessions()).length === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(async () => !((await svc.getRegisteredSessions()).length === 0));
 
 			assert.deepStrictEqual(
 				(await (svc as unknown as { _sessionRegistry: AgentSessionRegistry })._sessionRegistry.list()).map(entry => ({
@@ -12824,9 +12826,7 @@ suite('AgentService (node dispatcher)', () => {
 			(agent as unknown as { _sessions: Map<string, URI> })._sessions.set(AgentSession.id(backing), backing);
 			registerTestAgentProvider(svc, agent);
 
-			for (let i = 0; i < 50 && (await svc.getRegisteredSessions()).length === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(async () => !((await svc.getRegisteredSessions()).length === 0));
 
 			assert.deepStrictEqual({
 				catalogCalls: agent.catalogCalls,
@@ -14783,9 +14783,7 @@ suite('AgentService (node dispatcher)', () => {
 				};
 
 				agent.fireDiscoveredChats([{ ...metadata(absent), external: true }]);
-				for (let i = 0; i < 50 && !await database.getSessionV2(absent.toString()); i++) {
-					await timeout(0);
-				}
+				await waitUntil(async () => !!await database.getSessionV2(absent.toString()));
 
 				assert.deepStrictEqual({
 					exclusionAfterEnumeration,
@@ -14935,9 +14933,7 @@ suite('AgentService (node dispatcher)', () => {
 				await (svc as unknown as { _ensureSessionsV2Imported(provider: IAgent, force: boolean): Promise<void> })._ensureSessionsV2Imported(agent, false);
 				const markerFastDatabaseOpens = [...perSession.databaseOpens];
 				agent.fireDiscoveredChats([{ ...metadata(stale), external: true }]);
-				for (let i = 0; i < 50 && !(await database.getSessionV2(stale.toString())); i++) {
-					await timeout(0);
-				}
+				await waitUntil(async () => !!(await database.getSessionV2(stale.toString())));
 
 				assert.deepStrictEqual({
 					staleExclusion,
@@ -15135,15 +15131,11 @@ suite('AgentService (node dispatcher)', () => {
 			].sort((a, b) => a.session.localeCompare(b.session)));
 
 			agent.fireDiscoveredChats([discoveredChat(external)]);
-			for (let i = 0; i < 50 && (await svc.getRegisteredSessions()).length < 2; i++) {
-				await timeout(0);
-			}
+			await waitUntil(async () => !((await svc.getRegisteredSessions()).length < 2));
 			assert.deepStrictEqual({ externalCalls: agent.externalCalls, legacyCalls: agent.legacyCalls }, { externalCalls: 1, legacyCalls: 1 });
 
 			agent.fireDiscoveredChats([discoveredChat(legacy)]);
-			for (let i = 0; i < 50 && (await svc.getRegisteredSessions()).length < 2; i++) {
-				await timeout(0);
-			}
+			await waitUntil(async () => !((await svc.getRegisteredSessions()).length < 2));
 			assert.deepStrictEqual({ externalCalls: agent.externalCalls, legacyCalls: agent.legacyCalls }, { externalCalls: 1, legacyCalls: 1 });
 		});
 
@@ -15372,9 +15364,7 @@ suite('AgentService (node dispatcher)', () => {
 
 			const first = svc.listSessions();
 			const second = svc.listSessions();
-			for (let i = 0; i < 20 && agent.listCalls === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(agent.listCalls === 0));
 			let listingSettled = false;
 			void first.then(() => listingSettled = true);
 			for (let i = 0; i < 20 && !listingSettled; i++) {
@@ -15424,9 +15414,7 @@ suite('AgentService (node dispatcher)', () => {
 
 			const listing = svc.listSessions();
 			await fallbackStarted.p;
-			for (let i = 0; i < 50 && !await database.getSessionV2(discovered.toString()); i++) {
-				await timeout(0);
-			}
+			await waitUntil(async () => !!await database.getSessionV2(discovered.toString()));
 			releaseFallback.complete();
 
 			assert.deepStrictEqual(
@@ -15472,9 +15460,7 @@ suite('AgentService (node dispatcher)', () => {
 			assert.deepStrictEqual(await svc.getRegisteredSessions(), []);
 
 			agent.fireDiscoveredChats([discoveredChat(legacy)]);
-			for (let i = 0; i < 50 && (await svc.getRegisteredSessions()).length === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(async () => !((await svc.getRegisteredSessions()).length === 0));
 			assert.deepStrictEqual((await svc.listSessions()).map(session => session.session.toString()), [legacy.toString()]);
 			assert.deepStrictEqual((await svc.getRegisteredSessions()).map(session => session.toString()), [legacy.toString()]);
 		});
@@ -15523,9 +15509,7 @@ suite('AgentService (node dispatcher)', () => {
 			assert.strictEqual(automationRefreshes, 0);
 
 			await migrationGate.complete();
-			for (let i = 0; i < 20 && automationRefreshes === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(automationRefreshes === 0));
 			assert.strictEqual(automationRefreshes, 1);
 		});
 
@@ -15565,9 +15549,7 @@ suite('AgentService (node dispatcher)', () => {
 			agent.fireDiscoveredChats([discoveredChat(legacy)]);
 
 			// Wait for the fire-and-forget forced re-sweep triggered by the signal.
-			for (let i = 0; i < 50 && (await svc.getRegisteredSessions()).length === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(async () => !((await svc.getRegisteredSessions()).length === 0));
 
 			assert.deepStrictEqual((await svc.getRegisteredSessions()).map(s => s.toString()), [legacy.toString()]);
 			assert.strictEqual(agent.listExternalChatsCalls, 1, 'event payload ingestion must not re-enumerate the provider');
@@ -15710,9 +15692,7 @@ suite('AgentService (node dispatcher)', () => {
 			// The provider's SDK becomes available and requests a retry.
 			agent.enumerable = true;
 			agent.fireDiscoveredChats([discoveredChat(legacy)]);
-			for (let i = 0; i < 50 && (await svc.getRegisteredSessions()).length === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(async () => !((await svc.getRegisteredSessions()).length === 0));
 			assert.deepStrictEqual((await svc.listSessions()).map(s => s.session.toString()), [legacy.toString()]);
 			assert.strictEqual(agent.listExternalChatsCalls, 1);
 		});
@@ -15765,9 +15745,7 @@ suite('AgentService (node dispatcher)', () => {
 			deferred.ready = true;
 			(deferred as unknown as { _sessions: Map<string, URI> })._sessions.set(AgentSession.id(deferredSession), deferredSession);
 			deferred.fireDiscoveredChats([discoveredChat(deferredSession)]);
-			for (let i = 0; i < 50 && !(await db.isSessionsV2Backfilled('claude', AGENT_HOST_CATALOG_PAYLOAD_VERSION)); i++) {
-				await timeout(0);
-			}
+			await waitUntil(async () => !!(await db.isSessionsV2Backfilled('claude', AGENT_HOST_CATALOG_PAYLOAD_VERSION)));
 
 			assert.deepStrictEqual({
 				markerAfterReadiness: await db.isSessionsV2Backfilled('claude', AGENT_HOST_CATALOG_PAYLOAD_VERSION),
@@ -15832,9 +15810,7 @@ suite('AgentService (node dispatcher)', () => {
 			(agent as unknown as { _sessions: Map<string, URI> })._sessions.set(AgentSession.id(legacy), legacy);
 			registerTestAgentProvider(svc, agent);
 
-			for (let i = 0; i < 50 && (await svc.getRegisteredSessions()).length === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(async () => !((await svc.getRegisteredSessions()).length === 0));
 
 			assert.deepStrictEqual({
 				catalogCalls: agent.catalogCalls,
@@ -16009,15 +15985,11 @@ suite('AgentService (node dispatcher)', () => {
 			const svc = disposables.add(createTestAgentService(new NullLogService(), fileService, createSessionDataService(), { _serviceBrand: undefined } as IProductService, createNoopGitService()));
 			const agent = disposables.add(new SingleFlightRetryAgent('copilot'));
 			registerTestAgentProvider(svc, agent);
-			for (let i = 0; i < 1000 && agent.catalogCalls === 0; i++) {
-				await timeout(5);
-			}
+			await waitUntil(() => !(agent.catalogCalls === 0));
 
 			const last30Days = svc.listSessions(AgentHostExternalSessionsMode.Last30Days);
 			const recent = svc.listSessions(AgentHostExternalSessionsMode.Recent);
-			for (let i = 0; i < 1000 && agent.catalogCalls < 2; i++) {
-				await timeout(5);
-			}
+			await waitUntil(() => !(agent.catalogCalls < 2));
 			assert.strictEqual(agent.catalogCalls, 2, 'overlapping computations must share the replacement retry');
 			retryGate.complete();
 			await Promise.all([last30Days, recent]);
@@ -16054,9 +16026,7 @@ suite('AgentService (node dispatcher)', () => {
 			const callsAfterFailure = { copilot: copilot.catalogCalls, claude: claude.catalogCalls };
 			claude.available = true;
 			await svc.listSessions();
-			for (let i = 0; i < 50 && !await db.isSessionsV2Backfilled('claude', AGENT_HOST_CATALOG_PAYLOAD_VERSION); i++) {
-				await timeout(0);
-			}
+			await waitUntil(async () => !!await db.isSessionsV2Backfilled('claude', AGENT_HOST_CATALOG_PAYLOAD_VERSION));
 			const [first, second] = await Promise.all([svc.listSessions(), svc.listSessions()]);
 
 			assert.deepStrictEqual({
@@ -16113,9 +16083,7 @@ suite('AgentService (node dispatcher)', () => {
 			// Start the first (non-forced) sweep and let it stall inside
 			// `listExternalChats` before it can see any sessions.
 			const first = svc.listSessions();
-			for (let i = 0; i < 20 && agent.listCalls === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(agent.listCalls === 0));
 			assert.strictEqual(agent.listCalls, 1);
 
 			// While the first sweep is still gated, a session becomes
@@ -16378,9 +16346,7 @@ suite('AgentService (node dispatcher)', () => {
 			// Let the automatic non-forced first sweep (from `registerProvider`)
 			// start, then release and await it to completion so its entry is
 			// cleared — the provider has no in-flight backfill afterward.
-			for (let i = 0; i < 20 && agent.listCalls === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(agent.listCalls === 0));
 			assert.strictEqual(agent.listCalls, 1);
 			agent.releaseCall(1);
 			await svc.listSessions();
@@ -16391,9 +16357,7 @@ suite('AgentService (node dispatcher)', () => {
 			const discovered = AgentSession.uri('copilot', 'repeated-discovery');
 			agent.fireDiscoveredChats([discoveredChat(discovered)]);
 			agent.fireDiscoveredChats([discoveredChat(discovered)]);
-			for (let i = 0; i < 50 && (await svc.getRegisteredSessions()).length === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(async () => !((await svc.getRegisteredSessions()).length === 0));
 			assert.deepStrictEqual({
 				listCalls: agent.listCalls,
 				registered: (await svc.getRegisteredSessions()).map(session => session.toString()),
@@ -16437,9 +16401,7 @@ suite('AgentService (node dispatcher)', () => {
 
 			// Call #1: the initial non-forced sweep. Let it start and gate.
 			const first = svc.listSessions();
-			for (let i = 0; i < 20 && agent.listCalls === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(agent.listCalls === 0));
 			assert.strictEqual(agent.listCalls, 1);
 
 			const discovered = AgentSession.uri('copilot', 'in-flight-discovery');
@@ -16449,9 +16411,7 @@ suite('AgentService (node dispatcher)', () => {
 			agent.releaseCall(1);
 			await first;
 			agent.fireDiscoveredChats([discoveredChat(discovered)]);
-			for (let i = 0; i < 50 && (await svc.getRegisteredSessions()).length === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(async () => !((await svc.getRegisteredSessions()).length === 0));
 			assert.deepStrictEqual({
 				listCalls: agent.listCalls,
 				registered: (await svc.getRegisteredSessions()).map(session => session.toString()),
@@ -16922,9 +16882,7 @@ suite('AgentService (node dispatcher)', () => {
 			registerTestAgentProvider(svc, agent);
 			const sessionResource = (await agent.listSessions())[0].session;
 			agent.fireDiscoveredChats([discoveredChat(sessionResource)]);
-			for (let i = 0; i < 50 && (await svc.getRegisteredSessions()).length === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(async () => !((await svc.getRegisteredSessions()).length === 0));
 			agent.sessionMessages = [];
 
 			const before = await svc.listSessions();
@@ -17265,9 +17223,7 @@ suite('AgentService (node dispatcher)', () => {
 			await waitForSessionListReconciliation(svc);
 			registerTestAgentProvider(svc, agent);
 			agent.fireDiscoveredChats([discoveredChat(session)]);
-			for (let i = 0; i < 50 && (await svc.getRegisteredSessions()).length === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(async () => !((await svc.getRegisteredSessions()).length === 0));
 			await svc.whenCatalogReconciliationIdle();
 			(svc as unknown as { _invalidateSessionList(): void })._invalidateSessionList();
 			catalogDatabase.deferReads = true;
@@ -21168,9 +21124,7 @@ suite('AgentService (node dispatcher)', () => {
 			const listener = localService.onDidNotification(n => notifications.push(n));
 			localService.dispatchAction(surfaced, { type: ActionType.SessionIsArchivedChanged, isArchived: true }, 'c', 1, AgentHostClientType.EditorWindow);
 			localService.dispatchAction(liveSession, { type: ActionType.SessionIsArchivedChanged, isArchived: true }, 'c', 2, AgentHostClientType.EditorWindow);
-			for (let i = 0; i < 30; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !!notifications.some(n => n.type === 'root/sessionSummaryChanged' && n.session === liveSession));
 			listener.dispose();
 
 			const published = notifications.find(n => n.type === 'root/sessionSummaryChanged' && n.session === liveSession);
@@ -22945,9 +22899,7 @@ suite('AgentService (node dispatcher)', () => {
 				message: { text: 'Continue', origin: { kind: MessageKind.User } },
 			}, 'client-1', 1);
 
-			for (let i = 0; i < 50 && getStateManager(service).getChatState(childChat.toString())?.activeTurn?.id !== 'continued-turn'; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(getStateManager(service).getChatState(childChat.toString())?.activeTurn?.id !== 'continued-turn'));
 
 			assert.strictEqual(getStateManager(service).getChatState(childChat.toString())?.activeTurn?.id, 'continued-turn');
 		});
@@ -25836,10 +25788,10 @@ suite('AgentService (node dispatcher)', () => {
 			const backingDb = perSession.database(replacement);
 			await waitForMetadata(backingDb, 'peerChatBacking', peerUri.toString());
 			let catalog = await readCatalog(sessionDb, localService, session);
-			for (let i = 0; i < 50 && catalog.find(entry => entry.uri === peerUri.toString())?.providerData !== 'replacement-data'; i++) {
-				await timeout(0);
+			await waitUntil(async () => {
 				catalog = await readCatalog(sessionDb, localService, session);
-			}
+				return catalog.find(entry => entry.uri === peerUri.toString())?.providerData === 'replacement-data';
+			});
 
 			assert.deepStrictEqual({
 				providerData: catalog.find(entry => entry.uri === peerUri.toString())?.providerData,
@@ -26752,9 +26704,7 @@ suite('AgentService (node dispatcher)', () => {
 
 			const first = localService.subscribe(firstPeer, 'first-reader');
 			const second = localService.subscribe(secondPeer, 'second-reader');
-			for (let i = 0; i < 50 && started.size < 2; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(started.size < 2));
 			const startedBeforeCompletion = [...started].sort();
 			gates.get(firstPeer.toString())!.complete();
 			gates.get(secondPeer.toString())!.complete();
@@ -26834,14 +26784,10 @@ suite('AgentService (node dispatcher)', () => {
 				startedAt: '2025-01-01T00:00:00.000Z',
 				message: { text: 'Hello', origin: { kind: MessageKind.User } },
 			}, 'client-1', 1);
-			for (let i = 0; i < 50 && materializeCalls === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(materializeCalls === 0));
 			const stateWhileBlocked = getStateManager(localService).getChatState(peerUri.toString());
 			materialization.complete();
-			for (let i = 0; i < 50 && getStateManager(localService).getChatState(peerUri.toString())?.activeTurn?.id !== 'turn-1'; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(getStateManager(localService).getChatState(peerUri.toString())?.activeTurn?.id !== 'turn-1'));
 			const stateAfterResolution = getStateManager(localService).getChatState(peerUri.toString());
 
 			assert.deepStrictEqual({
@@ -26878,14 +26824,10 @@ suite('AgentService (node dispatcher)', () => {
 				startedAt: '2025-01-01T00:00:00.000Z',
 				message: { text: 'Hello after restart', origin: { kind: MessageKind.User } },
 			}, 'client-1', 1);
-			for (let i = 0; i < 50 && restoreCalls === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(restoreCalls === 0));
 			const stateWhileBlocked = getStateManager(localService).getChatState(chat.toString());
 			restoration.complete();
-			for (let i = 0; i < 50 && getStateManager(localService).getChatState(chat.toString())?.activeTurn?.id !== 'turn-1'; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(getStateManager(localService).getChatState(chat.toString())?.activeTurn?.id !== 'turn-1'));
 			const stateAfterRestoration = getStateManager(localService).getChatState(chat.toString());
 
 			assert.deepStrictEqual({
@@ -26922,14 +26864,10 @@ suite('AgentService (node dispatcher)', () => {
 				type: ActionType.SessionConfigChanged,
 				config: { [SessionConfigKey.AutoApprove]: 'default' },
 			}, 'client-1', 1);
-			for (let i = 0; i < 50 && restoreCalls === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(restoreCalls === 0));
 			const stateWhileBlocked = getStateManager(localService).getSessionState(session.toString());
 			restoration.complete();
-			for (let i = 0; i < 50 && getStateManager(localService).getSessionState(session.toString())?.config?.values[SessionConfigKey.AutoApprove] !== 'default'; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(getStateManager(localService).getSessionState(session.toString())?.config?.values[SessionConfigKey.AutoApprove] !== 'default'));
 			const stateAfterRestoration = getStateManager(localService).getSessionState(session.toString());
 
 			assert.deepStrictEqual({
@@ -26970,9 +26908,7 @@ suite('AgentService (node dispatcher)', () => {
 			await localService.restoreSession(session);
 
 			const firstSubscribe = localService.subscribe(peerUri, 'first-reader');
-			for (let i = 0; i < 50 && materializeCalls === 0; i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !(materializeCalls === 0));
 			const firstSubscribeRejected = assert.rejects(firstSubscribe, /invalidated/);
 			const dispose = localService.disposeSession(session);
 			firstMaterialization.complete();
@@ -30259,9 +30195,7 @@ suite('AgentService (node dispatcher)', () => {
 			const branchChangeset = buildBranchChangesetUri(buildFolderChangesetOwnerUri(session.toString(), getWorkingDirectoryScopeId([worktreeDir.toString()])));
 			localService.addSubscriber(URI.parse(branchChangeset), 'client-1');
 			const worktreeFile = URI.joinPath(worktreeDir, 'dirty.ts').toString();
-			for (let i = 0; i < 20 && !getStateManager(localService).getChangesetState(uncommittedChangeset)?.files.some(file => file.id === worktreeFile); i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !!getStateManager(localService).getChangesetState(uncommittedChangeset)?.files.some(file => file.id === worktreeFile));
 
 			assert.deepStrictEqual({
 				beforeMaterialization,

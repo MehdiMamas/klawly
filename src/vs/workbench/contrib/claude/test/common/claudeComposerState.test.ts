@@ -4,9 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 
 import assert from 'assert';
+import { URI } from '../../../../../base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
 import { AgentReducerEvent, EMPTY_AGENT_VIEW_STATE, reduceAgentState } from '../../../../services/claude/common/claudeAgentState.js';
-import { claudeComposerMeta, claudeContextUsage, claudeRelativeFolder, claudeRuntimeModel, claudeSlashDraftWithText, claudeTodoProgress, EMPTY_COMPOSER_META, foldClaudeRuntimeModel, showClaudeContextRing, showClaudeTodos, spliceClaudeMention } from '../../common/claudeComposerState.js';
+import { claudeComposerMeta, claudeContextUsage, claudeDropPlan, claudeRelativeFolder, claudeRuntimeModel, claudeSlashDraftWithText, claudeTodoProgress, EMPTY_COMPOSER_META, foldClaudeRuntimeModel, showClaudeContextRing, showClaudeTodos, spliceClaudeMention } from '../../common/claudeComposerState.js';
 
 suite('Claude composer state', () => {
 	ensureNoDisposablesAreLeakedInTestSuite();
@@ -110,5 +111,60 @@ suite('Claude composer state', () => {
 			claudeSlashDraftWithText('goal', 'ship it', 'also fix the tests'),
 			claudeSlashDraftWithText('goal', 'ship it', '/goal old outcome'),
 		], ['/goal ship it', '/goal ship it', '/goal ship it\nalso fix the tests', '/goal ship it']);
+	});
+
+	suite('claudeDropPlan', () => {
+		// fsPath uses the platform separator, so expected paths go through the same conversion
+		const fs = (path: string) => URI.file(path).fsPath;
+		const inside = (path: string) => path.startsWith(fs('/work/'));
+		const file = (name: string, type: string, path?: string) => ({ name, type, path });
+
+		test('a screenshot dropped from the Desktop attaches as bytes and never reaches the dialog list', () => {
+			assert.deepStrictEqual(claudeDropPlan([file('shot.png', 'image/png', '/home/me/Desktop/shot.png')], ['/home/me/Desktop/shot.png'], inside), { images: [0], paths: [], nothing: false });
+		});
+
+		test('an image also reported by the editor drop data is attached once', () => {
+			assert.deepStrictEqual(claudeDropPlan([file('a.jpg', 'image/jpeg')], [], inside), { images: [0], paths: [], nothing: false });
+			assert.deepStrictEqual(claudeDropPlan([file('a.jpg', 'image/jpeg', '/tmp/a.jpg')], ['/tmp/a.jpg'], inside).images, [0]);
+		});
+
+		test('an image inside the workspace is attached by reference, once', () => {
+			assert.deepStrictEqual(claudeDropPlan([file('a.png', 'image/png', '/work/a.png')], ['/work/a.png'], inside), { images: [], paths: [fs('/work/a.png')], nothing: false });
+		});
+
+		test('a non-image file with a path goes to paths as before', () => {
+			assert.deepStrictEqual(claudeDropPlan([file('a.ts', 'video/mp2t', '/work/a.ts')], [], inside), { images: [], paths: [fs('/work/a.ts')], nothing: false });
+		});
+
+		test('a file with a path but no type goes to paths', () => {
+			assert.deepStrictEqual(claudeDropPlan([file('notes', '', '/work/notes')], [], inside), { images: [], paths: [fs('/work/notes')], nothing: false });
+		});
+
+		test('a file with no path and no type attaches nothing and asks for the notice', () => {
+			assert.deepStrictEqual(claudeDropPlan([file('promised', '')], [], inside), { images: [], paths: [], nothing: true });
+		});
+
+		test('an explorer or editor tab drag with no files has no notice', () => {
+			assert.deepStrictEqual(claudeDropPlan([], ['/work/a.ts'], inside), { images: [], paths: [fs('/work/a.ts')], nothing: false });
+		});
+
+		test('a plain text drop or an empty drop has no notice', () => {
+			assert.strictEqual(claudeDropPlan([], [], inside).nothing, false);
+		});
+
+		test('several images dropped together keep the drop order', () => {
+			assert.deepStrictEqual(claudeDropPlan([file('1.png', 'image/png'), file('2.webp', 'image/webp'), file('3.gif', 'image/gif', '/tmp/3.gif')], [], inside).images, [0, 1, 2]);
+		});
+
+		test('an svg or heic follows the path flow, not the bytes flow', () => {
+			assert.deepStrictEqual(claudeDropPlan([file('a.svg', 'image/svg+xml', '/home/me/a.svg'), file('b.heic', 'image/heic', '/home/me/b.heic')], [], inside), { images: [], paths: [fs('/home/me/a.svg'), fs('/home/me/b.heic')], nothing: false });
+		});
+
+		test('the same file in differently written forms is one entry', () => {
+			const plan = claudeDropPlan([file('B.png', 'image/png', 'C:/a/B.png')], ['c:/a/B.png'], () => true);
+			assert.strictEqual(plan.paths.length, 1);
+			const outside = claudeDropPlan([file('B.png', 'image/png', 'C:/a/B.png')], ['c:/a/B.png'], () => false);
+			assert.deepStrictEqual({ images: outside.images, paths: outside.paths }, { images: [0], paths: [] });
+		});
 	});
 });
