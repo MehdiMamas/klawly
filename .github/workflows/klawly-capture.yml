@@ -6,9 +6,6 @@ name: Klawly capture
 #   gh workflow run klawly-capture.yml --ref <branch>
 # shots.md in the artifact lists every file and every shot that could not be reached.
 on:
-  # Temporary: a workflow that is not on main yet cannot be dispatched; removed before merge.
-  push:
-    branches: [klawly-capture]
   workflow_dispatch:
     inputs:
       themes:
