@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import assert from 'assert';
-import { timeout } from '../../../../base/common/async.js';
+import { retry, timeout } from '../../../../base/common/async.js';
 import { Emitter, Event } from '../../../../base/common/event.js';
 import { DisposableStore } from '../../../../base/common/lifecycle.js';
 import { Schemas } from '../../../../base/common/network.js';
@@ -644,8 +644,9 @@ suite('AgentService - chats with their own agent', () => {
 		const { session, chat } = await createSessionWithSecondChat(service);
 		const subagent = URI.parse(buildChatUri(session, 'subagent'));
 		second.spawnEmitter.fire({ session, chat: subagent, parent: { chat, toolCallId: 'tool-1' }, title: 'Worker' });
-		await timeout(10);
 		const database = getTestAgentHostDatabase(service);
+		// The subagent's agent is recorded asynchronously; wait for it rather than a fixed delay.
+		await retry(async () => assert.ok((await database.readChatAgentProviders?.())?.has(subagent.toString())), 50, 100);
 		const before = [...(await database.readChatAgentProviders?.())?.keys() ?? []].sort();
 
 		await service.disposeChat(session, chat);

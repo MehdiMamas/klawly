@@ -7,6 +7,9 @@ import { DisposableStore, IDisposable } from '../../../../../base/common/lifecyc
 import { MenuRegistry } from '../../../../../platform/actions/common/actions.js';
 import { CommandsRegistry } from '../../../../../platform/commands/common/commands.js';
 import { KeybindingsRegistry } from '../../../../../platform/keybinding/common/keybindingsRegistry.js';
+import { Registry } from '../../../../../platform/registry/common/platform.js';
+import { IEditorPaneRegistry } from '../../../../browser/editor.js';
+import { EditorExtensions, IEditorFactoryRegistry } from '../../../../common/editor.js';
 
 /**
  * Runs `register` and returns a disposable that removes every command, menu item and keybinding it
@@ -15,12 +18,14 @@ import { KeybindingsRegistry } from '../../../../../platform/keybinding/common/k
  */
 export function captureRegistrations(register: () => void): IDisposable {
 	const store = new DisposableStore();
-	const registries = [CommandsRegistry, MenuRegistry, KeybindingsRegistry] as unknown as Record<string, (...args: unknown[]) => IDisposable>[];
+	const registries = [CommandsRegistry, MenuRegistry, KeybindingsRegistry, Registry.as<IEditorFactoryRegistry>(EditorExtensions.EditorFactory), Registry.as<IEditorPaneRegistry>(EditorExtensions.EditorPane)] as unknown as Record<string, (...args: unknown[]) => IDisposable>[];
 	const methods: [Record<string, (...args: unknown[]) => IDisposable>, string][] = [
 		[registries[0], 'registerCommand'],
 		[registries[1], 'appendMenuItem'],
 		[registries[1], 'addCommand'],
 		[registries[2], 'registerKeybindingRule'],
+		[registries[3], 'registerEditorSerializer'],
+		[registries[4], 'registerEditorPane'],
 	];
 	const originals = methods.map(([target, name]) => target[name]);
 	methods.forEach(([target, name], index) => {

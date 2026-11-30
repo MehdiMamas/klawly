@@ -10,9 +10,20 @@ import { matchesBaseContiguousSubString, matchesWords, or } from '../../../../..
 import { CommandsRegistry } from '../../../../../platform/commands/common/commands.js';
 import { MenuId, MenuRegistry, isIMenuItem } from '../../../../../platform/actions/common/actions.js';
 import { CLAUDE_APPLY_WORKTREE_COMMAND_ID, CLAUDE_DELETE_WORKTREE_COMMAND_ID, registerClaudeWorktreeCommands, worktreePickItems } from '../../browser/claudeWorktreeCommands.js';
+import { captureRegistrations } from '../../../claude/test/common/captureRegistrations.js';
+import { IDisposable } from '../../../../../base/common/lifecycle.js';
 
 suite('Claude worktree commands', () => {
 	ensureNoDisposablesAreLeakedInTestSuite();
+
+	let registered: IDisposable | undefined;
+	suiteSetup(() => {
+		// Another suite may already have registered them in this process.
+		if (!CommandsRegistry.getCommand(CLAUDE_APPLY_WORKTREE_COMMAND_ID)) {
+			registered = captureRegistrations(registerClaudeWorktreeCommands);
+		}
+	});
+	suiteTeardown(() => registered?.dispose());
 
 	function task(id: string, title: string, filesChanged: number): BackgroundAgentTask {
 		return { id, sessionId: `s-${id}`, repoRoot: '/r', baseRef: 'abc', worktreePath: `/w/${id}`, branchName: `klawly/${id}`, status: 'complete', title, filesChanged, added: 0, removed: 0, testStatus: 'tests not run', conflicts: [], stopped: false };
@@ -31,10 +42,6 @@ suite('Claude worktree commands', () => {
 	});
 
 	test('the Command Palette finds Apply and Delete Worktree by git worktree, branch and their other names (issue 904)', () => {
-		// The claude commands test may already have registered them in this process.
-		if (!CommandsRegistry.getCommand(CLAUDE_APPLY_WORKTREE_COMMAND_ID)) {
-			registerClaudeWorktreeCommands();
-		}
 		const palette = new Map(MenuRegistry.getMenuItems(MenuId.CommandPalette).filter(isIMenuItem).map(item => [item.command.id, item.command]));
 		// The palette matches a filter against "Category: Title" and the English alias, as the commands quick access does.
 		const filter = or(matchesBaseContiguousSubString, matchesWords);
