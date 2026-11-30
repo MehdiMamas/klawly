@@ -259,7 +259,7 @@ export function tailClaudeFeedbackLog(text: string, maxChars: number): string {
 }
 
 function escapeCell(text: string): string {
-	return escapeInline(text).replace(/\|/g, '\\|');
+	return escapeInline(text).replace(/[\\|]/g, '\\$&');
 }
 
 function escapeInline(text: string): string {

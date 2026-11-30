@@ -373,7 +373,7 @@ const NETWORK_COMMAND_PATTERNS: readonly RegExp[] = [
 
 /** Commands that put work where others see it: a push, a pull request, a release, a publish or a deploy (issue 1167). */
 const PUBLISH_COMMAND_PATTERNS: readonly RegExp[] = [
-	/\bgit\s+(-[cC]\s+\S+\s+|-\S+\s+)*push\b/i,
+	/\bgit\s+(-[cC]\s+[^\s-]\S*\s+|-\S+\s+)*push\b/i,
 	/\bgh\s+(pr\s+(create|merge|ready|comment|review)|release\s+(create|upload|edit)|issue\s+(create|comment)|repo\s+create|workflow\s+run)\b/i,
 	/\b(npm|pnpm|yarn|bun)\s+publish\b|\bcargo\s+publish\b|\btwine\s+upload\b|\bdocker\s+push\b/i,
 	/\b(vercel|netlify|firebase|fly|flyctl|wrangler|heroku)\s+(\S+\s+)*(deploy|publish|release)\b|\bvercel\b.*--prod\b|\bterraform\s+apply\b|\bkubectl\s+apply\b/i,

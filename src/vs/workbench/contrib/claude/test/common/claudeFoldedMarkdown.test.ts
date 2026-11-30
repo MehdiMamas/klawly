@@ -57,4 +57,8 @@ suite('Claude folded Markdown (issue 462)', () => {
 			noSummary: [{ kind: 'details', summary: '', body: 'Body\n', open: false, closed: true }],
 		});
 	});
+
+	test('a summary cannot rebuild a tag from nested fragments', () => {
+		assert.strictEqual((splitClaudeFoldedMarkdown('<details>\n<summary><scr<b>ipt></b>Hi</summary>\nx\n</details>')[0] as { summary: string }).summary, 'Hi');
+	});
 });

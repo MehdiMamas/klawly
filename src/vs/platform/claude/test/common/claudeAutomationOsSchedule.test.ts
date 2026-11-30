@@ -51,6 +51,8 @@ suite('claudeAutomationOsSchedule', () => {
 			assert.strictEqual(claudeWindowsQuote('C:\\Program Files\\x.exe'), '"C:\\Program Files\\x.exe"');
 			assert.strictEqual(claudeWindowsQuote('say "hi"'), '"say \\"hi\\""');
 			assert.strictEqual(claudeWindowsQuote(''), '""');
+			assert.strictEqual(claudeWindowsQuote('a\\"b'), '"a\\\\\\"b"');
+			assert.strictEqual(claudeWindowsQuote('C:\\a b\\'), '"C:\\a b\\\\"');
 		});
 
 		test('a weekday morning is one weekly task', () => {
