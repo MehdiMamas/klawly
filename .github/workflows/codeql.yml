@@ -1,7 +1,12 @@
 name: CodeQL
 
-# Manual only: heavy jobs never run on a schedule.
+# Every push to main and every PR (OpenSSF Best Practices: static analysis on each change).
+# Public repo, so hosted-runner minutes are free. No schedule.
 on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions: {}
@@ -17,7 +22,7 @@ concurrency:
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
-    runs-on: vscode-large-runners-ubuntu-8-core
+    runs-on: ubuntu-latest
     permissions:
       actions: read
       contents: read
