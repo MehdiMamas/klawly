@@ -1,0 +1,8 @@
+{
+	"name": "klawly",
+	"description": "The /klawly skill: carry a terminal Claude Code session into Klawly (the IDE) as the same conversation.",
+	"version": "0.1.0",
+	"author": {
+		"name": "MehdiMamas"
+	}
+}
