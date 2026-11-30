@@ -107,6 +107,14 @@ jobs:
           done
           npm run test-node -- "${args[@]}"
 
+      # Ubuntu runners need Chromium's SUID sandbox helper owned by root, as upstream's Linux test steps do.
+      - name: Electron and its sandbox helper
+        if: inputs.tier == '3' || steps.plan.outputs.electron-tests != ''
+        run: |
+          npm run electron
+          sudo chown root .build/electron/chrome-sandbox
+          sudo chmod 4755 .build/electron/chrome-sandbox
+
       - name: Electron tests
         if: inputs.tier == '3' || steps.plan.outputs.electron-tests != ''
         env:
