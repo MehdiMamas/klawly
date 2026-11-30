@@ -9337,6 +9337,7 @@ button.claude-setup-link + button.claude-setup-link {
 	margin: var(--claude-space-2) 0;
 	padding: var(--claude-space-4) var(--claude-space-5);
 	/* DL-07: tone, not an outline; high contrast keeps the edge (DL-02). */
+	border: 0; /* A <button> draws the platform border otherwise (issue 101). */
 	border-radius: var(--claude-radius-xl); /* DL-03: a card */
 	background: var(--claude-bg-card);
 	color: var(--claude-fg);
