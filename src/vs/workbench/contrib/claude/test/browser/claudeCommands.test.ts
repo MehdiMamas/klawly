@@ -366,9 +366,11 @@ suite('Claude commands (spec 45)', () => {
 	let menuItems: IDisposable | undefined;
 	let registered: IDisposable | undefined;
 	suiteSetup(() => {
-		registered = captureRegistrations(registerAll);
-		unregisterBackground = registerBackground();
-		menuItems = registerClaudeMenuItems();
+		registered = captureRegistrations(() => {
+			registerAll();
+			unregisterBackground = registerBackground();
+			menuItems = registerClaudeMenuItems();
+		});
 	});
 	suiteTeardown(() => {
 		unregisterBackground();

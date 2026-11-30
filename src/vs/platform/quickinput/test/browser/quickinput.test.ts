@@ -355,6 +355,7 @@ suite('QuickInput', () => { // https://github.com/microsoft/vscode/issues/147543
 		]);
 	});
 
+	// Klawly renders a labelled separator as its own header row, so the inline section label never shows.
 	test('filtering does not carry a section label across an unlabelled boundary', () => {
 		controller.layout({ height: 500, width: 600 }, 0);
 		const picker = store.add(controller.createQuickPick({ useSeparators: true }));
@@ -367,15 +368,15 @@ suite('QuickInput', () => { // https://github.com/microsoft/vscode/issues/147543
 			states.push({
 				query,
 				active: picker.activeItems.map(item => item.label),
-				sections: Array.from(fixture.querySelectorAll<HTMLElement>('.quick-input-list-separator-as-item'))
+				sections: Array.from(fixture.querySelectorAll<HTMLElement>('.quick-input-list-separator'))
 					.filter(element => element.style.display !== 'none')
 					.map(element => element.textContent),
 			});
 		}
 		assert.deepStrictEqual(states, [
 			{ query: 'berry', active: ['berry'], sections: [] },
-			{ query: 'apple', active: ['apple'], sections: ['A'] },
-			{ query: '', active: ['apple'], sections: ['A'] },
+			{ query: 'apple', active: ['apple'], sections: [] },
+			{ query: '', active: ['apple'], sections: [] },
 		]);
 	});
 

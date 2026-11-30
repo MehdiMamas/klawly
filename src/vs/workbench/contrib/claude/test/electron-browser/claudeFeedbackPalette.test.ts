@@ -17,12 +17,14 @@ suite('Klawly Send Feedback in the Command Palette (issue 795)', () => {
 	ensureNoDisposablesAreLeakedInTestSuite();
 
 	let registered: IDisposable | undefined;
-	suiteTeardown(() => registered?.dispose());
-
-	test('"bug" finds Send Feedback at a word start, so it ranks above the Debug commands that match only inside "Debug"', () => {
+	suiteSetup(() => {
 		if (!CommandsRegistry.getCommand(CLAUDE_SEND_FEEDBACK_COMMAND_ID)) {
 			registered = captureRegistrations(registerClaudeFeedback);
 		}
+	});
+	suiteTeardown(() => registered?.dispose());
+
+	test('"bug" finds Send Feedback at a word start, so it ranks above the Debug commands that match only inside "Debug"', () => {
 		const title = MenuRegistry.getMenuItems(MenuId.CommandPalette).filter(isIMenuItem).find(item => item.command.id === CLAUDE_SEND_FEEDBACK_COMMAND_ID)?.command.title;
 		const original = typeof title === 'string' ? title : title?.original ?? '';
 		// The commands quick access shows "Category: Title" and keeps the English "Category: original" as the alias.
