@@ -203,7 +203,7 @@ suite('localModel server supervisor (§5.8)', () => {
 		const afterRelease = await outcomeOf(second.supervisor.start(other));
 		assert.deepStrictEqual({ whileHeld, error, check, terminated: second.control.terminated, afterRelease, spawns: second.spawner.processes.length, events: second.events.map(event => event.event) }, {
 			whileHeld: 'ownedElsewhere',
-			error: { code: 'ownedElsewhere', message: 'Other can\'t start while another VS Code instance is running an on-device model.', actions: [] },
+			error: { code: 'ownedElsewhere', message: 'Other can\'t start while another Klawly instance is running an on-device model.', actions: [] },
 			check: 'ownedElsewhere',
 			terminated: [],
 			afterRelease: 'started',
@@ -759,7 +759,7 @@ suite('localModel server supervisor (§5.8)', () => {
 		const state = supervisor.state.get();
 		assert.deepStrictEqual({ error, state: { server: state.server, error: state.error }, spawned: spawner.processes.map(child => ({ pid: child.pid, exited: child.hasExited })), record: await readRecord(), lockFree: await lockIsFree(), events: events.map(event => event.event) }, {
 			error: 'startFailed',
-			state: { server: 'error', error: { code: 'startFailed', message: 'Qwen 0.5B was stopped because VS Code couldn\'t record its server process on disk. Select Retry to try again.', actions: ['retry'] } },
+			state: { server: 'error', error: { code: 'startFailed', message: 'Qwen 0.5B was stopped because Klawly couldn\'t record its server process on disk. Select Retry to try again.', actions: ['retry'] } },
 			spawned: [{ pid: 4000, exited: true }],
 			record: undefined,
 			lockFree: true,

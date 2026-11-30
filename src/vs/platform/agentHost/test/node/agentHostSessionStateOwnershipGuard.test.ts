@@ -112,7 +112,6 @@ const ALLOWLIST: readonly IAllowance[] = [
 	{ file: 'chatContributions/sessionTitle/sessionTitleContribution.ts', key: 'customChatTitleMetadataKey', count: 1, removedBy: 'permanent', reason: 'hydration fallback for chats central state never imported (provider-discovered legacy chats): only an older build wrote their title, to session.db' },
 	{ file: 'agentService.ts', key: 'SESSION_CUSTOM_TITLE_KEY', count: 1, removedBy: 'permanent', reason: 'fallback read of the default chat\'s own database, not the session database' },
 	// Provider-owned databases (design §4.5).
-	{ file: 'claude/claudeSessionMetadataStore.ts', key: 'AH_META_WORKSPACELESS_DB_KEY', count: 1, removedBy: 'permanent', reason: 'provider hasKnownSession reads its own default-chat db (design §4.5)' },
 	{ file: 'codex/codexSessionMetadataStore.ts', key: 'AH_META_WORKSPACELESS_DB_KEY', count: 1, removedBy: 'permanent', reason: 'provider hasKnownSession reads its own default-chat db (design §4.5)' },
 	{ file: 'copilot/copilotAgent.ts', key: 'AH_META_IS_READ_DB_KEY', count: 1, removedBy: 'permanent', reason: 'adoption flow reads the provider-owned db (design §4.5)' },
 	{ file: 'copilot/copilotAgent.ts', key: 'SESSION_CUSTOM_TITLE_KEY', count: 1, removedBy: 'permanent', reason: 'adoption flow reads the provider-owned db (design §4.5)' },

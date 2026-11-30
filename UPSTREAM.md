@@ -114,3 +114,4 @@ Known conflicts:
 - `src/vs/code/electron-main/app.ts` — `afterWindowOpen` registers Klawly's automations login item (`registerClaudeLoginItem`) and, when the process was started with `--background-start`, minimizes the windows it opened; `src/vs/platform/environment/common/argv.ts` and `node/argv.ts` declare `background-start`. The scheduler lives in the workbench window, so a login start cannot be fully headless (issue 463)
 
 - 1.145: upstream removed the raw GitHub REST client (`acquireSessionClient`, `transport.rest`). Klawly's Claude cards (`claudeGitHubDetails.ts`, `claudeReviewerSuggestions.ts`, `claudeReviewBotService.ts`) now call api.github.com through `IRequestService` in `claudeGitHubRest.ts`, with the accounts menu's token.
+- 1.145 tests: dropped the AgentService saved git-blob read test (it relied on the deleted Claude saved-chat reader); the agentHost guards no longer scan the deleted claude provider files; wording tests expect Klawly.

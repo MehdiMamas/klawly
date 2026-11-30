@@ -12,7 +12,7 @@ suite('SessionApplication', () => {
 
 	test('groups client slugs and cloud event types by the surface that started the session', () => {
 		const surfaces: Record<string, readonly string[]> = {
-			'vscode: VS Code': ['vscode', 'copilot-vscode', 'vscode-editor-window', 'vscode-agents-window', 'visual_studio_code_remote_agent_tool_invoked'],
+			'vscode: Klawly': ['vscode', 'copilot-vscode', 'vscode-editor-window', 'vscode-agents-window', 'visual_studio_code_remote_agent_tool_invoked'],
 			'github/cli: Copilot CLI': ['github/cli', 'copilot-cli', 'cli_delegate_command', 'gh_cli'],
 			'github/autopilot: Copilot App': ['github/autopilot', 'copilot-app'],
 			'copilot-mobile: GitHub Mobile': ['copilot-mobile-ios', 'copilot-mobile-android', 'ios_mobile_mission_control', 'android_mobile_mission_control', 'ios_mobile_repo_profile', 'android_mobile_repo_profile'],
@@ -57,7 +57,7 @@ suite('SessionApplication', () => {
 		assert.deepStrictEqual([
 			'visual_studio_code_remote_agent_tool_invoked', 'slack', 'teams', 'issues_agent_assignment', 'custom_client',
 		].map(name => getSessionApplication(name)), [
-			{ id: 'vscode', label: 'VS Code' },
+			{ id: 'vscode', label: 'Klawly' },
 			{ id: 'slack', label: 'Slack' },
 			{ id: 'teams', label: 'Microsoft Teams' },
 			{ id: 'copilot-web', label: 'GitHub' },
