@@ -235,7 +235,10 @@ export class ClaudeGitHubDetailsService extends Disposable implements IClaudeGit
 		let checks: ClaudeGitHubChecks | undefined;
 		if (pullRequest.headSha && pullRequest.details.state === 'open') {
 			try {
-				checks = checksFromRest(await read(`${repository}/commits/${encodeURIComponent(pullRequest.headSha)}/check-runs?per_page=100`));
+				const commit = `${repository}/commits/${encodeURIComponent(pullRequest.headSha)}`;
+				// Repositories that report CI as legacy commit statuses have no check runs.
+				const [runs, statuses] = await Promise.all([read(`${commit}/check-runs?per_page=100`), read(`${commit}/status?per_page=100`)]);
+				checks = checksFromRest(runs, statuses);
 			} catch (error) {
 				this._log.debug('[Claude] GitHub checks failed', error);
 			}

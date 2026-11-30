@@ -181,7 +181,7 @@ class SessionReviewBotGitHub implements ClaudeReviewBotGitHub {
 		if (!session) {
 			throw new GitHubRequestError('Sign in to GitHub from the accounts menu first', 'authentication');
 		}
-		const path = `/repos/${pullRequest.owner}/${pullRequest.repo}/${route}`;
+		const path = `/repos/${encodeURIComponent(pullRequest.owner)}/${encodeURIComponent(pullRequest.repo)}/${route}`;
 		const response = await githubRest(this._requests, method, path, signal, { token: session.accessToken, body });
 		if (response.statusCode < 200 || response.statusCode >= 300) {
 			throw new GitHubRequestError(`GitHub answered ${response.statusCode}`, 'unknown', response.statusCode);

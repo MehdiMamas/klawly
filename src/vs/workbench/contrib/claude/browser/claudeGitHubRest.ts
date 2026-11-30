@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { CancellationTokenSource } from '../../../../base/common/cancellation.js';
+import { CancellationError } from '../../../../base/common/errors.js';
 import { GitHubRequestError } from '../../../../platform/github/common/githubTypes.js';
 import { asText, IRequestService } from '../../../../platform/request/common/request.js';
 
@@ -14,6 +15,9 @@ export const GITHUB_API = 'https://api.github.com';
  * Upstream 1.145 dropped the raw REST client the Claude cards used, so they go through the request service.
  */
 export async function githubRest(requests: IRequestService, method: 'GET' | 'POST', path: string, signal: AbortSignal, options: { readonly token?: string; readonly body?: object } = {}): Promise<{ readonly statusCode: number; readonly data: unknown }> {
+	if (signal.aborted) {
+		throw new CancellationError();
+	}
 	const cancellation = new CancellationTokenSource();
 	const abort = () => cancellation.cancel();
 	signal.addEventListener('abort', abort);
