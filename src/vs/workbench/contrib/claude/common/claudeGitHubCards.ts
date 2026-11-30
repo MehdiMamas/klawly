@@ -66,7 +66,8 @@ export type ClaudeGitHubDetails = ClaudeGitHubPullRequestDetails | ClaudeGitHubI
 /** What the workbench knows about a pull request or issue beyond its URL. */
 export type ClaudeGitHubDetailsState =
 	| { readonly status: 'loading' }
-	| { readonly status: 'loaded'; readonly details: ClaudeGitHubDetails }
+	/** `anonymous` is set when the answer came from the signed-out read, which only a public repository gives. */
+	| { readonly status: 'loaded'; readonly details: ClaudeGitHubDetails; readonly anonymous?: true }
 	/** GitHub hides the repository (private, or gone) and there is no GitHub sign-in. */
 	| { readonly status: 'signIn' }
 	/** Offline, rate limited or any other failure: the card says what the URL says. */
@@ -138,8 +139,13 @@ export function describeGitHubDetails(reference: ClaudeGitHubReference, state: C
 		checks,
 		branches: details.kind === 'pullRequest' ? `${details.headRef} → ${details.baseRef}` : undefined,
 		author,
-		ariaLabel: localize('claudeGitHubDetailsLabel', "{0} {1} in {2}: {3}. {4}. Open on GitHub", base.kind, base.number, base.repository, details.title, [status.label, checks?.label, author].filter(Boolean).join(', ')),
+		ariaLabel: localize('claudeGitHubDetailsLabel', "{0} {1} in {2}: {3}. {4}. Open on GitHub", base.kind, base.number, base.repository, details.title, [status.label, checks?.label, author, describeGitHubAccess(state)].filter(Boolean).join(', ')),
 	};
+}
+
+/** Says the repository is public when the card was read without signing in; nothing otherwise. */
+export function describeGitHubAccess(state: ClaudeGitHubDetailsState): string | undefined {
+	return state.status === 'loaded' && state.anonymous ? localize('claudeGitHubPublic', "Public repository") : undefined;
 }
 
 /** The pull request pill on a session's tab and Agents row: the number, its state once known, and what it is in words for a screen reader. */

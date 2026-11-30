@@ -6,7 +6,7 @@
 import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
 import { ClaudeGitHubReference } from '../../../../../platform/claude/common/claudeProtocol.js';
-import { checksFromRest, ClaudeGitHubDetails, describeGitHubDetails, describePullRequestPill, issueFromRest, pullRequestFromRest } from '../../common/claudeGitHubCards.js';
+import { checksFromRest, ClaudeGitHubDetails, describeGitHubAccess, describeGitHubDetails, describePullRequestPill, issueFromRest, pullRequestFromRest } from '../../common/claudeGitHubCards.js';
 
 const pullRequest: ClaudeGitHubReference = { url: 'https://github.com/acme/app/pull/7', owner: 'acme', repo: 'app', number: 7, kind: 'pullRequest', createdBySession: true };
 const issue: ClaudeGitHubReference = { url: 'https://github.com/acme/app/issues/3', owner: 'acme', repo: 'app', number: 3, kind: 'issue', createdBySession: false };
@@ -45,6 +45,25 @@ suite('Claude GitHub cards', () => {
 			[undefined, undefined, undefined, undefined, undefined, undefined, 'Sign in to GitHub to see this. It is separate from your Claude account.'],
 			[undefined, undefined, undefined, undefined, undefined, undefined, undefined],
 		]);
+	});
+
+	test('a card read without signing in says the repository is public, in words and for a screen reader', () => {
+		const details = pr('open');
+		assert.deepStrictEqual({
+			access: [
+				{ status: 'loaded', details, anonymous: true },
+				{ status: 'loaded', details },
+				{ status: 'loading' },
+				{ status: 'signIn' },
+				{ status: 'unavailable' },
+			].map(state => describeGitHubAccess(state as Parameters<typeof describeGitHubAccess>[0])),
+			anonymous: describeGitHubDetails(pullRequest, { status: 'loaded', details, anonymous: true }).ariaLabel,
+			signedIn: describeGitHubDetails(pullRequest, { status: 'loaded', details }).ariaLabel,
+		}, {
+			access: ['Public repository', undefined, undefined, undefined, undefined],
+			anonymous: 'Pull request opened in this chat #7 in acme/app: Fix the cache. Open, by octo, Public repository. Open on GitHub',
+			signedIn: 'Pull request opened in this chat #7 in acme/app: Fix the cache. Open, by octo. Open on GitHub',
+		});
 	});
 
 	test('the pill takes its state once GitHub answered', () => {

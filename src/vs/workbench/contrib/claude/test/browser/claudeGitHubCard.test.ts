@@ -89,6 +89,28 @@ suite('Claude GitHub cards and pills (issue 430)', () => {
 		});
 	});
 
+	test('the hover of a card read without signing in ends with Public repository; a signed-in read does not', () => {
+		const card = renderGitHubCard(host, pullRequest, { sessionId: 's', details: gitHub, hover }, store.add(new DisposableStore()));
+		const hoverOf = (state: Parameters<typeof gitHub.set>[2]) => {
+			gitHub.set('s', pullRequest.url, state);
+			return hovers.get(card)!().content;
+		};
+		const empty = { ...details('open'), body: '' };
+		assert.deepStrictEqual([
+			hoverOf({ status: 'loaded', details: details('open'), anonymous: true }),
+			hoverOf({ status: 'loaded', details: details('open') }),
+			hoverOf({ status: 'loaded', details: empty, anonymous: true }),
+			hoverOf({ status: 'loaded', details: empty }),
+			hoverOf({ status: 'unavailable' }),
+		], [
+			'Why The cache never expired.\n\nPublic repository',
+			'Why The cache never expired.',
+			`${pullRequest.url}\n\nPublic repository`,
+			pullRequest.url,
+			pullRequest.url,
+		]);
+	});
+
 	test('an issue card in the sign-in state names no pull request and offers the same button', () => {
 		const issue: ClaudeGitHubReference = { url: 'https://github.com/acme/app/issues/3', owner: 'acme', repo: 'app', number: 3, kind: 'issue', createdBySession: false };
 		const card = renderGitHubCard(host, issue, { sessionId: 's', details: gitHub, hover }, store.add(new DisposableStore()));
