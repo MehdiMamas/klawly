@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, addDisposableListener, append, clearNode, DisposableResizeObserver, EventType, getActiveElement, getWindow, isHTMLElement, scheduleAtNextAnimationFrame } from '../../../../../base/browser/dom.js';
+import { $, addDisposableListener, append, clearNode, DisposableResizeObserver, EventType, getActiveElement, getWindow, isEditableElement, isHTMLElement, scheduleAtNextAnimationFrame } from '../../../../../base/browser/dom.js';
 import { Codicon } from '../../../../../base/common/codicons.js';
 import { Disposable, DisposableMap, DisposableStore, IDisposable, MutableDisposable, toDisposable } from '../../../../../base/common/lifecycle.js';
 import { MarkdownString } from '../../../../../base/common/htmlContent.js';
@@ -849,9 +849,15 @@ export class ClaudeTimelineRenderer extends Disposable {
 		}
 		const card = pending as { readonly id: string; focus(): void } | undefined;
 		if (card && !this._focusedPermissions.has(card.id)) {
-			// The agent is blocked on this card, so it takes keyboard focus once.
+			// The agent is blocked on this card, so it takes keyboard focus once,
+			// unless the user is typing: a Space or Enter meant for the text would
+			// press the card's focused button and approve a command (issue 1609).
 			this._focusedPermissions.add(card.id);
-			card.focus();
+			const active = getActiveElement();
+			const typing = !!active && (isEditableElement(active) || (isHTMLElement(active) && active.isContentEditable));
+			if (!typing) {
+				card.focus();
+			}
 		}
 	}
 

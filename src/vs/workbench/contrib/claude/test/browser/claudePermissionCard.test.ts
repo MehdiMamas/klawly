@@ -182,6 +182,27 @@ suite('Claude permission card (Phase 27)', () => {
 		]);
 	});
 
+	test('a card that appears while the user types leaves focus in the text field and keys typed there answer nothing (issue 1609)', () => {
+		// The composer lives beside the timeline: the renderer rebuilds the timeline's own children.
+		const composer = document.createElement('textarea');
+		document.body.appendChild(composer);
+		store.add({ dispose: () => composer.remove() });
+		moveClaudeTestFocus(composer);
+		const timeline = render(stateWith([COMMAND]));
+		const afterAppear = document.activeElement === composer;
+		const space = key(composer, { key: ' ' });
+		const enter = key(composer, { key: 'Enter' });
+		// A repaint of the same card still does not take focus.
+		timeline.render(stateWith([COMMAND]));
+		assert.deepStrictEqual({
+			afterAppear,
+			stillInComposer: document.activeElement === composer,
+			cardPending: !!root.querySelector('.claude-permission'),
+			prevented: [space.defaultPrevented, enter.defaultPrevented],
+			answers,
+		}, { afterAppear: true, stillInComposer: true, cardPending: true, prevented: [false, false], answers: [] });
+	});
+
 	test('Enter on another button presses that button, and Ctrl+Enter never approves a risky card', async () => {
 		render(stateWith([COMMAND]));
 		const session = labelled('Allow for Session');
