@@ -1677,6 +1677,14 @@ suite('AgentHostChangesetService - turn changeset lifecycle', () => {
  * suite above is skipped pending an unrelated catalogue refresh).
  */
 suite('AgentHostChangesetService - multi-root and recomputation', () => {
+	async function waitUntil(predicate: () => boolean | Promise<boolean>, ms = 1000): Promise<boolean> {
+		const deadline = Date.now() + ms;
+		while (!(await predicate()) && Date.now() < deadline) {
+			await timeout(5);
+		}
+		return predicate();
+	}
+
 
 	const disposables = new DisposableStore();
 	const sessionStr = AgentSession.uri('mock', 'session-mr').toString();
@@ -4004,9 +4012,7 @@ suite('AgentHostChangesetService - multi-root and recomputation', () => {
 	suite('telemetry emission', () => {
 		async function waitForTelemetry(telemetry: CapturingTelemetryService, eventName: string, match?: (data: Record<string, unknown>) => boolean): Promise<Record<string, unknown>> {
 			const find = () => telemetry.events.find(e => e.eventName === eventName && (!match || match(e.data)));
-			for (let i = 0; i < 200 && !find(); i++) {
-				await timeout(0);
-			}
+			await waitUntil(() => !!find());
 			const event = find();
 			assert.ok(event, `expected telemetry event ${eventName}`);
 			return event.data;
