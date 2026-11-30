@@ -1,0 +1,87 @@
+name: Klawly capture
+
+# Captures the running app for the Studio As-is canvas: a PNG and an .html snapshot of the workbench DOM
+# (stylesheets, fonts and images beside it) of every surface in build/klawly/redesign-shots.ts, with the
+# fake runtime on the design-parity fixtures, under xvfb. Started by hand only; nothing runs on a Mac.
+#   gh workflow run klawly-capture.yml --ref <branch>
+# shots.md in the artifact lists every file and every shot that could not be reached.
+on:
+  workflow_dispatch:
+    inputs:
+      themes:
+        description: Themes, comma separated (see THEMES in redesign-shots.ts)
+        default: dark,light
+      size:
+        description: Window size
+        type: choice
+        options: [large, small, wide]
+        default: large
+      only:
+        description: Shots to take (names or prefix*, comma separated); empty takes every shot
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: klawly-capture-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: System libraries
+        run: sudo apt-get update && sudo apt-get install -y xvfb libxkbfile-dev libx11-dev libx11-xcb-dev libsecret-1-dev libkrb5-dev libgtk-3-0t64 libgbm1 libnss3 libasound2t64
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+          ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+
+      - name: Copy codicon font
+        run: npm run gulp copy-codicons
+
+      - name: Transpile
+        run: npm run transpile-client
+
+      # Ubuntu runners need Chromium's SUID sandbox helper owned by root, as heavy-tests.yml does.
+      - name: Electron and its sandbox helper
+        run: |
+          npm run electron
+          sudo chown root .build/electron/chrome-sandbox
+          sudo chmod 4755 .build/electron/chrome-sandbox
+
+      - name: Capture
+        env:
+          THEMES: ${{ inputs.themes }}
+          SIZE: ${{ inputs.size }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          [[ "$THEMES" =~ ^[a-z,-]+$ ]] || { echo "::error::Bad themes: $THEMES"; exit 1; }
+          [[ -z "$ONLY" || "$ONLY" =~ ^[A-Za-z0-9_*,-]+$ ]] || { echo "::error::Bad only: $ONLY"; exit 1; }
+          args=(--theme "$THEMES" --size "$SIZE" --dom --out design/.parity/redesign)
+          [ -n "$ONLY" ] && args+=(--only "$ONLY")
+          xvfb-run -a --server-args="-screen 0 1600x1000x24" node build/klawly/redesign-shots.ts "${args[@]}"
+
+      - name: Upload capture
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: klawly-capture
+          path: design/.parity/redesign/
+          if-no-files-found: error
+          retention-days: 14

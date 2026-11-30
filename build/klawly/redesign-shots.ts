@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 // Takes the Sprint 10 redesign shots (issue 569): the same surfaces, the same way, before and after.
-// Usage: npm run redesign-shots [-- --theme <name,...>] [--size large|small|wide] [--only <name|prefix*,...>] [--out <dir>] [--exe <path>] [--no-zoom]
+// Usage: npm run redesign-shots [-- --theme <name,...>] [--size large|small|wide] [--only <name|prefix*,...>] [--out <dir>] [--exe <path>] [--no-zoom] [--dom]
 // Themes (default dark,light): dark and light are Klawly's; hc-black, hc-light, dark-plus, light-plus,
 // monokai and solarized-light are the stock themes issue 584 checks Klawly's surfaces in.
 //
@@ -21,10 +21,16 @@
 // It writes `shots.md` in --out: every file with its surface, theme and size, and what failed.
 // A shot with `keys` then presses each key in turn and saves a crop around the focused element per stop
 // (`...-<name>.key01.png`); `keyboard.json` records what had focus and whether it drew a ring (issue 584).
+// With --dom each shot also saves `<theme>-<size>-<name>.html`: the workbench DOM as it stands, with its
+// stylesheets (each a file in `assets/css/`, shared by every shot that has the same one) and the fonts and
+// images they name (`assets/files/`). Open it from the same folder; it fills the window like the app.
+// Canvases (the minimap, a terminal drawn by WebGL) are kept as pictures; shadow DOM is not kept.
 // A shot with `measure` records DOM sizes (rows shown, row heights) in `metrics.json` (issue 584).
 
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'fs';
-import { join, resolve } from 'path';
+import { createHash } from 'crypto';
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'fs';
+import { basename, join, resolve } from 'path';
+import { fileURLToPath, pathToFileURL } from 'url';
 import type { ElectronApplication, Page } from 'playwright-core';
 import { CHECKOUT_ASK, COMPOSER_INPUT, devExecutable, driver, finishTurn, FIXTURES, INLINE_EDIT_ASK, launchApp, MODE_PILL, openSettings, planTurn, resetEdits, revertCartService, selectApplyDiscount, setupFixtures, WORKSPACE, type Driver, type Theme } from './design-parity.ts';
 
@@ -105,6 +111,12 @@ const DELEGATE_FIXTURE = 'redesign-delegate';
 const QUESTION_FIXTURE = 'redesign-question';
 /** A turn that runs a command, then starts a dev server in the background (issue 742). */
 const COMMAND_FIXTURE = 'redesign-commands';
+/** A turn that writes a file and keeps running. */
+const WRITING_FIXTURE = 'redesign-writing';
+/** A turn that fails because Claude is signed out. */
+const AUTH_FIXTURE = 'redesign-auth';
+/** A turn that fails because the network is down. */
+const NETWORK_FIXTURE = 'redesign-network';
 /** A failing test log, pasted into the composer (issue 737). */
 const PASTED_LOG = [
 	'FAIL src/cart/cartService.test.ts',
@@ -149,6 +161,24 @@ function writeExtraFixtures(): void {
 					],
 				}],
 			} },
+		],
+		// Writes a file and stops there: Stop Agent then asks what to do with the change (claudeStoppedChanges).
+		[WRITING_FIXTURE]: [
+			started,
+			{ type: 'tool.started', sessionId: S, call: { id: 'w1', name: 'Edit', category: 'write', input: { file_path: file('src/cart/cartTypes.ts') }, display: { label: 'Edit src/cart/cartTypes.ts', file: file('src/cart/cartTypes.ts') } } },
+			{ type: 'file.beforeWrite', sessionId: S, uri: pathToFileURL(file('src/cart/cartTypes.ts')).href, before: readFileSync(file('src/cart/cartTypes.ts'), 'utf8') },
+			{ type: 'file.afterWrite', sessionId: S, uri: pathToFileURL(file('src/cart/cartTypes.ts')).href, after: 'export interface CartItem {\n\treadonly sku: string;\n\treadonly price: number;\n\treadonly quantity: number;\n\treadonly note?: string;\n}\n' },
+			{ type: 'tool.completed', sessionId: S, callId: 'w1', result: { ok: true, output: 'ok' } },
+			{ type: 'assistant.delta', sessionId: S, text: 'I added a note field to CartItem and I am updating its callers.' },
+		],
+		[AUTH_FIXTURE]: [
+			started,
+			{ type: 'session.failed', sessionId: S, message: 'Claude is signed out. Sign in again to go on.', kind: 'auth' },
+		],
+		[NETWORK_FIXTURE]: [
+			started,
+			{ type: 'assistant.delta', sessionId: S, text: 'Reading the checkout test first.' },
+			{ type: 'session.failed', sessionId: S, message: 'Could not reach Claude. Check your connection.', kind: 'network' },
 		],
 		[COMMAND_FIXTURE]: [
 			started,
@@ -1046,7 +1076,206 @@ const SHOTS: readonly Shot[] = [
 			await d.wait(500);
 		},
 	},
+	// Surfaces added for the As-is canvas (the DOM capture): what a person reaches from the palette and the chat.
+	// Each drive ends with `need`, so a surface the fake runtime cannot reach is logged and skipped, never saved empty.
+	{
+		name: 'rewind_restore-picker', surface: 'Rewind and restore',
+		drive: async d => {
+			await finishTurn(d);
+			await d.command('Restore Checkpoint', 1500);
+			await need(d, '.quick-input-list .monaco-list-row');
+		},
+		cleanup: d => d.escape(2),
+	},
+	{
+		name: 'rewind_restore-confirm', surface: 'Rewind and restore', keep: true,
+		drive: async d => {
+			await finishTurn(d);
+			await d.command('Restore Checkpoint', 1500);
+			await d.page.keyboard.press('Enter');
+			await d.wait(1200);
+			await need(d, '.monaco-dialog-box');
+		},
+		cleanup: d => d.escape(2),
+	},
+	{
+		// Stop on a turn that wrote a file: Klawly asks whether to keep or undo the change (claudeStoppedChanges).
+		name: 'rewind_stopped-changes', surface: 'Rewind and restore',
+		drive: async d => {
+			await d.command('New Agent Session', 1500);
+			await d.send(WRITING_FIXTURE, 'Add a note field to cart items.', 3500);
+			await d.command('Stop Agent', 1500);
+			await need(d, '.monaco-dialog-box');
+		},
+		cleanup: async d => {
+			await d.escape(2);
+			await d.command('Stop Agent', 800);
+		},
+	},
+	{
+		name: 'share_link', surface: 'Share',
+		drive: async d => {
+			userSetting(d.theme, 'claude.share.links', true);
+			await d.wait(1500);
+			await finishTurn(d);
+			await d.command('Share Chat Link...', 1500);
+			await need(d, '.monaco-dialog-box, .notification-toast');
+		},
+		cleanup: d => d.escape(2),
+	},
+	{
+		name: 'share_to-phone', surface: 'Share',
+		drive: async d => {
+			await finishTurn(d);
+			await d.command('Share Chat to Phone...', 1500);
+			await need(d, '.monaco-dialog-box, .notification-toast');
+		},
+		cleanup: d => d.escape(2),
+	},
+	{
+		name: 'outline_go-to-turn', surface: 'Chat outline',
+		drive: async d => {
+			await finishTurn(d);
+			await d.command('Go to Turn...', 1500);
+			await need(d, '.quick-input-list .monaco-list-row');
+		},
+		cleanup: d => d.escape(2),
+	},
+	{
+		// The to-do list the turn keeps open, above the composer.
+		name: 'agent_composer-todos', surface: 'Chat outline', detail: '.claude-pane .claude-composer',
+		drive: async d => {
+			await d.command('New Agent Session', 1500);
+			await d.send(DELEGATE_FIXTURE, 'Round the discount to cents and check every caller of totals().', 3500);
+			await need(d, 'Round the discount to cents');
+		},
+		cleanup: d => d.command('Stop Agent', 800),
+	},
+	{
+		name: 'check_investigate', surface: 'Check investigation',
+		drive: async d => {
+			await finishTurn(d);
+			await d.command('Investigate Failing Check', 1500);
+			await need(d, '.quick-input-widget, .notification-toast, .monaco-dialog-box');
+		},
+		cleanup: d => d.escape(2),
+	},
+	{
+		name: 'history_session-tabs', surface: 'Agent History',
+		drive: async d => {
+			await finishTurn(d);
+			await d.command('New Agent Session', 1500);
+			await d.command('New Agent Session', 1500);
+		},
+	},
+	{
+		name: 'context_at-picker', surface: 'Context picker',
+		drive: async d => {
+			await d.command('New Agent Session', 1500);
+			await d.click(COMPOSER_INPUT, 300);
+			await d.page.keyboard.type('@');
+			await d.wait(1200);
+			await need(d, '.claude-pane [role="listbox"], .claude-pane [role="menu"], .context-view');
+		},
+		cleanup: d => d.escape(2),
+	},
+	{
+		name: 'status_claude-status', surface: 'Status line',
+		drive: async d => {
+			await finishTurn(d);
+			await d.command('Show Claude Status', 1500);
+			await need(d, '.quick-input-widget, .notification-toast, .monaco-dialog-box');
+		},
+		cleanup: d => d.escape(2),
+	},
+	{
+		name: 'github_tend-pr', surface: 'Pull request',
+		drive: async d => {
+			await finishTurn(d);
+			await d.command('Tend This PR', 1500);
+			await need(d, '.quick-input-widget, .notification-toast, .monaco-dialog-box');
+		},
+		cleanup: d => d.escape(2),
+	},
+	{
+		name: 'github_merge-conflicts', surface: 'Pull request',
+		drive: async d => {
+			await finishTurn(d);
+			await d.command('Resolve with Claude', 1500);
+			await need(d, '.quick-input-widget, .notification-toast, .monaco-dialog-box');
+		},
+		cleanup: d => d.escape(2),
+	},
+	{
+		name: 'cloud_start', surface: 'Cloud and remote',
+		drive: async d => {
+			await d.command('Start Cloud Agent...', 1500);
+			await need(d, '.quick-input-widget, .notification-toast, .monaco-dialog-box');
+		},
+		cleanup: d => d.escape(2),
+	},
+	{
+		name: 'cloud_bring-back', surface: 'Cloud and remote',
+		drive: async d => {
+			await d.command('Bring Back Cloud Session...', 1500);
+			await need(d, '.quick-input-widget, .notification-toast, .monaco-dialog-box');
+		},
+		cleanup: d => d.escape(2),
+	},
+	{
+		// The remote item of the status bar, when the window has a remote.
+		name: 'remote_indicator', surface: 'Cloud and remote', detail: '.part.statusbar',
+		drive: async d => {
+			await d.command('New Agent Session', 1500);
+			await need(d, '.part.statusbar .statusbar-item.remote-kind', 2000);
+		},
+	},
+	{
+		name: 'guide_ask-about-klawly', surface: 'Guide',
+		drive: async d => {
+			await d.command('Ask About Klawly', 1500);
+			await need(d, '.quick-input-widget, .notification-toast, .monaco-dialog-box');
+		},
+		cleanup: d => d.escape(2),
+	},
+	{
+		// The profile itself is settings_general; this is the command that opens it, seen from the palette.
+		name: 'profile_open', surface: 'Profile',
+		drive: async d => {
+			await d.command('Open Klawly Profile', 2500);
+			await need(d, '.claude-settings');
+		},
+	},
+	{
+		name: 'agent_permission-denied', surface: 'Agent pane',
+		drive: async d => {
+			await d.command('New Agent Session', 1500);
+			await d.send('permission', CHECKOUT_ASK, 3000);
+			await d.page.getByRole('button', { name: /^Deny/ }).first().click({ timeout: 4000 });
+			await d.wait(1500);
+		},
+	},
+	{
+		name: 'agent_failed-auth', surface: 'Agent pane',
+		drive: async d => {
+			await d.command('New Agent Session', 1500);
+			await d.send(AUTH_FIXTURE, CHECKOUT_ASK, 3500);
+		},
+	},
+	{
+		name: 'agent_failed-network', surface: 'Agent pane',
+		drive: async d => {
+			await d.command('New Agent Session', 1500);
+			await d.send(NETWORK_FIXTURE, CHECKOUT_ASK, 3500);
+		},
+	},
 ];
+
+/** Throws unless something `selector` matches shows within `timeout` ms. */
+async function need(d: ShotDriver, selectorOrText: string, timeout = 5000): Promise<void> {
+	const target = /^[.\[]/.test(selectorOrText) ? d.page.locator(selectorOrText) : d.page.getByText(selectorOrText);
+	await target.first().waitFor({ state: 'visible', timeout });
+}
 
 /** A visible chat header button: alone in its container the header sits in the part title, outside the pane. */
 function chatHeaderButton(label: string): string {
@@ -1294,6 +1523,8 @@ interface Args {
 	out: string;
 	exe: string;
 	zoom: boolean;
+	/** Also save each shot's DOM as an .html file. */
+	dom: boolean;
 }
 
 function parseArgs(argv: string[]): Args {
@@ -1316,6 +1547,7 @@ function parseArgs(argv: string[]): Args {
 		out: resolve(value('--out') ?? join(ROOT, 'design', '.parity', 'redesign')),
 		exe: value('--exe') ?? devExecutable(),
 		zoom: !argv.includes('--no-zoom'),
+		dom: argv.includes('--dom'),
 	};
 }
 
@@ -1422,6 +1654,96 @@ function focusStop(page: Page): Promise<FocusStop> {
 	});
 }
 
+/** One stylesheet of the page, in cascade order. */
+interface PageSheet {
+	readonly css: string;
+	readonly media?: string;
+}
+
+/** Where `vscode-file://vscode-app/<path>` lives on disk. */
+function appFilePath(url: string): string | undefined {
+	return url.startsWith('vscode-file://vscode-app/') ? fileURLToPath('file://' + url.slice('vscode-file://vscode-app'.length).split(/[?#]/)[0]) : undefined;
+}
+
+/** Copies the files `text` names with the app's own scheme into assets/files and points `text` at the copies from `prefix`. */
+function localizeAppFiles(text: string, out: string, prefix: string): string {
+	return text.replace(/vscode-file:\/\/vscode-app\/[^\s"')]+/g, url => {
+		const path = appFilePath(url);
+		if (!path || !existsSync(path)) {
+			return url;
+		}
+		const name = `${createHash('sha1').update(path).digest('hex').slice(0, 8)}-${basename(path)}`;
+		const target = join(out, 'assets', 'files', name);
+		if (!existsSync(target)) {
+			mkdirSync(join(out, 'assets', 'files'), { recursive: true });
+			copyFileSync(path, target);
+		}
+		return prefix + name;
+	});
+}
+
+/**
+ * Saves the page as it stands: its DOM, with every stylesheet (also the ones a script adopted) written to
+ * assets/css and linked in order, so the file draws like the PNG when opened from the same folder.
+ */
+async function saveDom(page: Page, out: string, file: string): Promise<void> {
+	const { html, sheets } = await page.evaluate(() => {
+		const absolute = (css: string, base: string) => css.replace(/url\(\s*(['"]?)(?!data:|#|[a-z-]+:)([^'")]+)\1\s*\)/gi, (_m, q: string, u: string) => `url(${q}${new URL(u, base).href}${q})`);
+		const read = (sheet: CSSStyleSheet): string => {
+			try {
+				return absolute([...sheet.cssRules].map(r => r.cssText).join('\n'), sheet.href ?? document.baseURI);
+			} catch {
+				return '';
+			}
+		};
+		const sheets: { css: string; media?: string }[] = [];
+		for (const sheet of [...document.styleSheets, ...document.adoptedStyleSheets]) {
+			const css = read(sheet);
+			if (css) {
+				sheets.push({ css, media: sheet.media.mediaText || undefined });
+			}
+		}
+		const root = document.documentElement.cloneNode(true) as HTMLElement;
+		for (const e of root.querySelectorAll('script, link[rel="stylesheet"], link[rel="preload"], meta[http-equiv], style')) {
+			e.remove();
+		}
+		const live = [...document.querySelectorAll('canvas')];
+		root.querySelectorAll('canvas').forEach((clone, i) => {
+			try {
+				const img = document.createElement('img');
+				img.src = live[i].toDataURL();
+				img.style.cssText = clone.getAttribute('style') ?? '';
+				img.width = live[i].width;
+				img.height = live[i].height;
+				img.className = clone.className;
+				clone.replaceWith(img);
+			} catch { /* a canvas that cannot be read stays empty */ }
+		});
+		// Typed text and the focus a form control holds are properties, not attributes.
+		const fields = [...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')];
+		root.querySelectorAll('input, textarea').forEach((clone, i) => {
+			if (clone instanceof HTMLTextAreaElement) {
+				clone.textContent = fields[i].value;
+			} else {
+				clone.setAttribute('value', fields[i].value);
+			}
+		});
+		return { html: '<!DOCTYPE html>\n' + root.outerHTML, sheets };
+	});
+	mkdirSync(join(out, 'assets', 'css'), { recursive: true });
+	const links = sheets.map(sheet => {
+		const css = localizeAppFiles(sheet.css, out, '../files/');
+		const name = `${createHash('sha1').update(css).digest('hex').slice(0, 12)}.css`;
+		const target = join(out, 'assets', 'css', name);
+		if (!existsSync(target)) {
+			writeFileSync(target, css);
+		}
+		return `<link rel="stylesheet" href="assets/css/${name}"${sheet.media ? ` media="${sheet.media.replace(/"/g, '&quot;')}"` : ''}>`;
+	});
+	const body = localizeAppFiles(html, out, 'assets/files/').replace('</head>', `${links.join('\n')}\n</head>`);
+	writeFileSync(join(out, file), body);
+}
+
 async function run(args: Args, runTheme: RunTheme, size: Size, records: Records): Promise<void> {
 	const { taken, failed } = records;
 	const theme = runTheme.name;
@@ -1446,6 +1768,11 @@ async function run(args: Args, runTheme: RunTheme, size: Size, records: Records)
 			await page.screenshot({ path: join(args.out, `${base}.png`) });
 		}
 		taken.push({ file: `${base}.png`, surface: shot.surface, name: shot.name + suffix, theme, size: `${size.width}x${size.height}, pane ${size.pane}px` });
+		if (args.dom && suffix !== ZOOM_SUFFIX) {
+			await saveDom(page, args.out, `${base}.html`).then(
+				() => taken.push({ file: `${base}.html`, surface: shot.surface, name: `${shot.name}${suffix} (DOM)`, theme, size: `${size.width}x${size.height}, pane ${size.pane}px` }),
+				error => failed.push(`${theme} ${size.name} ${shot.name}${suffix} (DOM): ${String(error instanceof Error ? error.message : error).split('\n')[0]}`));
+		}
 		if (shot.detail) {
 			const element = page.locator(shot.detail).first();
 			if (await element.isVisible().catch(() => false)) {
