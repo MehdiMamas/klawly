@@ -95,6 +95,9 @@ jobs:
       - name: Transpile
         run: npm run transpile-client
 
+      - name: Copy codicon font
+        run: npm run gulp copy-codicons
+
       - name: Node tests
         if: inputs.tier == '3' || steps.plan.outputs.node-tests != ''
         env:

@@ -23,7 +23,7 @@ suite('Extensions viewlet notification layout', () => {
 		const iconsStyleSheet = store.add(getIconsStyleSheet(undefined));
 		const style = append(mainWindow.document.head, $('style', undefined, iconsStyleSheet.getCSS()));
 		store.add(toDisposable(() => style.remove()));
-		await mainWindow.document.fonts.load('16px codicon').catch(() => []); // Klawly: tolerate a missing codicon font in CI
+		await mainWindow.document.fonts.load('16px codicon')
 	});
 
 	async function createNotification(width: number, message: string, actionLabel?: string, showAction = true) {
