@@ -1920,14 +1920,6 @@ function createTestShellManager(disposables: DisposableStore, workingDirectory: 
 }
 
 suite('CopilotAgentSession', () => {
-	async function waitUntil(predicate: () => boolean | Promise<boolean>, ms = 1000): Promise<boolean> {
-		const deadline = Date.now() + ms;
-		while (!(await predicate()) && Date.now() < deadline) {
-			await timeout(5);
-		}
-		return predicate();
-	}
-
 
 	const disposables = new DisposableStore();
 

@@ -3,16 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationTokenSource } from '../../../../../base/common/cancellation.js';
 import { Emitter, Event } from '../../../../../base/common/event.js';
-import { Disposable, IReference, MutableDisposable, toDisposable } from '../../../../../base/common/lifecycle.js';
+import { Disposable, toDisposable } from '../../../../../base/common/lifecycle.js';
 import { URI } from '../../../../../base/common/uri.js';
 import { ClaudeGitHubReference } from '../../../../../platform/claude/common/claudeProtocol.js';
-import { PullRequestCheck, PullRequestSnapshot } from '../../../../../platform/github/common/githubPullRequestService.js';
-import { IGitHubAnonymousClient } from '../../../../../platform/github/common/githubService.js';
-import { GitHubRequestError } from '../../../../../platform/github/common/githubTypes.js';
 import { InstantiationType, registerSingleton } from '../../../../../platform/instantiation/common/extensions.js';
 import { createDecorator } from '../../../../../platform/instantiation/common/instantiation.js';
+import { IRequestService } from '../../../../../platform/request/common/request.js';
 import { ILogService } from '../../../../../platform/log/common/log.js';
 import { IOpenerService } from '../../../../../platform/opener/common/opener.js';
 import { IProductService } from '../../../../../platform/product/common/productService.js';
@@ -20,14 +17,13 @@ import { IURLService } from '../../../../../platform/url/common/url.js';
 import { AuthenticationSession, IAuthenticationService } from '../../../../services/authentication/common/authentication.js';
 import { IClaudeAgentService } from '../../../../services/claude/common/claudeAgentService.js';
 import { IExtensionService } from '../../../../services/extensions/common/extensions.js';
-import { IWorkbenchGitHubService } from '../../../../services/github/common/githubService.js';
 import { IHostService } from '../../../../services/host/browser/host.js';
 import { hasRepositoryAccess, isRepositoryAccessError, pickGitHubSession } from '../../common/claudeReviewerSuggestions.js';
+import { githubRest } from '../claudeGitHubRest.js';
 import { checksFromRest, ClaudeGitHubChecks, ClaudeGitHubDetails, ClaudeGitHubDetailsState, issueFromRest, pullRequestFromRest } from '../../common/claudeGitHubCards.js';
 
 /** The accounts menu's GitHub sign-in (the built-in GitHub Authentication extension). */
 const GITHUB_PROVIDER = 'github';
-const GITHUB_API = 'https://api.github.com';
 /** GitHub Pull Requests (`GitHub.vscode-pull-request-github`); its URI handler opens a pull request or issue in its own view. */
 const PULL_REQUESTS_EXTENSION = 'GitHub.vscode-pull-request-github';
 /** Focus refreshes a card only when its data is older than this. */
@@ -70,10 +66,9 @@ export class ClaudeGitHubDetailsService extends Disposable implements IClaudeGit
 	readonly onDidChange = this._onDidChange.event;
 
 	private readonly _cache = new Map<string, Map<string, CacheEntry>>();
-	private readonly _anonymous = this._register(new MutableDisposable<IReference<IGitHubAnonymousClient>>());
 
 	constructor(
-		@IWorkbenchGitHubService private readonly _github: IWorkbenchGitHubService,
+		@IRequestService private readonly _requests: IRequestService,
 		@IAuthenticationService private readonly _authentication: IAuthenticationService,
 		@IClaudeAgentService private readonly _agent: IClaudeAgentService,
 		@IHostService hostService: IHostService,
@@ -194,7 +189,7 @@ export class ClaudeGitHubDetailsService extends Disposable implements IClaudeGit
 		const session = pickGitHubSession(sessions);
 		if (session) {
 			try {
-				const details = await this.fetchWithSession(session.id, reference, signal);
+				const details = await this.fetchRest(session.accessToken, reference, signal);
 				if (details) {
 					return { status: 'loaded', details };
 				}
@@ -204,7 +199,7 @@ export class ClaudeGitHubDetailsService extends Disposable implements IClaudeGit
 			}
 		}
 		try {
-			const details = await this.fetchAnonymously(reference, signal);
+			const details = await this.fetchRest(undefined, reference, signal);
 			return details ? { status: 'loaded', details, anonymous: true } : { status: 'unavailable' };
 		} catch (error) {
 			this._log.debug('[Claude] GitHub details failed', error);
@@ -224,62 +219,11 @@ export class ClaudeGitHubDetailsService extends Disposable implements IClaudeGit
 		}
 	}
 
-	private async fetchWithSession(sessionId: string, reference: ClaudeGitHubReference, signal: AbortSignal): Promise<ClaudeGitHubDetails | undefined> {
-		const cancellation = new CancellationTokenSource();
-		const abort = Event.once(Event.fromDOMEventEmitter(signal, 'abort'))(() => cancellation.cancel());
-		let clientReference: Awaited<ReturnType<IWorkbenchGitHubService['acquireSessionClient']>> | undefined;
-		try {
-			clientReference = await this._github.acquireSessionClient(GITHUB_PROVIDER, sessionId, signal);
-			const client = clientReference.object;
-			const credential = await client.credentials.getCredential(signal);
-			if (credential.account.host.toLowerCase() !== 'api.github.com') {
-				return undefined;
-			}
-			const target = { ...credential.account, owner: reference.owner, repo: reference.repo, number: reference.number };
-			if (reference.kind === 'issue') {
-				const subscription = client.query.subscribeIssue(target, { priority: 'interactive' });
-				try {
-					await subscription.refresh(cancellation.token);
-					const issue = subscription.resource.state.get().value;
-					return issue && { kind: 'issue', title: issue.title, body: issue.body, state: issue.state, notPlanned: issue.stateReason === 'not_planned', author: issue.author.login };
-				} finally {
-					subscription.dispose();
-				}
-			}
-			const subscription = client.pullRequests.subscribePullRequest(target, { priority: 'interactive', core: true });
-			try {
-				await subscription.refresh('core', cancellation.token);
-				signal.throwIfAborted();
-				subscription.update({ priority: 'interactive', core: true, checks: { includeOptional: true } });
-				await subscription.refresh('checks', cancellation.token).catch(error => this._log.debug('[Claude] GitHub checks failed', error));
-				signal.throwIfAborted();
-				const snapshot = subscription.resource.snapshot.get();
-				const core = snapshot.core.value;
-				if (!core) {
-					const error = snapshot.core.error;
-					throw new GitHubRequestError(error?.message ?? 'GitHub returned no pull request', error?.kind ?? 'unknown', error?.statusCode);
-				}
-				return { kind: 'pullRequest', title: core.title, body: core.body ?? '', state: core.state, draft: core.draft, author: core.author?.login ?? '', headRef: core.headRef, baseRef: core.baseRef, checks: snapshotChecks(snapshot) };
-			} finally {
-				subscription.dispose();
-			}
-		} finally {
-			clientReference?.dispose();
-			abort.dispose();
-			cancellation.dispose();
-		}
-	}
-
-	private async fetchAnonymously(reference: ClaudeGitHubReference, signal: AbortSignal): Promise<ClaudeGitHubDetails | undefined> {
-		this._anonymous.value ??= this._github.acquireAnonymousClient({ apiBaseUri: GITHUB_API });
-		const client = this._anonymous.value.object;
+	/** Reads with the sign-in's token, or anonymously for public repositories when there is none. */
+	private async fetchRest(token: string | undefined, reference: ClaudeGitHubReference, signal: AbortSignal): Promise<ClaudeGitHubDetails | undefined> {
 		const repository = `/repos/${encodeURIComponent(reference.owner)}/${encodeURIComponent(reference.repo)}`;
 		const read = async (path: string) => {
-			const response = await client.get<unknown>(path, signal, { caller: 'github.query', deadline: Date.now() + REQUEST_TIMEOUT });
-			if (response.statusCode === 404) {
-				throw new GitHubRequestError('Not found', 'notFound', 404);
-			}
-			return response.data;
+			return (await githubRest(this._requests, 'GET', path, AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT)]), { token })).data;
 		};
 		if (reference.kind === 'issue') {
 			return issueFromRest(await read(`${repository}/issues/${reference.number}`));
@@ -298,30 +242,6 @@ export class ClaudeGitHubDetailsService extends Disposable implements IClaudeGit
 		}
 		return { ...pullRequest.details, checks };
 	}
-}
-
-/** The checks of a pull request's head commit, as upstream's pull request hover sums them up. */
-function snapshotChecks(snapshot: PullRequestSnapshot): ClaudeGitHubChecks | undefined {
-	const value = snapshot.checks.value;
-	if (!value || value.headSha !== snapshot.core.value?.headSha || !value.checks.length) {
-		return undefined;
-	}
-	if (value.checks.some(isPendingCheck)) {
-		return 'pending';
-	}
-	return value.checks.some(isFailingCheck) ? 'failure' : 'success';
-}
-
-function isPendingCheck(check: PullRequestCheck): boolean {
-	return check.type === 'checkRun'
-		? check.status !== 'COMPLETED'
-		: check.status === 'PENDING' || check.status === 'EXPECTED';
-}
-
-function isFailingCheck(check: PullRequestCheck): boolean {
-	return check.type === 'checkRun'
-		? check.conclusion === 'FAILURE' || check.conclusion === 'TIMED_OUT' || check.conclusion === 'CANCELLED' || check.conclusion === 'ACTION_REQUIRED' || check.conclusion === 'STARTUP_FAILURE'
-		: check.status === 'FAILURE' || check.status === 'ERROR';
 }
 
 registerSingleton(IClaudeGitHubDetailsService, ClaudeGitHubDetailsService, InstantiationType.Delayed);

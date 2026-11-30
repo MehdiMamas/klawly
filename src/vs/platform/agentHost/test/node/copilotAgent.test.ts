@@ -1827,14 +1827,6 @@ function ensureCleanupAfterEachTest(): (cleanup: () => Promise<unknown>) => void
 }
 
 suite('CopilotAgent', () => {
-	async function waitUntil(predicate: () => boolean | Promise<boolean>, ms = 1000): Promise<boolean> {
-		const deadline = Date.now() + ms;
-		while (!(await predicate()) && Date.now() < deadline) {
-			await timeout(5);
-		}
-		return predicate();
-	}
-
 
 	// Registered before the leak-check store so that cleanups complete before the leak check.
 	const afterTest = ensureCleanupAfterEachTest();

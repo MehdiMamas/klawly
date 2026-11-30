@@ -21,6 +21,8 @@ import { AgentHostLaunchKind, AgentHostLaunchKindEnvVar, telemetryLevelToAgentHo
 import { AgentHostAhpJsonlLoggingEnvVar } from '../common/ahpJsonlLogger.js';
 import { AgentHostAhpJsonlLoggingSettingId, AgentHostCodexAgentBinaryArgsSettingId, AgentHostCodexAgentEnabledSettingId, AgentHostCodexAgentSdkRootSettingId, AgentHostCodexAgentCodexHomeSettingId, AgentHostIpcChannels, AgentHostOTelCaptureContentSettingId, AgentHostOTelCaptureIdentitySettingId, AgentHostOTelDbSpanExporterEnabledSettingId, AgentHostOTelEnabledSettingId, AgentHostOTelExporterTypeSettingId, AgentHostOTelOtlpEndpointSettingId, AgentHostOTelOutfileSettingId, buildAgentHostOTelEnv, buildAgentSdkEnv, IAgentHostManagementService, readAgentHostOTelPolicySettings } from '../common/agentService.js';
 import { ChatProvidersSettingId } from '../common/agentHostChatProviders.js';
+import { CLAUDE_AGENTS_WINDOW_ENABLED_SETTING, klawlyAgentHostEnv } from '../../claude/common/claudeAgentHost.js';
+import { CLAUDE_AGENT_RUNTIME_PATH_SETTING } from '../../claude/common/claudeConfiguration.js';
 
 /**
  * Options for configuring the agent host WebSocket server in the child process.

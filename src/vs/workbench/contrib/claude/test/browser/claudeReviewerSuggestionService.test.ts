@@ -4,19 +4,19 @@
  *--------------------------------------------------------------------------------------------*/
 
 import assert from 'assert';
+import { bufferToStream, VSBuffer } from '../../../../../base/common/buffer.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
 import { ClaudeGitHubReference } from '../../../../../platform/claude/common/claudeProtocol.js';
-import { GitHubRequestError } from '../../../../../platform/github/common/githubTypes.js';
+import { IRequestService } from '../../../../../platform/request/common/request.js';
 import { IOpenerService } from '../../../../../platform/opener/common/opener.js';
 import { NullLogService } from '../../../../../platform/log/common/log.js';
 import { AuthenticationSession, IAuthenticationService } from '../../../../services/authentication/common/authentication.js';
-import { IWorkbenchGitHubService } from '../../../../services/github/common/githubService.js';
 import { ClaudeReviewerSuggestionService } from '../../browser/chat/claudeReviewerSuggestions.js';
 
 const reference: ClaudeGitHubReference = { kind: 'pullRequest', owner: 'acme', repo: 'secret', number: 1, url: 'https://github.com/acme/secret/pull/1', createdBySession: false };
 
 function session(id: string, scopes: string[]): AuthenticationSession {
-	return { id, accessToken: 'token', account: { id, label: id }, scopes };
+	return { id, accessToken: id, account: { id, label: id }, scopes };
 }
 
 const PULL_REQUEST = { user: { login: 'author' }, base: { ref: 'main' } };
@@ -27,33 +27,16 @@ suite('Klawly Suggest Reviewers sign-in access (issue 1497)', () => {
 	/** `readable` names the sign-in ids GitHub lets read the repository; `publicRepo` lets anonymous reads through. */
 	function setup(sessions: AuthenticationSession[], readable: string[], publicRepo: boolean) {
 		const calls: string[] = [];
-		const github = {
-			acquireSessionClient: async (_provider: string, sessionId: string) => ({
-				object: {
-					credentials: { getCredential: async () => ({ account: { host: 'api.github.com' }, token: 't' }) },
-					endpoint: { getApiBaseUri: () => 'https://api.github.com' },
-					transport: {
-						rest: async (_account: unknown, _token: string, request: { url: string }) => {
-							calls.push(`session ${sessionId} ${request.url.replace('https://api.github.com', '')}`);
-							if (!readable.includes(sessionId)) {
-								throw new GitHubRequestError('Not found', 'notFound', 404);
-							}
-							return { statusCode: 200, data: request.url.endsWith('/pulls/1') ? PULL_REQUEST : [] };
-						},
-					},
-				},
-				dispose: () => undefined,
-			}),
-			acquireAnonymousClient: () => ({
-				object: {
-					get: async (path: string) => {
-						calls.push(`anonymous ${path}`);
-						return publicRepo ? { statusCode: 200, data: path.endsWith('/pulls/1') ? PULL_REQUEST : [] } : { statusCode: 404, data: undefined };
-					},
-				},
-				dispose: () => undefined,
-			}),
-		} as unknown as IWorkbenchGitHubService;
+		const requests = {
+			request: async (options: { url: string; headers: Record<string, string> }) => {
+				const path = options.url.replace('https://api.github.com', '');
+				const token = options.headers['Authorization']?.replace('Bearer ', '');
+				calls.push(`${token ? `session ${token}` : 'anonymous'} ${path}`);
+				const found = token ? readable.includes(token) : publicRepo;
+				const data = found ? JSON.stringify(path.endsWith('/pulls/1') ? PULL_REQUEST : []) : '';
+				return { res: { headers: {}, statusCode: found ? 200 : 404 }, stream: bufferToStream(VSBuffer.fromString(data)) };
+			},
+		} as unknown as IRequestService;
 		const created: string[][] = [];
 		const authentication = {
 			getSessions: async () => sessions,
@@ -65,7 +48,7 @@ suite('Klawly Suggest Reviewers sign-in access (issue 1497)', () => {
 				return signedIn;
 			},
 		} as unknown as IAuthenticationService;
-		const service = store.add(new ClaudeReviewerSuggestionService(github, authentication, { open: async () => true } as unknown as IOpenerService, new NullLogService()));
+		const service = store.add(new ClaudeReviewerSuggestionService(requests, authentication, { open: async () => true } as unknown as IOpenerService, new NullLogService()));
 		return { service, calls, created };
 	}
 

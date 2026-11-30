@@ -137,7 +137,7 @@ function execute(spec: ClaudeKlawlyHookSpec, cwd: string, input: string, host: C
 			timedOut = true;
 			// On Windows the hook's shell (Git Bash, PowerShell) leaves its own children running, so end the whole tree.
 			if (host.platform === 'win32' && child.pid !== undefined) {
-				await killTree(child.pid, true).catch(() => child.kill());
+				await killTree(child.pid, true, () => { }).catch(() => child.kill());
 			} else {
 				child.kill();
 			}

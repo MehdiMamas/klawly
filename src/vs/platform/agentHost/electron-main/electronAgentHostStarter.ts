@@ -33,6 +33,8 @@ import { deepClone } from '../../../base/common/objects.js';
 import '../common/agentHostStarter.config.contribution.js';
 import { AgentHostAhpJsonlLoggingEnvVar } from '../common/ahpJsonlLogger.js';
 import { AgentHostWakeNetworkMonitor } from '../common/agentHostWakeNetworkMonitor.js';
+import { CLAUDE_AGENTS_WINDOW_ENABLED_SETTING, klawlyAgentHostEnv } from '../../claude/common/claudeAgentHost.js';
+import { CLAUDE_AGENT_RUNTIME_PATH_SETTING } from '../../claude/common/claudeConfiguration.js';
 
 /** The distributed notification macOS posts when it changes which apps it trusts for Accessibility. */
 const MacAccessibilityTrustChangedNotification = 'com.apple.accessibility.api';
