@@ -3684,7 +3684,7 @@ suite('aiCustomizationManagementEditor', () => {
 			confirmations: [{
 				type: 'question',
 				message: 'Migrate 1 plugin marketplace to Copilot?',
-				detail: 'This adds the marketplace to Copilot. The Local agent will keep using the existing VS Code setting.',
+				detail: 'This adds the marketplace to Copilot. The Local agent will keep using the existing Klawly setting.',
 				primaryButton: 'Migrate',
 			}],
 			migrated: [[marketplace]],

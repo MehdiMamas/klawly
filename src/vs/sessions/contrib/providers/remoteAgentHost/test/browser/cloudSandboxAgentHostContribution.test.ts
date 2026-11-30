@@ -2243,7 +2243,7 @@ suite('CloudSandboxAgentHostContribution startup inventory', () => {
 		const olderScan = second.runDiscovery();
 		await started.p;
 		first.onConnect = async () => { throw new Error('offline'); };
-		await assert.rejects(first.contribution.provisionSession({ prompt: 'hello' }, CancellationToken.None), /Cloud setup started, but VS Code couldn't connect/);
+		await assert.rejects(first.contribution.provisionSession({ prompt: 'hello' }, CancellationToken.None), /Cloud setup started, but Klawly couldn't connect/);
 		await pending.complete({ kind: 'complete', sessions: [discoveredSession()] });
 		await olderScan;
 		first.contribution.dispose();
@@ -2312,7 +2312,7 @@ suite('CloudSandboxAgentHostContribution startup inventory', () => {
 		const storageService = store.add(new InMemoryStorageService());
 		const first = await createContribution(store, [], { storageService });
 		first.onConnect = async () => { throw new Error('offline'); };
-		await assert.rejects(first.contribution.provisionSession({ repoNwo: 'owner/repository', prompt: 'hello' }, CancellationToken.None), /Cloud setup started, but VS Code couldn't connect/);
+		await assert.rejects(first.contribution.provisionSession({ repoNwo: 'owner/repository', prompt: 'hello' }, CancellationToken.None), /Cloud setup started, but Klawly couldn't connect/);
 		first.contribution.dispose();
 		const restored = await createContribution(store, [], {
 			storageService, listSessions: async () => ({ kind: 'failed', reason: 'offline' }),

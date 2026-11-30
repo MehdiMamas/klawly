@@ -2139,7 +2139,7 @@ suite('Editor cloud sandbox discovery', () => {
 		h.state.result = { kind: 'complete', sessions: [] };
 		h.state.connectError = new Error('relay unavailable');
 		await h.refresh();
-		await assert.rejects(h.startDraft('Fix the build'), /Cloud setup started, but VS Code couldn't connect/);
+		await assert.rejects(h.startDraft('Fix the build'), /Cloud setup started, but Klawly couldn't connect/);
 		assert.deepStrictEqual({ created: h.calls.created, connected: h.calls.connected.length, commits: h.contribution.commits }, { created: 1, connected: 1, commits: [] });
 	});
 

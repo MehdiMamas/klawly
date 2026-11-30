@@ -329,7 +329,7 @@ suite('customizationMigration', () => {
 			oauthClient: ['You may need to sign in again after migration.'],
 			userOAuthClient: [
 				'You may need to sign in again after migration.',
-				'VS Code will ask you to trust this server again after migration.',
+				'Klawly will ask you to trust this server again after migration.',
 				'Migrating will stop auto-updates from the MCP registry.',
 			],
 		});

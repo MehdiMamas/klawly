@@ -66,7 +66,7 @@ export class OpenAgentsWindowSystemWideKeybindingTip extends Disposable implemen
 		const content = new MarkdownString('', {
 			isTrusted: { enabledCommands: [ENABLE_OPEN_AGENTS_WINDOW_SYSTEM_WIDE_KEYBINDING_COMMAND_ID] },
 		});
-		content.appendMarkdown(localize('openAgentsWindowSystemWideKeybinding.tip', "**Tip:** Open the Agents window while VS Code is running with `{0}`, even when another app is active. ", keybindingLabel));
+		content.appendMarkdown(localize('openAgentsWindowSystemWideKeybinding.tip', "**Tip:** Open the Agents window while Klawly is running with `{0}`, even when another app is active. ", keybindingLabel));
 		content.appendLink(`command:${ENABLE_OPEN_AGENTS_WINDOW_SYSTEM_WIDE_KEYBINDING_COMMAND_ID}`, localize('openAgentsWindowSystemWideKeybinding.enable', "Enable"));
 
 		return {

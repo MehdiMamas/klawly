@@ -67,7 +67,7 @@ export function getAgentHostPolicyGapImpact(policyName: string): string {
 		case 'ChatAgentMode':
 			return localize('policyGap.agentMode', "Agent Host session targets can remain available in the editor even when agent mode is disabled by policy.");
 		case 'CopilotOtelProtocol':
-			return localize('policyGap.otelProtocol', "For this local Copilot/VS Code policy diagnostic, inherited OTLP protocol configuration can still override an active collector exporter. It does not certify remote hosts or independently fetched runtime policy.");
+			return localize('policyGap.otelProtocol', "For this local Copilot/Klawly policy diagnostic, inherited OTLP protocol configuration can still override an active collector exporter. It does not certify remote hosts or independently fetched runtime policy.");
 		case 'CopilotOtelCaptureIdentity':
 			return localize('policyGap.otelIdentity', "The Agent Host pipeline honors identity capture and suppression. Authenticated runtime account attribution still requires a runtime update and end-to-end verification; direct runtime exports use their own identity controls.");
 		case 'CopilotOtelHeaders':

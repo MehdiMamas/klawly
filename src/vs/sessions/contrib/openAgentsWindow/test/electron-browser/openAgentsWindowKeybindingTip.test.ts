@@ -129,7 +129,7 @@ suite('OpenAgentsWindowSystemWideKeybindingTip', () => {
 			unsupported: createTip(false).provider.provideTip(),
 		}, {
 			tipId: 'sessions.openAgentsWindowSystemWideKeybinding',
-			content: '**Tip:** Open the Agents window while VS Code is running with `⌃⌘A`, even when another app is active. [Enable](command:sessions.action.enableOpenAgentsWindowSystemWideKeybinding)',
+			content: '**Tip:** Open the Agents window while Klawly is running with `⌃⌘A`, even when another app is active. [Enable](command:sessions.action.enableOpenAgentsWindowSystemWideKeybinding)',
 			enabledCommands: [ENABLE_OPEN_AGENTS_WINDOW_SYSTEM_WIDE_KEYBINDING_COMMAND_ID],
 			afterBinding: undefined,
 			unsupported: undefined,

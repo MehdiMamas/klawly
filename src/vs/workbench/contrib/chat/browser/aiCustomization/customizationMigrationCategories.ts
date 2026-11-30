@@ -502,7 +502,7 @@ const pluginMarketplacesMigrationCategory: ICustomizationMigrationCategory = {
 	enablementSetting: ChatConfiguration.ChatCustomizationsMigrationEnabled,
 	configurationSettingIds: [ChatConfiguration.PluginMarketplaces],
 	shortcutLabel: localize('pluginMarketplacesMigrationShortcutLabel', "Migrate Plugin Marketplaces"),
-	shortcutTooltip: localize('pluginMarketplacesMigrationShortcutTooltip', "Migrate plugin marketplaces from VS Code settings to Copilot settings"),
+	shortcutTooltip: localize('pluginMarketplacesMigrationShortcutTooltip', "Migrate plugin marketplaces from Klawly settings to Copilot settings"),
 	cardLabel: localize('pluginMarketplacesMigrationCardLabel', "Migrate Plugin Marketplaces"),
 	cardActionLabel: localize('pluginMarketplacesMigrationCardAction', "Migrate..."),
 	cardActionAriaLabel: localize('pluginMarketplacesMigrationCardActionAriaLabel', "Migrate plugin marketplaces to Copilot settings"),
@@ -538,7 +538,7 @@ const pluginMarketplacesMigrationCategory: ICustomizationMigrationCategory = {
 			message: customizations.length === 1
 				? localize('pluginMarketplacesMigrationConfirmMessageSingle', "Migrate 1 plugin marketplace to Copilot?")
 				: localize('pluginMarketplacesMigrationConfirmMessage', "Migrate {0} plugin marketplaces to Copilot?", customizations.length),
-			detail: localize('pluginMarketplacesMigrationConfirmDetail', "This adds the marketplace to Copilot. The Local agent will keep using the existing VS Code setting."),
+			detail: localize('pluginMarketplacesMigrationConfirmDetail', "This adds the marketplace to Copilot. The Local agent will keep using the existing Klawly setting."),
 			primaryButton: localize('pluginMarketplacesMigrationConfirmButton', "Migrate"),
 		};
 	},
@@ -578,7 +578,7 @@ function getMcpServerMigrationWarnings(server: IMcpServerCustomizationMigrationC
 		: [];
 	// Copilot user servers are trusted per configuration, and the migrated server is a new configuration.
 	const trustWarnings = server.storage === PromptsStorage.user
-		? [localize('mcpMigrationTrustAgain', "VS Code will ask you to trust this server again after migration.")]
+		? [localize('mcpMigrationTrustAgain', "Klawly will ask you to trust this server again after migration.")]
 		: [];
 	return [...inputWarnings, ...settingWarnings, ...oauthWarnings, ...trustWarnings, ...mcpServerCustomizationMigrationRemovableProperties
 		.filter(property => server.removedProperties && Object.hasOwn(server.removedProperties, property))

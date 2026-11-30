@@ -34,7 +34,6 @@ import { IAgentHostDatabase } from './agentHostDatabase.js';
 import { AgentHostLocalTurns } from './agentHostLocalTurns.js';
 import { AgentHostSavedChatService, type IAgentHostSavedChatReader } from './agentHostSavedChatService.js';
 import { AgentHostWorktreeCoOwnership } from './agentHostWorktreeCoOwnership.js';
-import { ClaudeSavedChatReader } from './claude/claudeSavedChatReader.js';
 import { CodexSavedChatReader } from './codex/codexSavedChatReader.js';
 import { AgentHostLocalCommands, IAgentHostLocalCommands } from './localCommands/localChatCommand.js';
 import { AgentHostStateManager } from './agentHostStateManager.js';
@@ -156,7 +155,6 @@ export function createAgentServiceComposition(
 			authenticationService,
 			orchestratorDatabase,
 			savedChats: new AgentHostSavedChatService(new Map<AgentProvider, IAgentHostSavedChatReader>([
-				[CLAUDE_AGENT_PROVIDER_ID, instantiationService.createInstance(ClaudeSavedChatReader)],
 				[CODEX_AGENT_PROVIDER_ID, instantiationService.createInstance(CodexSavedChatReader)],
 			]), orchestratorDatabase, sessionDataService, sessionStateStore, logService),
 			peerChatStore,

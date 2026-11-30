@@ -222,7 +222,7 @@ suite('GetStartedTourRunner', () => {
 				outcome: OnboardingOutcome.Completed,
 				steps: [
 					'changesPill: This session changed 1 file. Select the changes to review them.',
-					'changesEditor: Review each change in the diff editor you know from VS Code. You can edit the files, or comment on a line to give the agent feedback.',
+					'changesEditor: Review each change in the diff editor you know from Klawly. You can edit the files, or comment on a line to give the agent feedback.',
 					'keepChanges: When the changes look good, merge, commit or create a pull request to keep them.',
 				],
 				events: [viewChanges],
@@ -232,7 +232,7 @@ suite('GetStartedTourRunner', () => {
 				outcome: OnboardingOutcome.Completed,
 				steps: [
 					'changesPill: This session changed 2 files. Select the changes to review them.',
-					'changesEditor: Review each change in the diff editor you know from VS Code. You can edit the files, or comment on a line to give the agent feedback.',
+					'changesEditor: Review each change in the diff editor you know from Klawly. You can edit the files, or comment on a line to give the agent feedback.',
 					'keepChanges: When the changes look good, merge, commit or create a pull request to keep them.',
 				],
 				events: ['open session Fix login', viewChanges],

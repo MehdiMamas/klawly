@@ -92,7 +92,7 @@ configurationRegistry.registerConfiguration({
 			default: true,
 			experiment: { mode: 'auto' },
 			scope: ConfigurationScope.APPLICATION,
-			description: localize('showOutdatedBuildReminder', "Show a reminder to update once this version of VS Code is two months old. The reminder is shown at most once a month."),
+			description: localize('showOutdatedBuildReminder', "Show a reminder to update once this version of Klawly is two months old. The reminder is shown at most once a month."),
 			included: !isWeb
 		},
 		'update.titleBar': {

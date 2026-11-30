@@ -738,7 +738,7 @@ suite('MCP configuration entry points', () => {
 			});
 		}
 
-		test('shows the active VS Code profile destination rather than the default profile', async () => {
+		test('shows the active Klawly profile destination rather than the default profile', async () => {
 			const fixture = setupGlobal();
 			const profileResource = URI.file('/user/profiles/custom/mcp.json');
 			fixture.instantiation.stub(IUserDataProfileService, upcastDeepPartial<IUserDataProfileService>({ currentProfile: { mcpResource: profileResource } }));
@@ -1029,7 +1029,7 @@ suite('MCP configuration entry points', () => {
 			return { ...fixture, created, commands };
 		}
 
-		for (const [selection, existing] of [['Copilot Global', []], ['Copilot Global', [copilotGlobal]], ['Copilot Global', [vscodeUser]], ['VS Code User Configuration', [copilotGlobal, vscodeUser]]] as const) {
+		for (const [selection, existing] of [['Copilot Global', []], ['Copilot Global', [copilotGlobal]], ['Copilot Global', [vscodeUser]], ['Klawly User Configuration', [copilotGlobal, vscodeUser]]] as const) {
 			test(`opens ${selection} and offers the legacy file only when it exists (existing: ${existing.map(uri => uri.path).join(', ') || 'none'})`, async () => {
 				const fixture = setupOpenUser(copilotGlobal, [...existing]);
 				fixture.quickInput.selections.push(selection);
@@ -1045,7 +1045,7 @@ suite('MCP configuration entry points', () => {
 					opened: fixture.opened.map(uri => uri.path),
 					commands: fixture.commands,
 				}, {
-					pickers: [['Copilot Global', ...(hasVscodeUser ? ['VS Code User Configuration'] : []), 'Open MCP Customizations']],
+					pickers: [['Copilot Global', ...(hasVscodeUser ? ['Klawly User Configuration'] : []), 'Open MCP Customizations']],
 					descriptions: [[hasCopilotGlobal ? 'Recommended' : 'Recommended, not existing', ...(hasVscodeUser ? ['Legacy'] : []), undefined]],
 					details: [['mcp-config.json', ...(hasVscodeUser ? ['mcp.json'] : []), undefined]],
 					created: hasCopilotGlobal || selected !== copilotGlobal ? [] : [{
@@ -1113,7 +1113,7 @@ suite('MCP configuration entry points', () => {
 			});
 		});
 
-		for (const selection of ['Copilot Remote Configuration', 'VS Code Remote User Configuration']) {
+		for (const selection of ['Copilot Remote Configuration', 'Klawly Remote User Configuration']) {
 			test(`offers both files when the VS Code file exists and opens ${selection} on the remote`, async () => {
 				const fixture = setupOpenRemote(remoteCopilot, [remoteVscode]);
 				fixture.quickInput.selections.push(selection);
@@ -1126,8 +1126,8 @@ suite('MCP configuration entry points', () => {
 					created: fixture.created,
 					opened: fixture.opened.map(uri => uri.toString()),
 				}, {
-					pickers: [['Copilot Remote Configuration', 'VS Code Remote User Configuration']],
-					descriptions: [['Recommended, not existing', 'VS Code profile']],
+					pickers: [['Copilot Remote Configuration', 'Klawly Remote User Configuration']],
+					descriptions: [['Recommended, not existing', 'Klawly profile']],
 					created: isCopilot ? [{ resource: remoteCopilot.toString(), content: JSON.stringify({ mcpServers: {} }, null, '\t') }] : [],
 					opened: [target.toString()],
 				});
@@ -1136,10 +1136,10 @@ suite('MCP configuration entry points', () => {
 
 		test('existing files are described as existing and not recreated', async () => {
 			const fixture = setupOpenRemote(remoteCopilot, [remoteCopilot, remoteVscode]);
-			fixture.quickInput.selections.push('VS Code Remote User Configuration');
+			fixture.quickInput.selections.push('Klawly Remote User Configuration');
 			await new OpenRemoteUserMcpResourceCommand().run(fixture.instantiation);
 			assert.deepStrictEqual({ descriptions: fixture.quickInput.pickOptions.map(options => options.descriptions), created: fixture.created, opened: fixture.opened.map(uri => uri.toString()) },
-				{ descriptions: [['Recommended', 'VS Code profile']], created: [], opened: [remoteVscode.toString()] });
+				{ descriptions: [['Recommended', 'Klawly profile']], created: [], opened: [remoteVscode.toString()] });
 		});
 
 		test('cancellation neither creates nor opens a file', async () => {

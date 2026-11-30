@@ -389,11 +389,11 @@ suite('Workbench - RunTestTool', () => {
 				assert.deepStrictEqual({ error: !!result.toolResultError, text: resultText(result) }, {
 					error: true,
 					text: [
-						'No VS Code tests matched the requested files. The request has not been validated.',
-						'Registered VS Code test controllers: 0.',
+						'No Klawly tests matched the requested files. The request has not been validated.',
+						'Registered Klawly test controllers: 0.',
 						`/workspace/a.ts: path ${exists ? 'exists' : 'is missing'}.`,
 						'No discovered test items match this file; discovery: unknown.',
-						'VS Code test discovery is unavailable without a registered test controller. Use the repository\'s configured test command instead of repeatedly checking the same paths.',
+						'Klawly test discovery is unavailable without a registered test controller. Use the repository\'s configured test command instead of repeatedly checking the same paths.',
 					].join('\n'),
 				});
 			});

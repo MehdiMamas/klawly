@@ -310,7 +310,7 @@ suite('ActionListWidget', () => {
 
 	test('wrapped details resize rows without clipping or overlapping subsequent items', () => {
 		const widget = createActionListWidget(disposables, {
-			items: [{ ...action('Remote environment'), detail: 'Access agents on this machine from VS Code, vscode.dev/agents, GitHub apps, or github.com/copilot. '.repeat(3) }, action('Next')],
+			items: [{ ...action('Remote environment'), detail: 'Access agents on this machine from Klawly, vscode.dev/agents, GitHub apps, or github.com/copilot. '.repeat(3) }, action('Next')],
 			listOptions: { showFilter: false, wrapDetails: true },
 		});
 		const wrapper = document.createElement('div');

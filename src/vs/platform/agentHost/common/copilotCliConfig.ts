@@ -470,7 +470,7 @@ export const copilotCliConfigSchema = createSchema({
 	[CopilotCliConfigKey.LocalModelLlamaServerPath]: schemaProperty<string>({
 		type: 'string',
 		title: localize('agentHost.config.localModelLlamaServerPath.title', "llama-server Path"),
-		description: localize('agentHost.config.localModelLlamaServerPath.description', "Absolute path to the llama-server executable that serves on-device models. VS Code doesn't install llama.cpp."),
+		description: localize('agentHost.config.localModelLlamaServerPath.description', "Absolute path to the llama-server executable that serves on-device models. Klawly doesn't install llama.cpp."),
 		default: '',
 	}),
 	[CopilotCliConfigKey.LocalModelAccountGate]: schemaProperty<boolean>({

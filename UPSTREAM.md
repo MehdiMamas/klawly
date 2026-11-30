@@ -1,10 +1,16 @@
-Current upstream commit: d956e8a6ac5d904486557eea07e1d6bd62a4d36f
-Current upstream version: 1.142.0
-Integrated on: 2026-10-19
-Published snapshot: a864a5536c7 (same tree as the upstream commit, parented on the 1.141.0 snapshot 827b3e02d89). Upstream history is fetched at depth 1, so its own parents cannot be pushed; each new release is grafted onto the previous snapshot so the merge has a true base.
+Current upstream commit: c4453f8ea430795f941c1b2ff6c9321135a74a02
+Current upstream version: 1.145.2
+Integrated on: 2026-11-30
+Published snapshot: 273110dde (upstream 1.145.2 tree minus two Git LFS pointers whose objects the upstream LFS store does not give us, `extensions/copilot/test/simulation/cache/base.sqlite` and `layers/225c3482-5729-4633-9555-da6ddb7cbd51.sqlite`; Klawly already deletes that cache; parented on the 1.142.0 snapshot 1b801747f). Upstream history is fetched at depth 1, so its own parents cannot be pushed; each new release is grafted onto the previous snapshot so the merge has a true base.
 Merge recipe: `git fetch --depth 1 --no-tags https://github.com/microsoft/vscode refs/tags/<version>:refs/upstream/<version>`, then `git commit-tree '<that commit>^{tree}' -p <previous snapshot>` and merge the result. Most conflicts are the product-name rename below: take upstream's line and re-apply it.
 Feature parity (rule 38): after the merge, list the new and changed Copilot, Agents-window and editor-AI features from the diff of the two snapshots under `src/vs/workbench/contrib/chat/**`, `src/vs/sessions/**` and `src/vs/platform/agentHost/**` (new contributions, settings and fixtures), decide each one (Port with an issue, Covered, Wait or Skip with its reason) in `FEATURES.md` section 6, and add a "Feature parity" section next to "Design practices" in the merge pull request description.
 Known conflicts:
+- `.npmrc`, `build/checksums/electron.txt`, `cgmanifest.json` — Electron 43.8.3 (what upstream 1.145.2 pins); checksums come from the release's `SHASUMS256.txt`
+- `src/vs/platform/agentHost/node/agentServiceComposition.ts` — no Claude saved-chat reader entry (Klawly deletes `agentHost/node/claude/` except `claudeProxyAuth.ts`, which the BYOK proxy imports); upstream's new `claudeSavedChatReader.ts`, its test and `agentHostSavedChatContinuation.test.ts` are removed with it, and `agentServiceTestUtils.ts` drops the Claude SDK service stub
+- `src/vs/platform/agentHost/node/nodeAgentHostStarter.ts`, `src/vs/platform/agentHost/electron-main/electronAgentHostStarter.ts` — `claudeAgentEnabled` reads `CLAUDE_AGENTS_WINDOW_ENABLED_SETTING`; Klawly registers no Copilot or Codex agent in `agentHostMain.ts` and keeps `klawlyAgentHostEnv`
+- `src/vs/workbench/browser/parts/editor/editorGroupWatermark.ts`, `src/vs/workbench/browser/parts/editor/breadcrumbsControl.ts` — Klawly's watermark content hook and the `HideBreadcrumbs` editor capability, re-applied on top of upstream
+- `src/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts` — Klawly's allow-signed-out and semantic-search settings are gone: upstream 1.145 made signed-out operation unconditional
+- User-visible strings that upstream rewrote keep saying Klawly instead of VS Code (`npm run check-names` enforces the part it can check)
 - `.npmrc`, `build/checksums/electron.txt`, `cgmanifest.json` — Electron 43.7.11 (upstream 1.142.0 pins 43.7.7; 43.7.11 carries Chromium and V8 security backports). Checksums come from the release's `SHASUMS256.txt`; `ms_build_id` is upstream's and only matters with a Microsoft Electron feed, which Klawly does not set (`electronArtifactFeed` is empty)
 - `product.json` — Klawly identity, Open VSX gallery, no Microsoft update/telemetry endpoints; `updateUrl` is the relay's alpha update feed
 - `product.json` — `klawlyGitHubClientId` is the client ID of Klawly's own GitHub OAuth App ("Klawly", owner MehdiMamas: device flow on, no client secret, token expiry off, callback `http://127.0.0.1/`). It is public, not a secret (issue 446)

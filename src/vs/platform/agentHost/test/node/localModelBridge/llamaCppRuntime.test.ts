@@ -328,7 +328,7 @@ suite('localModel llamaCppRuntime', () => {
 			blocked: { shown: {}, capability: false, error: ['runtimeBlocked', ['openSettings']] },
 			tooOld: { shown: {}, capability: false, error: ['runtimeTooOld', ['getLlamaCpp', 'openSettings', 'retry']] },
 			noDevice: { shown: {}, capability: false, error: ['gpuRuntimeMissing', ['retry']] },
-			tooOldMessage: `The llama-server at ${tooOld} is missing features VS Code needs (--fit). Install a newer llama.cpp build, then set ${SERVER_PATH_SETTING} to its llama-server and select Retry.`,
+			tooOldMessage: `The llama-server at ${tooOld} is missing features Klawly needs (--fit). Install a newer llama.cpp build, then set ${SERVER_PATH_SETTING} to its llama-server and select Retry.`,
 		});
 	});
 

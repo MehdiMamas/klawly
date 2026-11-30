@@ -2906,7 +2906,7 @@ export class AICustomizationManagementEditor extends EditorPane {
 			if (sourceUri) {
 				sourceLabel = this.labelService.getUriLabel(sourceUri, { relative: true });
 			} else if (isPluginMarketplaceCustomizationMigrationCandidate(candidate)) {
-				sourceLabel = localize('pluginMarketplaceMigrationSource', "Configured in VS Code settings");
+				sourceLabel = localize('pluginMarketplaceMigrationSource', "Configured in Klawly settings");
 			} else {
 				throw new Error(`Unsupported migration candidate: ${candidate.type}`);
 			}

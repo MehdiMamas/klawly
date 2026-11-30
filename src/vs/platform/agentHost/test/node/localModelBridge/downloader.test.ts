@@ -649,7 +649,7 @@ suite('localModel downloader', () => {
 			blocked: 'lockedElsewhere',
 			requests: 0,
 			afterRelease: PRIMARY.byteLength,
-			message: { code: 'lockedElsewhere', message: 'Example Flash 1.0 is downloading in another VS Code window.', actions: ['retry'] },
+			message: { code: 'lockedElsewhere', message: 'Example Flash 1.0 is downloading in another Klawly window.', actions: ['retry'] },
 		});
 	});
 
