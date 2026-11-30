@@ -205,7 +205,7 @@ export class ClaudeGitHubDetailsService extends Disposable implements IClaudeGit
 		}
 		try {
 			const details = await this.fetchAnonymously(reference, signal);
-			return details ? { status: 'loaded', details } : { status: 'unavailable' };
+			return details ? { status: 'loaded', details, anonymous: true } : { status: 'unavailable' };
 		} catch (error) {
 			this._log.debug('[Claude] GitHub details failed', error);
 			// GitHub answers 404 for a private repository it hides from anonymous reads, and from a sign-in without the repo scope.

@@ -6,7 +6,7 @@
 import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
 import { ClaudeGitHubReference } from '../../../../../platform/claude/common/claudeProtocol.js';
-import { checksFromRest, ClaudeGitHubDetails, describeGitHubDetails, describePullRequestPill, issueFromRest, pullRequestFromRest } from '../../common/claudeGitHubCards.js';
+import { checksFromRest, ClaudeGitHubDetails, describeGitHubAccess, describeGitHubDetails, describePullRequestPill, issueFromRest, pullRequestFromRest } from '../../common/claudeGitHubCards.js';
 
 const pullRequest: ClaudeGitHubReference = { url: 'https://github.com/acme/app/pull/7', owner: 'acme', repo: 'app', number: 7, kind: 'pullRequest', createdBySession: true };
 const issue: ClaudeGitHubReference = { url: 'https://github.com/acme/app/issues/3', owner: 'acme', repo: 'app', number: 3, kind: 'issue', createdBySession: false };
@@ -31,6 +31,7 @@ suite('Claude GitHub cards', () => {
 			describe(issue, { status: 'loaded', details: { kind: 'issue', title: 'Crash', body: '', state: 'closed', notPlanned: true, author: 'octo' } }),
 			describe(pullRequest, { status: 'loading' }),
 			describe(pullRequest, { status: 'signIn' }),
+			describe(issue, { status: 'signIn' }),
 			describe(pullRequest, { status: 'unavailable' }),
 		], [
 			['Fix the cache', 'open', 'Open', 'Checks failed', 'fix/cache → main', 'by octo', undefined],
@@ -40,9 +41,29 @@ suite('Claude GitHub cards', () => {
 			['Fix the cache', 'closed', 'Closed', undefined, 'fix/cache → main', 'by octo', undefined],
 			['Crash', 'notPlanned', 'Not planned', undefined, undefined, 'by octo', undefined],
 			[undefined, undefined, undefined, undefined, undefined, undefined, 'Loading...'],
-			[undefined, undefined, undefined, undefined, undefined, undefined, 'Klawly needs access to this repository to show the pull request'],
+			[undefined, undefined, undefined, undefined, undefined, undefined, 'Private or hidden repository: sign in to show this pull request'],
+			[undefined, undefined, undefined, undefined, undefined, undefined, 'Private or hidden repository: sign in to show this issue'],
 			[undefined, undefined, undefined, undefined, undefined, undefined, undefined],
 		]);
+	});
+
+	test('a card read without signing in says the repository is public, in words and for a screen reader', () => {
+		const details = pr('open');
+		assert.deepStrictEqual({
+			access: [
+				{ status: 'loaded', details, anonymous: true },
+				{ status: 'loaded', details },
+				{ status: 'loading' },
+				{ status: 'signIn' },
+				{ status: 'unavailable' },
+			].map(state => describeGitHubAccess(state as Parameters<typeof describeGitHubAccess>[0])),
+			anonymous: describeGitHubDetails(pullRequest, { status: 'loaded', details, anonymous: true }).ariaLabel,
+			signedIn: describeGitHubDetails(pullRequest, { status: 'loaded', details }).ariaLabel,
+		}, {
+			access: ['Public repository', undefined, undefined, undefined, undefined],
+			anonymous: 'Pull request opened in this chat #7 in acme/app: Fix the cache. Open, by octo, Public repository. Open on GitHub',
+			signedIn: 'Pull request opened in this chat #7 in acme/app: Fix the cache. Open, by octo. Open on GitHub',
+		});
 	});
 
 	test('the pill takes its state once GitHub answered', () => {

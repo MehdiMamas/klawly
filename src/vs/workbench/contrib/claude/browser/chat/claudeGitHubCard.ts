@@ -13,7 +13,7 @@ import { localize } from '../../../../../nls.js';
 import { ThemeIcon } from '../../../../../base/common/themables.js';
 import { ClaudeGitHubReference } from '../../../../../platform/claude/common/claudeProtocol.js';
 import { IHoverService } from '../../../../../platform/hover/browser/hover.js';
-import { ClaudeGitHubDetailsState, ClaudeGitHubStateKind, describeGitHubDetails, describeGitHubReference, describePullRequestPill } from '../../common/claudeGitHubCards.js';
+import { ClaudeGitHubDetailsState, ClaudeGitHubStateKind, describeGitHubAccess, describeGitHubDetails, describeGitHubReference, describePullRequestPill } from '../../common/claudeGitHubCards.js';
 import { IClaudeGitHubDetailsService } from './claudeGitHubDetails.js';
 import { IClaudeCheckInvestigationService } from './claudeCheckInvestigation.js';
 import { describeReviewerReason, describeRisk } from '../../common/claudeReviewerSuggestions.js';
@@ -87,6 +87,13 @@ function renderOrgRestricted(panel: HTMLElement, org: string, signInAgain: () =>
 function descriptionExcerpt(body: string): string | undefined {
 	const text = renderAsPlaintext(new MarkdownString(body), { omitMarkdownSyntax: true }).replace(/\s+/g, ' ').trim();
 	return text ? (text.length > DESCRIPTION_LENGTH ? `${text.slice(0, DESCRIPTION_LENGTH - 1)}…` : text) : undefined;
+}
+
+/** The description excerpt (or the URL), then a blank line and "Public repository" when the card was read without signing in. */
+function hoverContent(reference: ClaudeGitHubReference, state: ClaudeGitHubDetailsState): string {
+	const text = (state.status === 'loaded' && descriptionExcerpt(state.details.body)) || reference.url;
+	const access = describeGitHubAccess(state);
+	return access ? `${text}\n\n${access}` : text;
 }
 
 /**
@@ -333,7 +340,7 @@ export function renderGitHubCard(parent: HTMLElement, reference: ClaudeGitHubRef
 		}
 	}));
 	store.add(context.hover.setupDelayedHover(card, () => ({
-		content: (state.status === 'loaded' && descriptionExcerpt(state.details.body)) || reference.url,
+		content: hoverContent(reference, state),
 		additionalClasses: ['claude-root'],
 	})));
 	store.add(addDisposableListener(card, EventType.CLICK, event => {

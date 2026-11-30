@@ -82,11 +82,33 @@ suite('Claude GitHub cards and pills (issue 430)', () => {
 				['loaded/merged', 'Fix the cache#7', 'Merged · fix/cache → main · acme/app · by octo'],
 				['loaded/closed', 'Fix the cache#7', 'Closed · fix/cache → main · acme/app · by octo'],
 				['unavailable/-', 'acme/app#7', 'Pull request · github.com/acme/app/pull/7'],
-				['signIn/-', 'acme/app#7', 'Pull request · Klawly needs access to this repository to show the pull request', '[Sign In with Repository Access]'],
-				['signIn/-', 'acme/app#7', 'Pull request · Klawly needs access to this repository to show the pull request', '[Sign In with Repository Access]'],
+				['signIn/-', 'acme/app#7', 'Pull request · Private or hidden repository: sign in to show this pull request', '[Sign In with Repository Access]'],
+				['signIn/-', 'acme/app#7', 'Pull request · Private or hidden repository: sign in to show this pull request', '[Sign In with Repository Access]'],
 			],
 			hoverText: [pullRequest.url, 'Why The cache never expired.', 'Why The cache never expired.', 'Why The cache never expired.', pullRequest.url, pullRequest.url],
 		});
+	});
+
+	test('the hover of a card read without signing in ends with Public repository; a signed-in read does not', () => {
+		const card = renderGitHubCard(host, pullRequest, { sessionId: 's', details: gitHub, hover }, store.add(new DisposableStore()));
+		const hoverOf = (state: Parameters<typeof gitHub.set>[2]) => {
+			gitHub.set('s', pullRequest.url, state);
+			return hovers.get(card)!().content;
+		};
+		const empty = { ...details('open'), body: '' };
+		assert.deepStrictEqual([
+			hoverOf({ status: 'loaded', details: details('open'), anonymous: true }),
+			hoverOf({ status: 'loaded', details: details('open') }),
+			hoverOf({ status: 'loaded', details: empty, anonymous: true }),
+			hoverOf({ status: 'loaded', details: empty }),
+			hoverOf({ status: 'unavailable' }),
+		], [
+			'Why The cache never expired.\n\nPublic repository',
+			'Why The cache never expired.',
+			`${pullRequest.url}\n\nPublic repository`,
+			pullRequest.url,
+			pullRequest.url,
+		]);
 	});
 
 	test('the card opens the pull request; its sign-in action signs in and goes away once GitHub answers', () => {
