@@ -82,11 +82,18 @@ suite('Claude GitHub cards and pills (issue 430)', () => {
 				['loaded/merged', 'Fix the cache#7', 'Merged · fix/cache → main · acme/app · by octo'],
 				['loaded/closed', 'Fix the cache#7', 'Closed · fix/cache → main · acme/app · by octo'],
 				['unavailable/-', 'acme/app#7', 'Pull request · github.com/acme/app/pull/7'],
-				['signIn/-', 'acme/app#7', 'Pull request · Klawly needs access to this repository to show the pull request', '[Sign In with Repository Access]'],
-				['signIn/-', 'acme/app#7', 'Pull request · Klawly needs access to this repository to show the pull request', '[Sign In with Repository Access]'],
+				['signIn/-', 'acme/app#7', 'Pull request · Sign in to GitHub to see this. It is separate from your Claude account.', '[Sign In to GitHub]'],
+				['signIn/-', 'acme/app#7', 'Pull request · Sign in to GitHub to see this. It is separate from your Claude account.', '[Sign In to GitHub]'],
 			],
 			hoverText: [pullRequest.url, 'Why The cache never expired.', 'Why The cache never expired.', 'Why The cache never expired.', pullRequest.url, pullRequest.url],
 		});
+	});
+
+	test('an issue card in the sign-in state names no pull request and offers the same button', () => {
+		const issue: ClaudeGitHubReference = { url: 'https://github.com/acme/app/issues/3', owner: 'acme', repo: 'app', number: 3, kind: 'issue', createdBySession: false };
+		const card = renderGitHubCard(host, issue, { sessionId: 's', details: gitHub, hover }, store.add(new DisposableStore()));
+		gitHub.set('s', issue.url, { status: 'signIn' });
+		assert.deepStrictEqual(describeCard(card), ['signIn/-', 'acme/app#3', 'Issue · Sign in to GitHub to see this. It is separate from your Claude account.', '[Sign In to GitHub]']);
 	});
 
 	test('the card opens the pull request; its sign-in action signs in and goes away once GitHub answers', () => {

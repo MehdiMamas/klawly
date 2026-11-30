@@ -84,7 +84,7 @@ export interface GitHubDetailsLabels {
 	/** `head → base`. */
 	readonly branches?: string;
 	readonly author?: string;
-	/** "Loading…" or "Klawly needs access to this repository to show the pull request". */
+	/** "Loading…" or "Sign in to GitHub to see this. It is separate from your Claude account.". */
 	readonly notice?: string;
 	readonly ariaLabel: string;
 }
@@ -124,7 +124,7 @@ export function describeGitHubDetails(reference: ClaudeGitHubReference, state: C
 		case 'loading':
 			return { notice: localize('claudeGitHubLoading', "Loading..."), ariaLabel: base.ariaLabel };
 		case 'signIn':
-			return { notice: localize('claudeGitHubSignIn', "Klawly needs access to this repository to show the pull request"), ariaLabel: base.ariaLabel };
+			return { notice: localize('claudeGitHubSignIn', "Sign in to GitHub to see this. It is separate from your Claude account."), ariaLabel: base.ariaLabel };
 		case 'unavailable':
 			return { ariaLabel: base.ariaLabel };
 	}
