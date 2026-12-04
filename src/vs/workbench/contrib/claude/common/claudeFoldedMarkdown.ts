@@ -27,6 +27,16 @@ export type ClaudeMarkdownSegment = ClaudeMarkdownRun | ClaudeFoldedSection;
 const OPEN_AT_LINE_START = /^[ \t]*<details(?<open>\s+open)?\s*>/i;
 const TAG = /<details(?:\s+open)?\s*>|<\/details\s*>/gi;
 const FENCE = /^[ \t]*(?<marks>`{3,}|~{3,})/;
+/** Removes HTML tags until none are left, so nested fragments like `<scr<b>ipt>` cannot reassemble into one. */
+function stripTags(text: string): string {
+	let previous: string;
+	do {
+		previous = text;
+		text = text.replace(/<[^<>]*>/g, '');
+	} while (text !== previous);
+	return text;
+}
+
 const SUMMARY = /^\s*<summary>(?<summary>[\s\S]*?)<\/summary>[ \t]*\n?/i;
 
 /**
@@ -62,7 +72,7 @@ export function splitClaudeFoldedMarkdown(text: string): ClaudeMarkdownSegment[]
 		const summary = SUMMARY.exec(body);
 		segments.push({
 			kind: 'details',
-			summary: summary?.groups?.summary.replace(/<[^>]*>/g, '').trim() ?? '',
+			summary: stripTags(summary?.groups?.summary ?? '').trim(),
 			body: summary ? body.slice(summary[0].length) : body,
 			open,
 			closed,

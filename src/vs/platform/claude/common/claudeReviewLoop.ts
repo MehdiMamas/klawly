@@ -337,7 +337,7 @@ export function readClaudeReviewSummary(value: unknown): ClaudeReviewSummary | u
 
 /** Markdown for the summary: the overview, then a collapsible per-file table (issue 918);  appends the proposed description (issue 1088). */
 export function formatClaudeReviewSummary(summary: ClaudeReviewSummary, readiness?: ClaudeReviewReadiness, includeDescription = false): string {
-	const cell = (text: string) => text.replace(/\|/g, '\\|').replace(/\s*\r?\n\s*/g, ' ');
+	const cell = (text: string) => text.replace(/[\\|]/g, '\\$&').replace(/\s*\r?\n\s*/g, ' ');
 	const lines = ['## Summary', '', summary.overview];
 	if (summary.diagram) {
 		lines.push('', formatClaudeReviewDiagram(summary.diagram));

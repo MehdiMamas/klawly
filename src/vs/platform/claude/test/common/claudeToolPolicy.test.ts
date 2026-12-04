@@ -118,6 +118,7 @@ suite('Claude tool policy: command classification', () => {
 		['npm install zod', 'network'],
 		['curl https://example.com', 'network'],
 		['git push origin main', 'network'],
+		['git -c a=b -c x -! push', 'network'],
 		['rm -rf dist', 'destructive'],
 		['rm file.txt', 'destructive'],
 		['git reset --hard HEAD~3', 'destructive'],

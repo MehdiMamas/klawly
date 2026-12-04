@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { CancellationToken } from '../../../../base/common/cancellation.js';
+import { escapeRegExpCharacters } from '../../../../base/common/strings.js';
 import { joinPath, relativePath } from '../../../../base/common/resources.js';
 import { URI } from '../../../../base/common/uri.js';
 import { Position } from '../../../../editor/common/core/position.js';
@@ -58,7 +59,7 @@ async function findReferences(services: { files: IFileService; languageFeatures:
 	try {
 		const model = reference.object.textEditorModel;
 		const providers = services.languageFeatures.referenceProvider.ordered(model);
-		const match = new RegExp(`\\b${name.replace(/[$]/g, '\\$&')}\\b`).exec(model.getValue());
+		const match = new RegExp(`\\b${escapeRegExpCharacters(name)}\\b`).exec(model.getValue());
 		if (!providers.length || !match) {
 			return [];
 		}

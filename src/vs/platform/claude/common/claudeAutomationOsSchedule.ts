@@ -104,7 +104,7 @@ const WINDOWS_DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
 /** Quotes one argument for a Windows command line. */
 export function claudeWindowsQuote(value: string): string {
-	return !value || /[\s"]/.test(value) ? `"${value.replace(/"/g, '\\"')}"` : value;
+	return !value || /[\s"]/.test(value) ? `"${value.replace(/(\\*)"/g, '$1$1\\"').replace(/\\+$/, '$&$&')}"` : value;
 }
 
 /** The base name shared by every task of one automation: `\Klawly\automation-<owner>-<id>`. */

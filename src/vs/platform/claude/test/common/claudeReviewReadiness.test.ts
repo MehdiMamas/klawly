@@ -60,6 +60,7 @@ suite('Claude review readiness (issue 920)', () => {
 		assert.strictEqual(formatClaudeReviewReadiness(readiness), 'Merge readiness 3/5: Medium finding.');
 		assert.ok(formatClaudeReviewSummary({ overview: 'Adds x.', files: [] }, readiness).includes('**Merge readiness 3/5: Medium finding.**'));
 		assert.ok(!formatClaudeReviewSummary({ overview: 'Adds x.', files: [] }).includes('readiness'));
+		assert.ok(formatClaudeReviewSummary({ overview: 'Adds x.', files: [{ path: 'a', change: 'ends with \\|b', risk: 'low' }] }).includes('ends with \\\\\\|b'));
 	});
 
 	test('the prompt asks for the score only when on', () => {
