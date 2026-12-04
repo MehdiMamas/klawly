@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import cp from 'child_process';
-import minimatch from 'minimatch';
+import { minimatch } from 'minimatch';
 import path from 'path';
 import { eslintFilter } from '../filters.ts';
 
