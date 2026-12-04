@@ -32,7 +32,7 @@ function stripTags(text: string): string {
 	let previous: string;
 	do {
 		previous = text;
-		text = text.replace(/<[^>]*>/g, '');
+		text = text.replace(/<[^<>]*>/g, '');
 	} while (text !== previous);
 	return text;
 }
