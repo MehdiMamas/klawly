@@ -365,7 +365,7 @@ const DESTRUCTIVE_COMMAND_PATTERNS: readonly RegExp[] = [
 
 const NETWORK_COMMAND_PATTERNS: readonly RegExp[] = [
 	/\b(curl|wget|ssh|scp|sftp|rsync|nc|ncat|netcat|telnet|ftp|Invoke-WebRequest|Invoke-RestMethod|iwr|irm)\b/i,
-	/\bgit\s+(clone|fetch|pull|push|remote\s+update|submodule)\b/i,
+	/\bgit\s+(-[cC]\s+[^\s-]\S*\s+|-\S+\s+)*(clone|fetch|pull|push|remote\s+update|submodule)\b/i,
 	/\b(npm|pnpm|yarn|bun)\s+(install|i|add|ci|update|upgrade|publish|dlx|create|exec)\b/i,
 	/\bnpx\b/i,
 	/\bpip3?\s+install\b|\bpipx\b|\buv\s+(add|pip|sync|tool)\b|\bcargo\s+(install|add|update|publish)\b|\bgo\s+(get|install)\b|\bgem\s+install\b|\bbrew\s+(install|upgrade)\b|\bapt(-get)?\s+(install|update|upgrade)\b|\bdocker\s+(pull|push|run)\b|\bgh\s+\w/i,
