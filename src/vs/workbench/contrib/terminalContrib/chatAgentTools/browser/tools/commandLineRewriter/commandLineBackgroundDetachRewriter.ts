@@ -193,8 +193,8 @@ export class CommandLineBackgroundDetachRewriter extends Disposable implements I
 			return undefined;
 		}
 
-		// Escape double quotes for PowerShell string
-		const escapedCommand = options.commandLine.replace(/"/g, '\\"');
+		// Escape backtick, double quote and `$` with PowerShell's backtick escape
+		const escapedCommand = options.commandLine.replace(/[`"$]/g, '`$&');
 
 		return {
 			rewritten: `Start-Process -WindowStyle Hidden -FilePath "${options.shell}" -ArgumentList "-NoProfile", "-Command", "${escapedCommand}"`,

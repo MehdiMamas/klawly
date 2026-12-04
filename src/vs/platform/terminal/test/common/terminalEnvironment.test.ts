@@ -76,6 +76,8 @@ suite('terminalEnvironment', () => {
 			strictEqual(escapeNonWindowsPath('/foo/bar', PosixShellType.Fish), '\'/foo/bar\'');
 			strictEqual(escapeNonWindowsPath('/foo/bar\'baz', PosixShellType.Fish), '\'/foo/bar\\\'baz\'');
 			strictEqual(escapeNonWindowsPath('/foo/bar"baz', PosixShellType.Fish), '\'/foo/bar"baz\'');
+			strictEqual(escapeNonWindowsPath('/foo/b\\ar\'baz"qux', PosixShellType.Fish), '"/foo/b\\\\ar\'baz\\"qux"');
+			strictEqual(escapeNonWindowsPath('/foo/b\\ar\'baz"qux', PosixShellType.Bash), '$\'/foo/b\\\\ar\\\'baz"qux\'');
 			strictEqual(escapeNonWindowsPath('/foo/bar\'baz"qux', PosixShellType.Fish), '"/foo/bar\'baz\\"qux"');
 		});
 

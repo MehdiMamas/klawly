@@ -1183,7 +1183,7 @@ function applyUpdate<T>(value: T | undefined, update: T): ApplyUpdateResult<T> {
 	}
 	let didChange = false;
 	for (const key in update) {
-		if (update.hasOwnProperty(key)) {
+		if (update.hasOwnProperty(key) && key !== '__proto__' && key !== 'constructor') {
 			const result = applyUpdate(value[key], update[key]);
 			if (result.didChange) {
 				value[key] = result.newValue;
