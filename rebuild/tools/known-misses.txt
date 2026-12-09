@@ -1,0 +1,12 @@
+# ids that review 1 to 3 of the spec found missing, plus agentsVoice.showTranscripts found by the advisor; generation fails if one is absent
+klawly.sendFeedback
+claude.showWorktreeDiskUse
+agentsVoice.connecting
+claude.tendPullRequest
+claude.canvas.open
+claude.commitReview.show
+claude.importFromVSCode
+klawly.review.acceptHunk
+klawly.sync.showStatus
+claude.toggleLineAttribution
+agentsVoice.showTranscripts

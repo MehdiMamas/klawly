@@ -19,13 +19,14 @@
     "screenshot: JPEG quality 70",
     "close: closes the page and Playwright session; 'No page was open.' if none"
    ],
-   "limits": "Text result cut at 30000 chars with '[cut: N more characters]'. Console and network buffers keep the last 200 entries each (ENTRY_LIMIT 200). One page per session. Only http/https ('Only http and https addresses can be opened.'); local = localhost, *.localhost, 127.0.0.1, ::1, 0.0.0.0 (other hosts checked against network allow list again in the handler, refusal returned as error text). Permission (claudeToolPolicy.ts:679): no url or local url = allow without card; other url follows the network setting: allow / deny ('Denied by the IDE: network access is turned off. The browser did not open <url>.') / ask card. Results: text plus image item (JPEG base64) except for snapshot, console, network, evaluate. Errors: 'The browser could not do that: <msg>'; 'The <action> action needs a url.'; 'The type action needs a selector.'; 'The evaluate action needs an expression.'; 'No page is open. Use the open action with a url first.'; 'Unknown action <a>.'. Screenshots and console are filed as evidence on the running turn.",
+   "limits": "Text result cut at 30000 chars with '[cut: N more characters]'. Console and network buffers keep the last 200 entries each. One page per session. Only http/https ('Only http and https addresses can be opened.'); local = localhost, *.localhost, 127.0.0.1, ::1, 0.0.0.0 (other hosts checked against network allow list again in the handler, refusal returned as error text). Permission (claudeToolPolicy.ts:679): no url or local url = allow without card; other url follows the network setting: allow / deny ('Denied by the IDE: network access is turned off. The browser did not open <url>.') / ask card. Results: text plus image item (JPEG base64) except for snapshot, console, network, evaluate. Errors: 'The browser could not do that: <msg>'; 'The <action> action needs a url.'; 'The type action needs a selector.'; 'The evaluate action needs an expression.'; 'No page is open. Use the open action with a url first.'; 'Unknown action <a>.'. Screenshots and console are filed as evidence on the running turn.",
    "given": "A chat session owned by a window, with a browser host available.",
    "when": "Claude calls klawly_browser with an action and the fields it needs.",
    "then": "A rebuild must offer the 12 actions with the same timeouts (30000 ms open, 10000 ms click/type/scroll), 30000-char output cap, 200-entry log buffers, JPEG q70 screenshot image items, one page per session, localhost-free and network-policy-gated URLs, and the exact error texts.",
    "check": "Test each action against a local page: open returns text plus image, console drains once then says 'Nothing new since the last read.', a 40000-char snapshot is cut at 30000 with the cut note, and a non-http url is refused.",
    "step": "S4",
-   "frame": "architecture/arch-endpoints"
+   "frame": "architecture/arch-endpoints",
+   "id": "R56"
   },
   {
    "tool": "klawly_canvas",
@@ -35,13 +36,14 @@
    "actions": [
     "not found (no action argument)"
    ],
-   "limits": "File name = name NFKD, lowercased, non [a-z0-9] runs to '-', trimmed, max 60 chars, + '.html'; saved at <data folder>/canvases/<session>/<name>.html. Title one line, whitespace collapsed, max 120 chars ('…' cut), default name. HTML max 2 MB (2*1024*1024 bytes, UTF-8) else 'The page is larger than 2 MB. Show less data, or summarize it.'. Empty name slug: 'Give the canvas a name with letters or digits, such as \"slow-tests\".'. Empty html: 'Give the HTML of the page.'. Success text lines: 'Canvas file: <path>', 'Canvas title: <title>', then 'Klawly opened the canvas beside the chat. Call klawly_canvas again with the name \"<name>\" to update it.' or 'Klawly updated the canvas and reloaded its tab. ...'. Same name rewrites the file and tab reloads. Page runs sealed (no network, no workbench access). Permission: in NON_MUTATING_TOOLS (claudeModePolicy.ts:89) so no card. Failures return the host message as error.",
+   "limits": "File name = name NFKD, lowercased, non [a-z0-9] runs to '-', trimmed, max 60 chars, + '.html'; saved at <data folder>/canvases/<session>/<name>.html. Title one line, whitespace collapsed, max 120 chars ('…' cut), default name. HTML max 2 MB (2*1024*1024 bytes, UTF-8) else 'The page is larger than 2 MB. Show less data, or summarize it.'. Empty name slug: 'Give the canvas a name with letters or digits, such as \"slow-tests\".'. Empty html: 'Give the HTML of the page.'. Success text lines: 'Canvas file: <path>', 'Canvas title: <title>', then 'Klawly opened the canvas beside the chat. Call klawly_canvas again with the name \"<name>\" to update it.' or 'Klawly updated the canvas and reloaded its tab. ...'. Same name rewrites the file and tab reloads. Page runs sealed (no network, no workbench access). Permission: in no-card tool list (claudeModePolicy.ts:89) so no card. Failures return the host message as error.",
    "given": "A session with a canvas host.",
    "when": "Claude calls klawly_canvas with name and html.",
    "then": "A rebuild must save <name>.html under canvases/<session>/, refuse html over 2 MB or an empty slug, cap slug at 60 and title at 120, reload on same name, return the two header lines plus the opened/updated sentence, and run the page sealed.",
    "check": "Call twice with the same name and see updated text and one file; a 2 MB+1 page returns the size error; name '!!!' returns the name error.",
    "step": "S4",
-   "frame": "architecture/arch-endpoints"
+   "frame": "architecture/arch-endpoints",
+   "id": "R57"
   },
   {
    "tool": "klawly_delegate",
@@ -57,13 +59,14 @@
     "profile full: same tools, MCP servers, skills as the chat",
     "tier small|medium|large: model capability; large needs a reason, runs Sonnet under an Opus chat unless orchestrates=true; no tier/model = task is rated"
    ],
-   "limits": "Errors before run: 'Give the task to delegate.' (empty task, no template); 'template is one of watch-ci, run-tests, merge-pr, find.'; template-specific: 'Watch CI needs a pull request number or a run id.', 'Run Tests needs the test command.', 'Merge Pull Request needs a pull request number.', 'Find needs the question.'; contract: 'budget.calls is a whole number above zero.', 'budget.usd is a number above zero.', 'retries is a whole number, zero or more.', 'tier is small, medium or large.', 'profile is lean or full.', 'orchestrates is true or false.'. Template expansion forces tier small, budget default {calls:25}, report failures only max 100 words, reason 'Template <t>: a cheap job with a fixed brief.'. Contract worker report max 300 words; notice at 80% of budget, stop at 100%; '[[quiet]]' marker = nothing to say. Max nesting depth 2 (manager, coordinator, helper). Result cut at 8000 chars with '[The answer is cut here.]'. Returns 'The delegated chat on <model> answered:\\n\\n<text>' (empty: 'The delegated chat finished without an answer.'). Stopped by user: error 'The user stopped the delegated chat before it finished. Do not delegate this task again unless the user asks.'. Failure: 'Klawly could not run the delegated chat: <msg>'. Blocks until the worker ends. Permission: in NON_MUTATING_TOOLS (no card) and exempt from the cost watcher; cost watcher refuses after more than its ignored-nudge limit with 'Refused by the cost watcher: ...'.",
+   "limits": "Errors before run: 'Give the task to delegate.' (empty task, no template); 'template is one of watch-ci, run-tests, merge-pr, find.'; template-specific: 'Watch CI needs a pull request number or a run id.', 'Run Tests needs the test command.', 'Merge Pull Request needs a pull request number.', 'Find needs the question.'; contract: 'budget.calls is a whole number above zero.', 'budget.usd is a number above zero.', 'retries is a whole number, zero or more.', 'tier is small, medium or large.', 'profile is lean or full.', 'orchestrates is true or false.'. Template expansion forces tier small, budget default {calls:25}, report failures only max 100 words, reason 'Template <t>: a cheap job with a fixed brief.'. Contract worker report max 300 words; notice at 80% of budget, stop at 100%; '[[quiet]]' marker = nothing to say. Max nesting depth 2 (manager, coordinator, helper). Result cut at 8000 chars with '[The answer is cut here.]'. Returns 'The delegated chat on <model> answered:\\n\\n<text>' (empty: 'The delegated chat finished without an answer.'). Stopped by user: error 'The user stopped the delegated chat before it finished. Do not delegate this task again unless the user asks.'. Failure: 'Klawly could not run the delegated chat: <msg>'. Blocks until the worker ends. Permission: in no-card tool list (no card) and exempt from the cost watcher; cost watcher refuses after more than its ignored-nudge limit with 'Refused by the cost watcher: ...'.",
    "given": "A chat at delegation depth below 2.",
    "when": "Claude calls klawly_delegate with a task or a template.",
    "then": "A rebuild must validate args with the exact messages, expand templates to small tier with 25-call budget, run a worker with the contract prompt, wait, and return its report capped at 8000 chars, with 80%/100% budget notice/stop and depth cap 2.",
    "check": "Unit-test claudeDelegateArgsProblem messages and template expansion (tier small, budget 25), and an integration run that stops a worker and sees the stopped error.",
    "step": "S7",
-   "frame": "architecture/arch-endpoints"
+   "frame": "architecture/arch-endpoints",
+   "id": "R58"
   },
   {
    "tool": "klawly_department",
@@ -73,13 +76,14 @@
    "actions": [
     "not found (no action argument)"
    ],
-   "limits": "Project match: names = folder name, repo name, owner/repo, normalised to lowercase [a-z0-9]; score 3 exact, 2 prefix, 1 contains, 0 none; best unique wins, tie = ambiguous (user picks), empty query = none. Errors: 'Name the project this request belongs to.', 'Write the request for the other chat in brief.', 'Pass what the user said, word for word, in userWords.'. Message to receiving chat: 'From <project> chat. This is a hand-off from another project's chat, not a worker: nobody waits for a reply.' + 'The user said: <userWords>' + brief + 'Known so far: <facts>'. Results: delivered 'Handed to the <project> chat (opened a new one). It is a peer: no reply will come back. Tell the user it was handed over.'; needsPick 'More than one project fits (a, b). The user is asked to pick; do not hand it over again unless they ask.' (not an error); failed 'Klawly could not hand the request over: <msg>' (error). Card statuses: Delivered, Working, Waiting on you, Done, Failed. Not in NON_MUTATING_TOOLS: falls to the generic MCP ask (not found whether a special rule exists).",
+   "limits": "Project match: names = folder name, repo name, owner/repo, normalised to lowercase [a-z0-9]; score 3 exact, 2 prefix, 1 contains, 0 none; best unique wins, tie = ambiguous (user picks), empty query = none. Errors: 'Name the project this request belongs to.', 'Write the request for the other chat in brief.', 'Pass what the user said, word for word, in userWords.'. Message to receiving chat: 'From <project> chat. This is a hand-off from another project's chat, not a worker: nobody waits for a reply.' + 'The user said: <userWords>' + brief + 'Known so far: <facts>'. Results: delivered 'Handed to the <project> chat (opened a new one). It is a peer: no reply will come back. Tell the user it was handed over.'; needsPick 'More than one project fits (a, b). The user is asked to pick; do not hand it over again unless they ask.' (not an error); failed 'Klawly could not hand the request over: <msg>' (error). Card statuses: Delivered, Working, Waiting on you, Done, Failed. Not in no-card tool list: falls to the generic MCP ask (not found whether a special rule exists).",
    "given": "Another open or known project folder.",
    "when": "Claude calls klawly_department with project, brief, userWords.",
    "then": "A rebuild must fuzzy-match the project with the 3/2/1 score, ask the user on a tie, open or reuse that project's top-level chat, send the banner message, return at once with the exact result texts, and show a status card.",
    "check": "Test matching (exact beats prefix beats contains, tie gives ambiguous) and that an empty userWords returns the exact error.",
    "step": "S7",
-   "frame": "architecture/arch-endpoints"
+   "frame": "architecture/arch-endpoints",
+   "id": "R59"
   },
   {
    "tool": "klawly_feedback",
@@ -91,13 +95,14 @@
     "idea",
     "other (all fill the form kind; no behaviour difference found)"
    ],
-   "limits": "Title collapsed to one line, trimmed, max 200 chars; description trimmed, max 30000 chars; empty either = error 'The title or the description was empty, so the form was not opened.'. Success text: 'The Send Feedback form is open on the user's screen with your text. Nothing has been sent: the user sends it themselves with the Send button, or cancels. Do not say it was sent.' Never sends. Tool description tells Claude: no secrets, tokens or personal paths; one call per topic. Permission: in NON_MUTATING_TOOLS, no card.",
+   "limits": "Title collapsed to one line, trimmed, max 200 chars; description trimmed, max 30000 chars; empty either = error 'The title or the description was empty, so the form was not opened.'. Success text: 'The Send Feedback form is open on the user's screen with your text. Nothing has been sent: the user sends it themselves with the Send button, or cancels. Do not say it was sent.' Never sends. Tool description tells Claude: no secrets, tokens or personal paths; one call per topic. Permission: in no-card tool list, no card.",
    "given": "A window that owns the chat.",
    "when": "Claude calls klawly_feedback with title, description, kind.",
    "then": "A rebuild must open the feedback form prefilled (title <=200, description <=30000, kind default bug), never send, and return the exact result sentence, or the empty error.",
    "check": "Call with a 300-char title and see 200 in the form and no network send; call with whitespace description and see the error.",
    "step": "S11",
-   "frame": "architecture/arch-endpoints"
+   "frame": "architecture/arch-endpoints",
+   "id": "R60"
   },
   {
    "tool": "klawly_message_helper",
@@ -107,13 +112,14 @@
    "actions": [
     "not found (no action argument)"
    ],
-   "limits": "Both trimmed; empty either = error 'Give the helper and the message.'. A running helper gets the message queued behind its current step; an idle one starts a turn. Reply arrives in this chat as its report. Success text: 'The message is with <helper>. Its reply arrives in this chat as its report.'. Failure: 'Klawly could not run the delegated chat: <msg>'. Permission: in NON_MUTATING_TOOLS, no card. Implemented through ClaudeDelegationService.messageHelper (issue 1380).",
+   "limits": "Both trimmed; empty either = error 'Give the helper and the message.'. A running helper gets the message queued behind its current step; an idle one starts a turn. Reply arrives in this chat as its report. Success text: 'The message is with <helper>. Its reply arrives in this chat as its report.'. Failure: 'Klawly could not run the delegated chat: <msg>'. Permission: in no-card tool list, no card. Implemented through ClaudeDelegationService.messageHelper (issue 1380).",
    "given": "This chat has at least one helper card.",
    "when": "Claude calls klawly_message_helper with helper and text.",
    "then": "A rebuild must find the helper by card id or title, queue or start a turn with the text, return at once with the exact success text, and error on empty fields.",
    "check": "Message a running and an idle helper and see queued vs new turn; empty text returns 'Give the helper and the message.'.",
    "step": "S7",
-   "frame": "architecture/arch-endpoints"
+   "frame": "architecture/arch-endpoints",
+   "id": "R61"
   },
   {
    "tool": "klawly_mode",
@@ -123,13 +129,14 @@
    "actions": [
     "not found (no action argument)"
    ],
-   "limits": "Returns JSON.stringify(state, undefined, 2) with keys chatMode (agent|ask|plan|debug), permissionLevel (ask-each-time|allow-all-commands|allow-everything; everything wins over all-commands), runsUnasked (bool), allowCredentials (bool), workspaceTrusted (bool), replyStyle (default|adhd; anything else = default). Read-only; in NON_MUTATING_TOOLS, no card. Errors: thrown message returned as error.",
+   "limits": "Returns JSON.stringify(state, undefined, 2) with keys chatMode (agent|ask|plan|debug), permissionLevel (ask-each-time|allow-all-commands|allow-everything; everything wins over all-commands), runsUnasked (bool), allowCredentials (bool), workspaceTrusted (bool), replyStyle (default|adhd; anything else = default). Read-only; in no-card tool list, no card. Errors: thrown message returned as error.",
    "given": "A chat with a mode state getter.",
    "when": "Claude calls klawly_mode.",
    "then": "A rebuild must return exactly those six keys as pretty JSON with the level and replyStyle derivation rules.",
    "check": "Unit-test claudeModeState for each permission combo and an unknown replyStyle giving 'default'.",
    "step": "S4",
-   "frame": "architecture/arch-endpoints"
+   "frame": "architecture/arch-endpoints",
+   "id": "R62"
   },
   {
    "tool": "klawly_settings_find",
@@ -139,13 +146,14 @@
    "actions": [
     "not found (no action argument)"
    ],
-   "limits": "Query split on whitespace and '.', lowercased; every word must appear in key + description; deprecated or included=false settings skipped; sorted by number of words in the key then key alphabetically; max 20 results (CLAUDE_SETTINGS_FIND_LIMIT). Each result one JSON line: {key, description, value, default, type?, allowed? (enum), blocked? true}. Empty query matches everything (first 20). No match: 'No setting matches. Try other words.' (not an error). Runs in the window that owns the chat; no card (in NON_MUTATING_TOOLS).",
+   "limits": "Query split on whitespace and '.', lowercased; every word must appear in key + description; deprecated or included=false settings skipped; sorted by number of words in the key then key alphabetically; max 20 results. Each result one JSON line: {key, description, value, default, type?, allowed? (enum), blocked? true}. Empty query matches everything (first 20). No match: 'No setting matches. Try other words.' (not an error). Runs in the window that owns the chat; no card (in no-card tool list).",
    "given": "A window with the configuration registry.",
    "when": "Claude calls klawly_settings_find with words.",
    "then": "A rebuild must return up to 20 matching settings, one JSON object per line with the listed fields, blocked ones flagged.",
    "check": "Search 'font size' returns at most 20 lines, each parseable, with editor.fontSize present; a nonsense word returns the no-match text.",
    "step": "S9",
-   "frame": "architecture/arch-endpoints"
+   "frame": "architecture/arch-endpoints",
+   "id": "R63"
   },
   {
    "tool": "klawly_settings_set",
@@ -162,7 +170,8 @@
    "then": "A rebuild must ask on a card each time, deny blocked prefixes outright, validate enum/type/min/max and scope, write at user or workspace target, and return the exact changed text.",
    "check": "Set editor.fontSize to 14 after approval and see the old and new values; set claude.sandbox.x and see the denial without a card; set a string on an integer setting and see the type refusal.",
    "step": "S9",
-   "frame": "architecture/arch-endpoints"
+   "frame": "architecture/arch-endpoints",
+   "id": "R64"
   },
   {
    "tool": "klawly_start_agent",
@@ -172,13 +181,14 @@
    "actions": [
     "not found (no action argument)"
    ],
-   "limits": "Empty prompt: 'Write the first message for the new chat in prompt.'. New chat gets the starter's mode and permission level (never widened). Not in NON_MUTATING_TOOLS: asks once per chat on a permission card; under the Auto level (autoReview) in a trusted workspace it starts without a card (claudeAgentRunner.ts:1612). Cloud starts out of scope. Results: started 'Started the chat \"<title>\" in <project>. It runs on its own with this chat's mode and permissions; no reply will come back. Tell the user it was started.'; needsPick 'More than one project fits (a, b). Ask the user which one, then call this tool again with a more exact project.' (not an error); failed 'Klawly could not start the chat: <msg>' (error).",
+   "limits": "Empty prompt: 'Write the first message for the new chat in prompt.'. New chat gets the starter's mode and permission level (never widened). Not in no-card tool list: asks once per chat on a permission card; under the Auto level (autoReview) in a trusted workspace it starts without a card (claudeAgentRunner.ts:1612). Cloud starts out of scope. Results: started 'Started the chat \"<title>\" in <project>. It runs on its own with this chat's mode and permissions; no reply will come back. Tell the user it was started.'; needsPick 'More than one project fits (a, b). Ask the user which one, then call this tool again with a more exact project.' (not an error); failed 'Klawly could not start the chat: <msg>' (error).",
    "given": "A trusted or untrusted local chat.",
    "when": "Claude calls klawly_start_agent with prompt (and optional project, title).",
    "then": "A rebuild must open a new local chat with the first message, same mode and permissions, return at once with the exact texts, ask once per chat except under Auto in a trusted workspace.",
    "check": "Start with and without project: new chat appears with the same permission level; ambiguous project returns needsPick text; an Auto trusted chat starts with no card.",
    "step": "S7",
-   "frame": "architecture/arch-endpoints"
+   "frame": "architecture/arch-endpoints",
+   "id": "R65"
   },
   {
    "tool": "klawly_status",
@@ -190,13 +200,14 @@
     "attention: the user is needed soon",
     "done: the work is finished (kind shows as a coloured dot on the tab, text on hover)"
    ],
-   "limits": "Text whitespace collapsed to one line, trimmed, max 120 chars (119 + '…'); empty = error 'The status line was empty, so nothing was shown.'. Success text 'Shown on the chat tab.'. Line clears when the user writes next. Changes nothing in the project. In NON_MUTATING_TOOLS, no card.",
+   "limits": "Text whitespace collapsed to one line, trimmed, max 120 chars (119 + '…'); empty = error 'The status line was empty, so nothing was shown.'. Success text 'Shown on the chat tab.'. Line clears when the user writes next. Changes nothing in the project. In no-card tool list, no card.",
    "given": "A chat tab that can show a status.",
    "when": "Claude calls klawly_status with text and kind.",
    "then": "A rebuild must show one trimmed line of at most 120 chars with a kind dot on the tab, clear it when the user writes, and return 'Shown on the chat tab.'.",
    "check": "Send a 300-char text and see 120 chars on the tab; send '   ' and see the empty error; write a message and see the line cleared.",
    "step": "S4",
-   "frame": "architecture/arch-endpoints"
+   "frame": "architecture/arch-endpoints",
+   "id": "R66"
   }
  ],
  "features": [
@@ -229,7 +240,8 @@
    "then": "Start Remote Control with the 80-character session name, show a sticky notice with the https claude.ai link and a QR code (version 1 to 6, level L, 4-module quiet zone), and stop sharing on request or at quit.",
    "check": "A unit test encodes a 134-byte link and a 135-byte text and expects a code for the first and none for the second, and a test with a mocked runtime checks the 80-character name and the exact messages.",
    "class": "behaviour",
-   "step": "S9"
+   "step": "S9",
+   "id": "R67"
   },
   {
    "key": "pricing",
@@ -260,7 +272,8 @@
    "then": "Compute cost from the table in USD per million tokens, format it by the under-10/over-10 rule, and keep the cost undefined for an unknown family.",
    "check": "A table-driven test feeds each family's token counts and expects the exact dollars, plus an unknown model expecting undefined and 12.99 expecting $12.",
    "class": "spend",
-   "step": "S8"
+   "step": "S8",
+   "id": "R68"
   },
   {
    "key": "policy",
@@ -300,7 +313,8 @@
    "then": "Pass the policy tier with the sandbox keys above to Claude Code, and refuse Allow Everything whenever disableBypassPermissionsMode is disable in any managed source.",
    "check": "A test writes managed-settings.json and a managed-settings.d/x.json with the disable value in a temp dir and expects Allow Everything refused, and invalid JSON expecting the mode allowed.",
    "class": "permissions",
-   "step": "S3"
+   "step": "S3",
+   "id": "R69"
   },
   {
    "key": "attribution",
@@ -333,7 +347,8 @@
    "then": "Mark Claude and person lines with the colors above, merge neighbours, and refresh 250 ms after each text change.",
    "check": "A test with a fake clock changes text and expects marks unchanged at 249 ms and updated at 250 ms, and a color test per theme.",
    "class": "behaviour",
-   "step": "S6"
+   "step": "S6",
+   "id": "R70"
   },
   {
    "key": "network",
@@ -364,7 +379,8 @@
    "then": "Edit the permissions rule and the sandbox list together, keep comments, never duplicate, and refuse a malformed file or domain without writing.",
    "check": "A test adds github.com and *.github.com as allow and deny to a file with comments, expects both lists changed once, then removes them and expects the original text.",
    "class": "security",
-   "step": "S3"
+   "step": "S3",
+   "id": "R71"
   },
   {
    "key": "departments",
@@ -394,7 +410,8 @@
    "then": "Resolve the single best match, open a new chat there with the formatted first message, record one inbox entry capped at 100, and tell Claude nothing will come back.",
    "check": "A test with folders relay and relay-old expects a tie to return needsPick, a unique prefix to open one chat, and 101 hand-offs to keep 100.",
    "class": "behaviour",
-   "step": "S7"
+   "step": "S7",
+   "id": "R72"
   },
   {
    "key": "autocomplete",
@@ -441,7 +458,8 @@
    "then": "Ask one tool-less turn with 2000/1000 characters of context, show the suggestion only if nothing moved, and shrink the context when P95 exceeds 900 ms over 20 samples.",
    "check": "A test with a fake clock and a fake query expects one request at 300 ms, a dropped result after a cursor move, and the 0.75 step after 8 samples at 950 ms.",
    "class": "behaviour",
-   "step": "S4"
+   "step": "S4",
+   "id": "R73"
   },
   {
    "key": "statusline",
@@ -472,7 +490,8 @@
    "then": "Run the command once within 5000 ms with the stdin JSON, and show its first non-empty line cut to 500 characters with ANSI colors.",
    "check": "A test runs a script that sleeps 6 s and expects the 5-second message, and one printing red text expecting the line with a color span.",
    "class": "behaviour",
-   "step": "S9"
+   "step": "S9",
+   "id": "R74"
   },
   {
    "key": "tend",
@@ -506,7 +525,8 @@
    "then": "Poll every 90 s by default, queue one work turn per new failure or comment up to 5 turns, and stop on merged, closed, clean or the turn cap, never pushing or replying by itself.",
    "check": "A test with a fake gh feeds merged, closed, failing, clean and no-checks states and expects the decision order above, and 6 turns of new work expecting a stop after 5.",
    "class": "behaviour",
-   "step": "S6"
+   "step": "S6",
+   "id": "R75"
   },
   {
    "key": "mcp",
@@ -534,7 +554,8 @@
    "then": "Show the card, end it as cancel after 480000 ms, decline unsafe URLs at once, and draw app HTML only up to 2 MB.",
    "check": "A test with a fake clock expects cancel with source timeout at 8 minutes, a javascript: URL declined immediately, and a 2 MB + 1 byte resource giving the size error.",
    "class": "behaviour",
-   "step": "S10"
+   "step": "S10",
+   "id": "R76"
   },
   {
    "key": "import",
@@ -567,7 +588,8 @@
    "then": "Preview, apply parts in order with a backup taken first, skip the listed kinds with reasons, and undo to the exact prior texts.",
    "check": "A test over a fake file service imports a fixture, expects the skip reasons and counts, then undoes and expects byte-identical files.",
    "class": "behaviour",
-   "step": "S9"
+   "step": "S9",
+   "id": "R77"
   },
   {
    "key": "update",
@@ -599,7 +621,8 @@
    "then": "Ask the feed for the zip platform, show the rows in order, download only after Update, install on restart, and fail quietly to Idle on feed errors.",
    "check": "A test with a fake relay expects 200 for an old commit and 204 for the newest, a first check at 30 s and the next at 1 h, and no download before Update.",
    "class": "behaviour",
-   "step": "S11"
+   "step": "S11",
+   "id": "R78"
   }
  ]
 }
