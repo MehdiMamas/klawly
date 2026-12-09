@@ -192,8 +192,8 @@ Granularity: settings, screens, commands, channels, routes, jobs, data stores, s
 | I167 | setting | klawly.sync.history.maxKilobytes (default 256, number  min 1, APPLICATION) | R40, R32 |
 | I168 | setting | klawly.sync.memory.enabled (default false, boolean, APPLICATION) | R40, R32 |
 | I169 | setting | claude.maker.active (default not verified: registered by hand elsewhere, only the constant name was read, string key, not verified) | R35, R32 |
-| I170 | setting | claude.composer.longPasteCharacters (old key of claude.composer.longPasteChipChars, read once by the migration (claudeSettingsMigration.ts:24)) | R16, R32 |
-| I171 | setting | claude.keybindings.cursorLike (old keybindings preset key, read once by the migration (claudeSettingsMigration.ts:28)) | R15, R32 |
+| I170 | setting | claude.composer.longPasteCharacters (old key of claude.composer.longPasteChipChars, read once by the migration (claudeSettingsMigration.ts:24)) | R46, R32 |
+| I171 | setting | claude.keybindings.cursorLike (old keybindings preset key, read once by the migration (claudeSettingsMigration.ts:28)) | R46, R32 |
 | I172 | screen | app-agent-at-terminal | R16, R2 |
 | I173 | screen | app-agent-bypass-mode-menu | R9, R2 |
 | I174 | screen | app-agent-command-terminal | R16, R2 |

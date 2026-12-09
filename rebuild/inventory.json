@@ -1537,7 +1537,7 @@
    "kind": "setting",
    "name": "claude.composer.longPasteCharacters (old key of claude.composer.longPasteChipChars, read once by the migration (claudeSettingsMigration.ts:24))",
    "requirements": [
-    "R16",
+    "R46",
     "R32"
    ]
   },
@@ -1546,7 +1546,7 @@
    "kind": "setting",
    "name": "claude.keybindings.cursorLike (old keybindings preset key, read once by the migration (claudeSettingsMigration.ts:28))",
    "requirements": [
-    "R15",
+    "R46",
     "R32"
    ]
   },

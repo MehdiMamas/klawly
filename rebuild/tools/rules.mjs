@@ -4,6 +4,7 @@
 export const rules = {
   // setting: matched on the setting key
   setting: [
+    [/^migrated old key /, 'R46'],
     [/^claude\.accounts\.defaultAccount/, 'R12'], [/^claude\.accounts\./, 'R5'],
     [/^claude\.actions\./, 'R14'],
     [/^claude\.agent\.(allowEverythingConfirm|autoApprove|permissions|defaultMode|defaultPermissionMode)/, 'R9'],
