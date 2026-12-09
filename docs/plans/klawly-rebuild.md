@@ -38,6 +38,8 @@ Rebuild Klawly from scratch as its own desktop IDE on the newest stable Code - O
    - the Klawly design spec: `design/LANGUAGE.md`, `design/DECISIONS.md`, `design/PRACTICES.md`, and the Klawly Dark and Light themes;
    - a fresh architecture on 1.149.0 with the CLI runtime.
 
+   Owner-decided To-be change (2026-12-08): **a window owns its processes.** Everything a window starts (terminals, dev servers, the agent and its background commands, and their children) is killed when the window closes or crashes. A reload or update restart keeps them. How: a kill-on-close Job Object on Windows, a cgroup/systemd scope on Linux, process-tree tracking on macOS. VS Code's persistent terminal sessions are off, and each window lists what is running in it. Check on each OS: start a dev server, a detached child and an agent command; close the window; all three are gone. Reload, and all three are still there.
+
    Every To-be change is either a requirement on the "fix on purpose" list (old behaviour, wanted behaviour) or a named drop with its reason. One issue per change, and one owner approval.
 5. **Frozen scorecard and budgets, before the build.**
    - Measured on the old app first: source size, share of tests that run against real services, cost-relevant reads and writes (CLI calls, relay traffic), startup time, input latency, memory, known defects, crash-free sessions, and the list of things that are hard to change. Startup, latency, memory and crash budgets moved here from the old To-be phase.
@@ -86,4 +88,5 @@ Rejected:
 - **Upstream security release after 1.149.0:** merge cost stays low because upstream edits are few.
 - **Reference capture needs a paid seat:** the owner decides; otherwise those frames are marked not captured.
 - **A builder question** (a requirement is missing, contradictory or impossible) goes to the monitor, then the extractor. The answer is added to the spec and the requirement list, and the rest of the build continues meanwhile.
+- **macOS process that detaches itself on purpose** (a real daemon) can escape the window's process tree. The window lists it as still running instead of hiding it.
 - **Not provable by this method:** behaviour under load and behaviour over weeks. Both are listed for the owner and watched in the alpha.
