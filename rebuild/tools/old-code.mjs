@@ -26,7 +26,7 @@ export function commands(pin, consts) {
 		const s = git('show', `${pin}:${f}`);
 		for (const m of s.matchAll(/(registerAction2\(\s*)?class\s*([A-Za-z0-9_]*)\s+extends\s+(?:Action2|EditorAction2)[\s\S]{0,1800}?\bid:\s*([^,\n]+),/g)) {
 			const inline = !!m[1], cls = m[2];
-			const registered = inline || (cls && new RegExp(`registerAction2\(\s*${cls}\s*\)`).test(s));
+			const registered = inline || (cls && new RegExp(String.raw`registerAction2\(\s*${cls}\s*\)`).test(s));
 			if (!registered) continue;
 			const id = resolve(m[3], f); if (id) ids.set(id, f);
 		}
