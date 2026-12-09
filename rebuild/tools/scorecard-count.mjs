@@ -1,8 +1,8 @@
 // Static counts for rebuild/scorecard.md, measured on the old code at the pin (rebuild/trace.json), never on main HEAD.
-// Usage: node rebuild/tools/scorecard-count.mjs        (needs git and node; reads the pin with git archive, no checkout)
+// Usage: node rebuild/tools/scorecard-count.mjs        (needs git, node, and sh + tar on PATH; reads the pin with git archive, no checkout)
 // Source size by language is counted separately with `npx cloc` (commands are in scorecard.md); this script counts the rest.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -34,6 +34,10 @@ for (const f of tests) {
 	tiers[t][0]++; tiers[t][1] += n;
 }
 // A test that reaches a real external service: a fetch to a non-loopback host, or a real `claude` spawn.
+// Skips: this.skip() at run time (conditional) and test.skip( (static). A live-CLI test is one that builds a real createClaudeCliQuery.
+const conditionalSkips = tests.flatMap(f => (text(f).match(/this\.skip\(\)/g) ?? []).map(() => f));
+const staticSkips = tests.reduce((n, f) => n + (text(f).match(/^\s*(test|it|suite)\.skip\(/gm) ?? []).length, 0);
+const liveCli = tests.filter(f => /createClaudeCliQuery/.test(text(f)) && /this\.skip\(\)/.test(text(f)));
 const external = tests.filter(f => /spawn\(\s*['"`]claude['"`]/.test(text(f)) || /fetch\(\s*['"`]https?:\/\/(?!127\.0\.0\.1|localhost)/.test(text(f)));
 
 // Production TypeScript size and files over 800 lines (the plan's limit).
@@ -53,12 +57,14 @@ for (const p of named) {
 	else missing.push(p);
 }
 
-console.log(JSON.stringify({
+const out = JSON.stringify({
 	pin: PIN,
 	testFiles: tests.length, testCases: tests.reduce((n, f) => n + cases(text(f)), 0),
 	testHelperAndFixtureFiles: all.filter(f => isTest(f) && !/\.test\.ts$/.test(f)).length,
-	tiers, reachExternalService: external,
+	tiers, reachExternalService: external, staticSkips, conditionalSkips, optInLiveCliTests: liveCli,
 	prodTsFiles: prod.length, prodTsLines: big.reduce((n, b) => n + b[0], 0),
 	over800: big.filter(b => b[0] > 800).length, over1500: big.filter(b => b[0] > 1500).length, largest: big.slice(0, 8),
 	upstreamFilesNamedInUPSTREAM: edited.size, upstreamFolderEntries: dirs.size, upstreamEntriesNotAtPin: missing.length,
-}, null, 1));
+}, null, 1);
+rmSync(dir, { recursive: true, force: true });
+console.log(out);

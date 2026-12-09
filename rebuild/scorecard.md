@@ -35,12 +35,12 @@ Method: `*.test.ts` in the Klawly folders, `build/klawly/test` and 2 `build/lib/
 | Real external service (real `claude`, GitHub, relay) | 0 | 0 | 0% |
 | Total | 418 | 2,787 | |
 
-10 more helper or fixture files. 0 skipped. No test starts the real `claude` binary; the 5 files that call `fetch` hit loopback servers only. So the old suite proves nothing about the real CLI or relay; that is a gap the rebuild's seeded-CLI tests (phase 4) must close. Tests that sit in upstream folders are not counted.
+10 more helper or fixture files. 0 static skips, 2 conditional skips (`this.skip()`: `claudePermissionGate.test.ts:491` and `claudeSampleRepo.integration.test.ts:243`). The second is 1 opt-in live-CLI test (`claudeSampleRepo.integration.test.ts:241`, builds a real `createClaudeCliQuery`, runs only with `KLAWLY_LIVE_CLAUDE=1`) that CI never runs, so CI-run tests reach the real CLI 0 times. The 5 files that call `fetch` hit loopback servers only. So the CI-run suite proves nothing about the real CLI or relay; that is a gap the rebuild's seeded-CLI tests (phase 4) must close. Tests that sit in upstream folders are not counted.
 
 ### Cost-relevant calls (non-test code at the pin)
 - Real `claude` spawns, 6 sites: `claudeCliQuery.ts:189` (turn), `claudeMachineSessionService.ts:49` (60 s timeout), `claudeRuntime.ts:227` (`--version`) and `:290` (`auth status`), `claudeExecutionTarget.ts:439` and `:445` (WSL/SSH wrap). Probe timeout 5 s (`claudeRuntime.ts:14`).
 - Relay endpoints, 3: update feed `product.json:36` `updateUrl` (used `darwinSquirrelUpdateService.ts:22`); `POST /api/feedback` (`claudeFeedbackRelay.ts:26`); `GET /api/feedback/status` (`claudeFeedbackRelay.ts:69`). Other network: plugin marketplace `claudePluginService.ts:27,47`; GitHub REST `claudeGitHubRest.ts:25`; sync `klawlySyncNodeHttp.ts:19`.
-- Other spawns (not `claude`): `gh` at `claudeCheckInvestigator.ts:26`, `claudeGist.ts:60`, `claudeGitHubApi.ts:84`; `git` at `claudeWorktreeGit.ts:26`, `claudeReviewCli.ts:32`, `claudeReviewHost.ts:23`; ssh `claudeRemoteFiles.ts:139`.
+- Other spawns (not `claude`; complete list of the sites found by grep for `spawn(`, `execFile(`, `execFileSync(`): `gh` at `claudeCheckInvestigator.ts:26`, `claudeGist.ts:60`, `claudeGitHubApi.ts:84`; `git` at `claudeWorktreeGit.ts:26`, `claudeReviewCli.ts:32`, `claudeReviewHost.ts:23`; ssh `claudeRemoteFiles.ts:139`; `git` also at `claudeMachineSessionService.ts:61`; npm and tools in `claudeNoModelHost.ts:27`; OS scheduler `claudeOsScheduleService.ts:28`; hooks `claudeKlawlyHookRunner.ts:130`; worktree setup `claudeWorktreeSetupRunner.ts:90`; status line command `claudeStatusLineRunner.ts:83`; runtime probes `claudeRuntime.ts:181`.
 
 Polling and timers (file:line, period, what it costs):
 
@@ -70,17 +70,24 @@ Method: `gh issue list --state open --limit 1000 --json number,labels`. 47 open:
 
 ## 2. Runtime budgets
 
-Old-app column is **pending: needs the old app running (laptop)**; nothing was run on this PC. These become the frozen baseline (R47); the targets below are proposals (P) until then, with "fails at over 10% worse than baseline" from the postmortem.
+Old-app column is **pending: needs the old app running (laptop)**; nothing was run on this PC. Phase 5 is therefore not complete for runtime: the baselines below are filled by one laptop run and frozen in S13 (R47).
 
-| Budget | Old app | Target | Reference (fetched 2026-12-09) |
+**Reference machine (the only place a budget is judged):** a GitHub-hosted runner, `windows-2022` for the Windows job and `macos-14` for the Mac job, plus `ubuntu-22.04` under xvfb for the portable perf job, each running the build against the seeded fake CLI (plan rule: "Perf budgets are checked on GitHub runners (xvfb + fake CLI) on every PR"). Laptop numbers are for the baseline only, never a gate.
+
+**Harness and method:** one script, `rebuild/tools/perf-run.mjs` (written in phase 6 step S1, not yet in the repo), launches the app with a clean profile, reads the startup timers from the app's own performance marks, drives a recorded 500-turn chat through the fake CLI, records key-to-paint and longest main-thread task with the Chromium tracing API, samples RSS of all app processes once a second, and runs 10 times; the value judged is the median of 10 (p95 inside the run for latency).
+
+**Which wins:** until a baseline exists, the absolute target is the gate. Once the baseline is frozen, the gate is the stricter of the two: the absolute target, or baseline + 10%. A build that misses either fails the PR check.
+
+| Budget | Old app | Target (gate) | Reference |
 |---|---|---|---|
-| Start to usable composer | pending | at most 3 s | VS Code docs list 1.6 GHz and 1 GB RAM minimum and a disk footprint under 500 MB ([requirements](https://code.visualstudio.com/docs/supporting/requirements)); a competitor page claims 3 to 5+ s for VS Code with extensions, method not stated ([Zed compare](https://zed.dev/compare/vscode), marketing, unverified) |
-| Key to paint, p95, 500-turn chat | pending | at most 50 ms | same competitor page says VS Code "can exceed 50ms under load", no method; use 50 ms as the line we must not cross |
-| Idle memory (one window, no folder) | pending | pending baseline, then at most baseline + 10% | no sourced Code - OSS number found: published figures range from 187 MB to 3.5 GB and are self-published blog benchmarks; the VS Code wiki gives no values ([Performance Issues](https://github.com/microsoft/vscode/wiki/Performance-Issues)). Must be measured on our own build |
-| 8 agents running | pending | at most 2 GB RSS (postmortem row 1) | none; ours |
-| First streamed token painted | pending | at most 100 ms (F-list) | none; ours |
-| Crash-free sessions | pending (few crash reports exist, h#1252) | at least 99.5% (postmortem row 8) | none found for Code - OSS; ours |
-| Package | 2,432 files and 647 MB (Windows, h#659); macOS never measured | at most 2,432 files and 647 MB, target 500 MB | VS Code download under 200 MB ([requirements](https://code.visualstudio.com/docs/supporting/requirements)) |
+| Start to usable composer | pending | at most 3 s, median of 10 | VS Code docs list 1.6 GHz and 1 GB RAM minimum and a disk footprint under 500 MB ([requirements](https://code.visualstudio.com/docs/supporting/requirements)); no published Code - OSS startup number; our own target |
+| Key to paint, p95, 500-turn chat | pending | at most 50 ms | our own target |
+| Longest main-thread task, S6 review open on a 1,000-file diff | pending | at most 50 ms | our own target (the 50 ms long-task line used by browsers) |
+| Idle memory (one window, no folder) | pending | baseline + 10% once measured | none sourced: the VS Code wiki gives no values ([Performance Issues](https://github.com/microsoft/vscode/wiki/Performance-Issues)); must be measured on our own build |
+| 8 agents running | pending | at most 2 GB RSS (all processes, summed) | our own target (postmortem row 1) |
+| First streamed token painted | pending | at most 100 ms after the fake CLI emits it | our own target |
+| Crash-free sessions | pending | at least 99.5%; **watched in alpha, not a build gate**: a session is one app launch to quit, counted from the relay's crash reports (h#1252 shows the report path) against launches seen by the update feed | our own target (postmortem row 8) |
+| Package | 2,432 files and 647 MB (Windows, h#659); macOS never measured | at most 2,432 files and 647 MB, target 500 MB; `check-package` fails above | VS Code download under 200 MB ([requirements](https://code.visualstudio.com/docs/supporting/requirements)) |
 
 Honest note: no authoritative published Code - OSS startup, latency, memory or crash-rate numbers exist; the Microsoft pages only describe how to measure. So the only real baseline is the old app on the laptop.
 
@@ -94,7 +101,7 @@ Every step also keeps: no file over 800 lines; typecheck and `check-names` clean
 | S3 Permissions and secret guard | R8 to R13, R69, R71 | Permission matrix test covers every mode and tool; 0 secret leaks in the guard tests; 0 high CodeQL findings |
 | S4 Chat surface | R14 to R18, R56, R57, R62, R66, R73 | First token painted at most 100 ms; key to paint p95 at most 50 ms in a 500-turn chat; pixel diff at most 0.1% per approved frame |
 | S5 Sessions, history, checkpoints | R19 to R21 | Profile and history survive restart and update; restore is byte-identical |
-| S6 Review, git, GitHub | R22 to R24, R70, R75 | Review open on a 1,000-file diff without blocking input; every spawned `git`/`gh` has a timeout |
+| S6 Review, git, GitHub | R22 to R24, R70, R75 | Review open on a 1,000-file diff with longest main-thread task at most 50 ms; every spawned `git`/`gh` has a timeout |
 | S7 Agents | R25 to R27, R49 to R55, R58, R59, R61, R65, R72 | Stop ends the turn and all it started; 0 child processes alive 5 s after window close; 8 agents at most 2 GB RSS |
 | S8 Automations, jobs, limits, spend | R28 to R31, R68 | Every poll listed with its period; spend numbers match CLI output in a test; no poll when window unfocused |
 | S9 Settings, accounts, customization, CLI, deeplinks | R32 to R35, R63, R64, R67, R74, R77 | Settings round-trip tests; deeplink matrix passes. R77 is held out (see `held-out.md`) |
@@ -113,13 +120,23 @@ Every step also keeps: no file over 800 lines; typecheck and `check-names` clean
 | 6 per step | 8 M for a small step (S1, S5, S10, S13), 15 M for a mid step (S2, S3, S8, S9, S11, S12), 25 M for a large step (S4, S6, S7). Reason: the old code is 140 k production lines; a rebuild writes about the same lines at 10 to 15 tokens each (about 1.5 to 2 M for output), and reading the spec, writing tests (2,787 old cases) and two fix rounds multiply that by about 5; large steps carry the most requirements (S7 has 15) |
 | 7 (parity, perf, polish) | 10 M. Pixel-diff and old-vs-new comparison runs, plus two fix rounds per failing frame; capped so polish cannot grow into a second build |
 
-Sum ceiling for phases 5 to 7: about 230 M. If a step is on track to exceed its budget, stop and report; do not widen scope.
+Sum ceiling for phases 5 to 7: 208.5 M (5: 1.5; 6: 4 small steps x 8 = 32, 6 mid x 15 = 90, 3 large x 25 = 75, so 197; 7: 10). If a step is on track to exceed its budget, stop and report; do not widen scope.
 
 ## 5. Held-out feature
-R77 (settings import). See `held-out.md`. Excluded from builder packs by `rebuild/tools/pack.mjs` (self-test: `node rebuild/tools/pack.mjs --self-test`). Note: no pack generator existed before this phase; `pack.mjs` is new.
+R77 (settings import), spec in `requirements.md` line 464, rules in `held-out.md`. Builder packs are built by `rebuild/tools/pack.mjs` from requirements, inventory lines, frames and strings, with R77 and everything it owns removed (the 4 import commands, the setup-card import link in R3, the R15 count, the import frame and its strings); `node rebuild/tools/pack.mjs --self-test` fails on any leak. No pack generator existed before this phase; `pack.mjs` is new.
+
+**Score ("easy to extend"):** a fresh builder adds R77 after S13 from its spec alone. Budget: at most 4 M tokens, at most 2,000 production lines (the old feature was 2,804 lines in 3 files: 1,761 + 918 + 125), no file over 800 lines, 0 upstream edits, 0 edits to other features' files except the one place that registers its commands and the setup-card link. Its check (fixture import, skip reasons and counts, byte-identical undo) must pass first try or within 1 fix round.
+
+## Counters (why numbers differ)
+- Files in the 5 core folders: 1,044 by `find` (every file), 1,032 by cloc (recognised languages only: 1,017 TypeScript, 14 CSS, 1 SVG; 12 are other types).
+- Code lines: 183,734 is the cloc sum including 7 SVG lines; TypeScript plus CSS alone is 183,727.
+- Other Klawly-owned: 53 files by `find` and `git ls-tree` (51 in the 5 folders plus 2 build tests), 52 by cloc.
+- `design/`: 207 files by `ls-tree`, 204 by cloc.
+- Per-folder rows in section 1 are `wc -l` raw lines (blanks and comments included); production TypeScript lines are also `wc -l`. `scorecard-count.mjs` gives the tests, skips, production size, over-800 count and the upstream count; cloc gives the code-line table.
 
 ## Pending
-- Old-app startup, key-to-paint, idle memory, 8-agent RSS, crash-free rate: need the old app running (laptop).
+- Old-app startup, key-to-paint, long-task, idle memory, 8-agent RSS, crash-free rate: need the old app running (laptop). **Phase 5 runtime part is not done.**
+- `rebuild/tools/perf-run.mjs` is named in the method but is written in phase 6.
 - macOS package size (h#697 open).
 - Issue counts at the pin (only today's counted).
 - UPSTREAM.md count is a path list, not a diff, because the upstream snapshot commit is missing.
