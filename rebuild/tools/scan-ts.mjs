@@ -92,13 +92,13 @@ function superArg(cls, depth = 0) {
 }
 
 const sites = [], problems = [], ids = new Map(), settings = new Map(), forms = {};
-let upstreamUnresolved = 0;
+const upstreamUnresolved = [];
 function record(form, node, expr) {
 	const f = node.getSourceFile().fileName, w = where(node), mine = inKlawly(f);
 	forms[form] = (forms[form] || 0) + 1;
 	let v = null;
 	if (expr) { const a = unwrap(expr); v = values(idOfObject(a) ?? a); }
-	if (!v) { if (mine) problems.push(`${form} ${w}: ${expr ? expr.getText().slice(0, 70) : 'no id found'}`); else upstreamUnresolved++; return; }
+	if (!v) { if (mine) problems.push(`${form} ${w}: ${expr ? expr.getText().slice(0, 70) : 'no id found'}`); else upstreamUnresolved.push({ form, where: w, text: expr ? expr.getText().slice(0, 120) : '' }); return; }
 	for (const id of v) if (mine || PREFIX.test(id)) { sites.push({ form, where: w, id }); if (!ids.has(id)) ids.set(id, w); }
 }
 

@@ -9366,6 +9366,14 @@
    ]
   },
   {
+   "id": "text:src/vs/workbench/services/claude/common/claudeTestSessionCommand.ts",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeTestSessionCommand.ts (1 localized strings)",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
    "id": "text:src/vs/workbench/services/claude/common/claudeToolCards.ts",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeToolCards.ts (29 localized strings)",

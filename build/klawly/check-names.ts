@@ -20,7 +20,8 @@ const KLAWLY_PATHS = [
 ];
 
 /** Files exempt from the name check (none). */
-const SKIPPED_FILES = /^$/;
+// rebuild/strings.json dumps the old code's strings, which include the import feature's.
+const SKIPPED_FILES = /^rebuild\/strings\.json$/;
 
 /** References to the product: its name in product phrases, its old-derived names, and its folders. */
 const PRODUCT = new RegExp([
