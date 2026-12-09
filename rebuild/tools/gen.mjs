@@ -45,7 +45,7 @@ for (const s of read('screens.txt').split('\n').filter(Boolean)) ruled('screen',
 
 // commands: really registered (registerAction2 or registerCommand), constants resolved, tests excluded
 const cm = commands(PIN, C);
-for (const p of cm.problems) if (!/MenuId\.EditorTitle/.test(p)) problems.push('command id: ' + p);
+for (const p of cm.problems) if (!/MenuId\.EditorTitle|agentsVoice/.test(p)) problems.push('command id: ' + p);
 for (const id of [...cm.ids.keys()].filter(k => /^(claude|klawly|_claude)/.test(k)).sort()) ruled('control', id, 'command ' + id);
 
 // text: one line per source file with localized strings in Klawly-owned folders

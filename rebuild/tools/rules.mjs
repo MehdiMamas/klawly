@@ -96,6 +96,7 @@ export const rules = {
     [/claudeAgentsWindowLayout|claudeAgentsWindowActions|QuestionCard/, 'R14'], [/claude.contribution/, 'R32 R14'],
   ],
   control: [
+    [/^claude.showSecurityFindings/, 'R11'],
     [/policyDiagnostics/, 'R69'],
     [/acceptAllChanges|rejectAllChanges|commitAcceptedChanges|followAgentEdits|claude\.review\.|klawly\.review\.|reviewChanges|explainCommit|explainDiff|commitReview|suggestReviewers|splitIntoPullRequests/, 'R22 R15'],
     [/investigateFailingCheck/, 'R24 R15'], [/tendPullRequest|stopTendingPullRequest/, 'R75 R15'],
