@@ -263,8 +263,8 @@ klawly.sync.history.maxKilobytes | 256 | number  min 1 | APPLICATION | src/vs/wo
 klawly.sync.memory.enabled | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:801 | 
 Hand-added keys
 Key | Default | Type | Scope | Source | 
-claude.maker.active | not verified: registered by hand elsewhere, only the constant name was read | string key | not verified | src/vs/platform/claude/common/claudeMakerPrompt.ts:12 | 
-claude.maker.active is a state key read by the maker prompt. It was not found in a registerConfiguration call in the scanned files (not verified: registered or stored elsewhere).
+claude.maker.active | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/browser/claudeMakerService.ts:48 | 
+claude.maker.active is registered in claudeMakerConfigurationNode (claudeMakerService.ts:48): boolean, default false, scope APPLICATION; Klawly sets it itself after checking repository access, editing it by hand changes nothing.
 Upstream defaults Klawly overrides
 registerClaudeChatDefaults calls registerDefaultConfigurations once with donotCache true and preventExperimentOverride true, source klawlyDefaults. These change defaults of upstream keys; the user can still change them.
 Key | Default | Source | 
