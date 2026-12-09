@@ -55,7 +55,7 @@ export interface ClaudeAgentRowInput {
 	readonly runTarget?: ClaudeRunTarget;
 	/** The cloud session's ID, when Klawly knows it. */
 	readonly cloudSessionId?: string;
-	/** Set when another project handed the chat its work (issue 1459, DL-121): when, and whether the user opened it yet. */
+	/** Set when another project handed the chat its work (issue 1459, DL-126): when, and whether the user opened it yet. */
 	readonly handoff?: { readonly at: number; readonly read: boolean };
 	/** Set when Auto runs the chat (DL-109, DL-110): the row's second line gains the model and the live cost, and Failed says why. */
 	readonly auto?: {
@@ -77,7 +77,7 @@ export interface ClaudeAgentRow {
 	readonly machine?: string;
 	/** Set only for a cloud session's row, which shows the cloud icon (issue 532). */
 	readonly runTarget?: 'cloud';
-	/** True for a hand-off the user has not opened yet (issue 1459, DL-121). */
+	/** True for a hand-off the user has not opened yet (issue 1459, DL-126). */
 	readonly unread?: boolean;
 	/** When another project handed the chat its work; the Departments timeline sorts on it. */
 	readonly handoffAt?: number;
@@ -91,7 +91,7 @@ export interface ClaudeAgentRowGroup {
 	readonly icon?: ThemeIcon;
 	/** The Departments group's count of chats waiting on the user (issue 1177, DL-118); absent when none. */
 	readonly badge?: number;
-	/** The Departments group's count of hand-offs the user has not opened yet (issue 1459, DL-121); absent when none. */
+	/** The Departments group's count of hand-offs the user has not opened yet (issue 1459, DL-126); absent when none. */
 	readonly unread?: number;
 	readonly rows: readonly ClaudeAgentRow[];
 }

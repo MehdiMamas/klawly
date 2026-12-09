@@ -845,7 +845,7 @@ After every Code - OSS merge (the weekly upstream-watch issue opens one), and wh
 **Applies to.** Any card that offers a next step under it: the step's result replaces the button on the card instead of going to the chat.
 **Since.** Issue 870.
 
-### DL-102 An MCP App can fill the window or float in a corner, and Esc or Exit brings it back
+### DL-122 An MCP App can fill the window or float in a corner, and Esc or Exit brings it back
 
 **Practice.** An MCP App card is inline by default. When the app asks, it fills the window (fullscreen) or floats at the bottom-right (picture-in-picture). An Exit button shows in both, and Esc in fullscreen goes back inline. Only the modes the app is told about (inline, fullscreen, pip) are granted; an app can save a file only through a save dialog the user confirms, and reads resources only from its own server.
 **Why.** Calm: the app grows only when it asks and the way back is always on screen. Focused: nothing is written to disk without a choice by the user.
@@ -853,7 +853,7 @@ After every Code - OSS merge (the weekly upstream-watch issue opens one), and wh
 **Applies to.** Any sandboxed view the model's tools draw.
 **Since.** Issue 897.
 
-### DL-105 Nothing in an answer runs past the pane edge: code wraps, code blocks and tables scroll
+### DL-123 Nothing in an answer runs past the pane edge: code wraps, code blocks and tables scroll
 
 **Practice.** Inline code and paths in an answer wrap anywhere. A fenced code block and a table scroll sideways inside their own box, with a visible thin scrollbar; tables have header and row rules and keep code chips whole.
 **Why.** Calm: the pane never widens and nothing is cut off. Honest: a scrollbar shows there is more.
@@ -861,7 +861,7 @@ After every Code - OSS merge (the weekly upstream-watch issue opens one), and wh
 **Applies to.** Any rendered answer text in a narrow pane.
 **Since.** Issue 469.
 
-### DL-106 Splitting changes into pull requests starts with groups you can see and move
+### DL-124 Splitting changes into pull requests starts with groups you can see and move
 
 **Practice.** Split into Pull Requests opens a tab with one column per pull request, each with its title, its branch name and its changes. Drag a change into another column (Shift-drag moves the whole file; Alt+Left and Alt+Right move the focused change). Add Group and Remove Group change the number of pull requests. Continue with Claude stays off while a group is empty, a branch name is one git cannot use or is shared, or a change belongs to no group, and says why in words. Claude gets the confirmed groups as given and does not regroup or ask again. In a local repository the primary button is Create Branches instead: after a confirmation that lists every branch and its files, Klawly makes one branch and one worktree per group under `.worktrees/<branch>` from HEAD and commits the group there, without touching the user's checkout, its branch or its index; then a notification offers Push and Open Draft Pull Requests as a second, separate click (DL-65). Continue with Claude stays as the secondary button.
 **Why.** Focused: the user sees and decides the grouping instead of reading Claude's guess in a chat. Calm: nothing is created until Continue, and branches and pull requests still ask before they push.
@@ -914,7 +914,7 @@ After every Code - OSS merge (the weekly upstream-watch issue opens one), and wh
 **Applies to.** The queue above the composer in every chat.
 **Since.** Issue 1242.
 
-### DL-112 Stacking is a checkbox beside Create Branches
+### DL-125 Stacking is a checkbox beside Create Branches
 **Practice.** In the Split into Pull Requests tab, Stack the Branches sits just before Create Branches. Off, every branch starts at HEAD. On, each branch starts from the one before it, in group order, so each pull request is based on the previous branch and shows only its own group. The choice is not remembered; every split starts unstacked.
 **Why.** Focused: the control sits next to the button it changes, and the hover text says what it does. Calm: the default stays the simple case.
 **Where.** `claudeSplitEditor.ts`, `claudeGitActions.ts`, `claudeWorktreeGit.ts` (`gitCreateSplitBranches`), `splitBranchesPrompt`.
@@ -970,7 +970,7 @@ After every Code - OSS merge (the weekly upstream-watch issue opens one), and wh
 **Applies to.** The chat timeline.
 **Since.** Issue 1177.
 
-### DL-121 Hand-offs are a timeline, unread ones show a dot, and Switch Project Window counts them
+### DL-126 Hand-offs are a timeline, unread ones show a dot, and Switch Project Window counts them
 **Practice.** The Departments group (DL-118) lists chats other projects handed work to by hand-off time, newest first, waiting ones still on top. A hand-off nobody has opened has a dot and a bold title, and an outlined count next to the "waiting" count in the group header. Opening the chat clears it, in every window. "Switch Project Window..." lists the open projects, then the recent ones, each with its unread hand-offs, most unread first.
 **Why.** Calm: after a hand-off you see where it landed and what is new without opening each chat. Consistent: the dot and outlined count are the unread shapes the rest of the list uses; the state is kept app-wide, so the target project's window shows it too.
 **Where.** `claudeDepartmentInbox.ts`, `claudeAgentsList.ts`, `claudeAgentsColumn.ts`, `claudeProjectSwitcher.ts`, `claude.css` (`.claude-agents-unread-dot`, `.is-unread`).

@@ -1722,7 +1722,7 @@ button.claude-thinking-line:focus-visible {
 }
 
 /*
- * DL-105: nothing in an answer paints past the pane edge. Inline code wraps
+ * DL-123: nothing in an answer paints past the pane edge. Inline code wraps
  * anywhere, a table scrolls sideways inside its own box with row rules, and
  * its code chips stay whole (issue 469).
  */
@@ -1938,7 +1938,7 @@ button.claude-thinking-line:focus-visible {
 	font-size: var(--claude-text-sm);
 	line-height: 18px;
 	scrollbar-width: thin;
-	/* DL-105: the scrollbar is always visible so clipped code is findable. */
+	/* DL-123: the scrollbar is always visible so clipped code is findable. */
 	scrollbar-color: var(--vscode-scrollbarSlider-background, rgba(121, 121, 121, 0.4)) transparent;
 }
 
@@ -4891,7 +4891,7 @@ button.claude-setup-link + button.claude-setup-link {
 	border: 0;
 }
 
-/* DL-102: fullscreen covers the window, picture-in-picture floats in the bottom-right corner; Exit and Esc go back inline. */
+/* DL-122: fullscreen covers the window, picture-in-picture floats in the bottom-right corner; Exit and Esc go back inline. */
 .claude-mcp-app-exit {
 	display: none;
 }
@@ -10444,7 +10444,7 @@ button.claude-setup-link + button.claude-setup-link {
 	color: var(--vscode-errorForeground);
 }
 
-/* DL-108: Workers view rows read as sentences and wrap; a flag is a chip, not a color alone (DL-105 wrap, DL-07 tone). */
+/* DL-108: Workers view rows read as sentences and wrap; a flag is a chip, not a color alone (DL-123 wrap, DL-07 tone). */
 .claude-workers-body {
 	display: flex;
 	flex-direction: column;

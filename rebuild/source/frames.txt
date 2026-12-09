@@ -433,6 +433,7 @@ architecture/arch-sw-h-projects
 architecture/arch-sw-h-split-editor
 architecture/arch-sw-i-goal-loop-grammar
 architecture/arch-sw-i-process-lifetime
+architecture/arch-v8-process-owner
 architecture/arch-sw-i-slash-commands
 architecture/arch-sw-i-tend
 architecture/arch-sw-j-debug-log-collector

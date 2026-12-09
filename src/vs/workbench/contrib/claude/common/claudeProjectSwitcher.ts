@@ -18,7 +18,7 @@ export interface ClaudeSwitcherProject {
 }
 
 /**
- * The projects the window switcher lists (DL-121): the open ones first, then the recent ones, each
+ * The projects the window switcher lists (DL-126): the open ones first, then the recent ones, each
  * once. Projects with unread hand-offs come before the rest of their group, the most unread first.
  */
 export function claudeSwitcherProjects(

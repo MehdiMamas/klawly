@@ -6,7 +6,7 @@ The rebuild differs from the old app here, on purpose. Numbers marked proposal a
 |---|---|---|---|---|---|
 | F1 | Turn killed after 10 minutes of silence, no warning | Stall notice by 60 s, no kill while a background command runs, turn resumable | pm2 row 5 | S2 | R6 |
 | F2 | Agent looks stuck; head agent never resumes; chat restarts after Stop | Stop ends the turn and all it started; a waiting parent always resumes | pm2 row 6 | S5 | R21 |
-| F3 | Child processes outlive their window (many terminal windows, orphans) | A window owns its processes: kill-on-close per OS, VS Code persistent terminal sessions off, window lists what runs, reload keeps them | pm2 row 7 and the plan To-be change | S7 | R27 |
+| F3 | Child processes outlive their window (many terminal windows, orphans) | A window owns its processes: a per-user process host kills the whole tree within 5 s of a close or crash (Job Object, systemd user scope, tracked tree), a reload or update restart keeps it for a 60 s grace, VS Code persistent terminal sessions off, window lists what runs | pm2 row 7 and the plan To-be change | S7 | R27 |
 | F4 | Crash card has no Review changes button | Crash card offers Review changes; crash-free sessions at least 99.5% (proposal) | pm2 row 8 | S2 | R7 |
 | F5 | State lost on update (sign-in lost after a Windows update) | Profile survives update, checked on a profile copy per OS | pm2 row 9 | S13 | R46 |
 | F6 | Stream and thinking rows not painted live; part ids repeat per turn | Unique part ids; first token painted within 100 ms (proposal) | pm2 row 3 | S4 | R14 |

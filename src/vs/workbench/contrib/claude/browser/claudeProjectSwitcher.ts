@@ -22,7 +22,7 @@ interface ProjectItem extends IQuickPickItem {
 	readonly project: ClaudeSwitcherProject;
 }
 
-/** Switch Project Window: open and recent projects with their unread hand-offs (issue 1459, DL-121). */
+/** Switch Project Window: open and recent projects with their unread hand-offs (issue 1459, DL-126). */
 export function registerClaudeProjectSwitcher(): void {
 	registerAction2(class extends Action2 {
 		constructor() {
