@@ -253,7 +253,7 @@
     "The main loop uses total_cost_usd from Claude Code when finite; a subagent run with no cost is estimated from tokens.",
     "Cost format: under $10 two decimals ($1.60); from $10 whole dollars rounded down ($12 for $12.99). Auto cost guard defaults: notify at 25 USD, stop at 50 USD. Budget stop message: Claude Code stopped this run at its spending limit.",
     "Fast mode states: off, on, cooldown, unavailable (reasons rate-limit, overloaded, not-enabled, billing, model, other); badges Fast, Fast (cooling down), Fast (unavailable); only on to cooldown or on to unavailable fires a notice; a sub-agent never changes it; a repeated status is dropped.",
-    "A positive reset time below 1e11 is epoch seconds (times 1000), larger is milliseconds. Auto-title: haiku, max 60 characters, prompt excerpt 2000 characters, longer title cut to 59 then to the last space plus an ellipsis."
+    "A positive fast-mode reset time below 1e11 is epoch seconds (times 1000), larger is milliseconds (the plan usage reset in R31 uses 1e12). Auto-title: haiku, max 60 characters, prompt excerpt 2000 characters, longer title cut to 59 then to the last space plus an ellipsis."
    ],
    "given": "A turn with token usage for a known model family.",
    "when": "The usage is normalized for the cost display.",

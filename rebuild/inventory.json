@@ -1526,7 +1526,7 @@
   {
    "id": "I169",
    "kind": "setting",
-   "name": "claude.maker.active (default not verified: registered by hand elsewhere, only the constant name was read, string key, not verified)",
+   "name": "claude.maker.active (default false, boolean, APPLICATION)",
    "requirements": [
     "R35",
     "R32"
@@ -5337,13 +5337,130 @@
   {
    "id": "I592",
    "kind": "control",
+   "name": "command _agentsVoice.minimizeWindow",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I593",
+   "kind": "control",
+   "name": "command _agentsVoice.setWindowAlwaysOnTop",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I594",
+   "kind": "control",
    "name": "command _claude.policyDiagnostics",
    "requirements": [
     "R69"
    ]
   },
   {
-   "id": "I593",
+   "id": "I595",
+   "kind": "control",
+   "name": "command agentsVoice.cancelActiveRequest",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I596",
+   "kind": "control",
+   "name": "command agentsVoice.disconnect",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I597",
+   "kind": "control",
+   "name": "command agentsVoice.openSettings",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I598",
+   "kind": "control",
+   "name": "command agentsVoice.pttStopInChat",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I599",
+   "kind": "control",
+   "name": "command agentsVoice.pushToTalk",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I600",
+   "kind": "control",
+   "name": "command agentsVoice.resetOnboarding",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I601",
+   "kind": "control",
+   "name": "command agentsVoice.showEventStream",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I602",
+   "kind": "control",
+   "name": "command agentsVoice.showOnboarding",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I603",
+   "kind": "control",
+   "name": "command agentsVoice.simulateConnection",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I604",
+   "kind": "control",
+   "name": "command agentsVoice.startVoiceInChat",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I605",
+   "kind": "control",
+   "name": "command agentsVoice.toggleMute",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I606",
    "kind": "control",
    "name": "command claude.acceptAllChanges",
    "requirements": [
@@ -5352,7 +5469,7 @@
    ]
   },
   {
-   "id": "I594",
+   "id": "I607",
    "kind": "control",
    "name": "command claude.addFile",
    "requirements": [
@@ -5361,7 +5478,7 @@
    ]
   },
   {
-   "id": "I595",
+   "id": "I608",
    "kind": "control",
    "name": "command claude.addFileToNewAgent",
    "requirements": [
@@ -5370,7 +5487,7 @@
    ]
   },
   {
-   "id": "I596",
+   "id": "I609",
    "kind": "control",
    "name": "command claude.addSelection",
    "requirements": [
@@ -5379,7 +5496,7 @@
    ]
   },
   {
-   "id": "I597",
+   "id": "I610",
    "kind": "control",
    "name": "command claude.addSelectionToNewAgent",
    "requirements": [
@@ -5388,7 +5505,7 @@
    ]
   },
   {
-   "id": "I598",
+   "id": "I611",
    "kind": "control",
    "name": "command claude.addTerminalToAgent",
    "requirements": [
@@ -5397,7 +5514,7 @@
    ]
   },
   {
-   "id": "I599",
+   "id": "I612",
    "kind": "control",
    "name": "command claude.agentEditor.more",
    "requirements": [
@@ -5406,7 +5523,7 @@
    ]
   },
   {
-   "id": "I600",
+   "id": "I613",
    "kind": "control",
    "name": "command claude.agentEditor.toggleHistory",
    "requirements": [
@@ -5415,7 +5532,7 @@
    ]
   },
   {
-   "id": "I601",
+   "id": "I614",
    "kind": "control",
    "name": "command claude.agentView.header",
    "requirements": [
@@ -5424,7 +5541,7 @@
    ]
   },
   {
-   "id": "I602",
+   "id": "I615",
    "kind": "control",
    "name": "command claude.applyWorktree",
    "requirements": [
@@ -5433,7 +5550,7 @@
    ]
   },
   {
-   "id": "I603",
+   "id": "I616",
    "kind": "control",
    "name": "command claude.askSideQuestion",
    "requirements": [
@@ -5442,7 +5559,7 @@
    ]
   },
   {
-   "id": "I604",
+   "id": "I617",
    "kind": "control",
    "name": "command claude.automations.open",
    "requirements": [
@@ -5451,7 +5568,7 @@
    ]
   },
   {
-   "id": "I605",
+   "id": "I618",
    "kind": "control",
    "name": "command claude.automations.run",
    "requirements": [
@@ -5460,16 +5577,7 @@
    ]
   },
   {
-   "id": "I606",
-   "kind": "control",
-   "name": "command claude.canvas.open",
-   "requirements": [
-    "R57",
-    "R15"
-   ]
-  },
-  {
-   "id": "I607",
+   "id": "I619",
    "kind": "control",
    "name": "command claude.canvas.openFile",
    "requirements": [
@@ -5478,7 +5586,7 @@
    ]
   },
   {
-   "id": "I608",
+   "id": "I620",
    "kind": "control",
    "name": "command claude.changePermissionLevel",
    "requirements": [
@@ -5487,7 +5595,7 @@
    ]
   },
   {
-   "id": "I609",
+   "id": "I621",
    "kind": "control",
    "name": "command claude.chooseRuntime",
    "requirements": [
@@ -5496,7 +5604,7 @@
    ]
   },
   {
-   "id": "I610",
+   "id": "I622",
    "kind": "control",
    "name": "command claude.cleanUpWorktrees",
    "requirements": [
@@ -5505,7 +5613,7 @@
    ]
   },
   {
-   "id": "I611",
+   "id": "I623",
    "kind": "control",
    "name": "command claude.clearLineAttribution",
    "requirements": [
@@ -5514,7 +5622,7 @@
    ]
   },
   {
-   "id": "I612",
+   "id": "I624",
    "kind": "control",
    "name": "command claude.commitAcceptedChanges",
    "requirements": [
@@ -5523,7 +5631,7 @@
    ]
   },
   {
-   "id": "I613",
+   "id": "I625",
    "kind": "control",
    "name": "command claude.commitReview.dismissAll",
    "requirements": [
@@ -5532,7 +5640,7 @@
    ]
   },
   {
-   "id": "I614",
+   "id": "I626",
    "kind": "control",
    "name": "command claude.commitReview.fixAll",
    "requirements": [
@@ -5541,7 +5649,7 @@
    ]
   },
   {
-   "id": "I615",
+   "id": "I627",
    "kind": "control",
    "name": "command claude.commitReview.hide",
    "requirements": [
@@ -5550,7 +5658,7 @@
    ]
   },
   {
-   "id": "I616",
+   "id": "I628",
    "kind": "control",
    "name": "command claude.commitReview.retry",
    "requirements": [
@@ -5559,7 +5667,7 @@
    ]
   },
   {
-   "id": "I617",
+   "id": "I629",
    "kind": "control",
    "name": "command claude.commitReview.reviewAll",
    "requirements": [
@@ -5568,16 +5676,7 @@
    ]
   },
   {
-   "id": "I618",
-   "kind": "control",
-   "name": "command claude.commitReview.show",
-   "requirements": [
-    "R22",
-    "R15"
-   ]
-  },
-  {
-   "id": "I619",
+   "id": "I630",
    "kind": "control",
    "name": "command claude.compareModels",
    "requirements": [
@@ -5586,7 +5685,7 @@
    ]
   },
   {
-   "id": "I620",
+   "id": "I631",
    "kind": "control",
    "name": "command claude.copyChatMarkdown",
    "requirements": [
@@ -5595,7 +5694,7 @@
    ]
   },
   {
-   "id": "I621",
+   "id": "I632",
    "kind": "control",
    "name": "command claude.createSkill",
    "requirements": [
@@ -5604,7 +5703,7 @@
    ]
   },
   {
-   "id": "I622",
+   "id": "I633",
    "kind": "control",
    "name": "command claude.cycleModel",
    "requirements": [
@@ -5613,7 +5712,7 @@
    ]
   },
   {
-   "id": "I623",
+   "id": "I634",
    "kind": "control",
    "name": "command claude.deleteWorktree",
    "requirements": [
@@ -5622,7 +5721,16 @@
    ]
   },
   {
-   "id": "I624",
+   "id": "I635",
+   "kind": "control",
+   "name": "command claude.dismissAllSecurityFindings",
+   "requirements": [
+    "R11",
+    "R15"
+   ]
+  },
+  {
+   "id": "I636",
    "kind": "control",
    "name": "command claude.editGoal",
    "requirements": [
@@ -5631,7 +5739,7 @@
    ]
   },
   {
-   "id": "I625",
+   "id": "I637",
    "kind": "control",
    "name": "command claude.editMessage",
    "requirements": [
@@ -5640,7 +5748,7 @@
    ]
   },
   {
-   "id": "I626",
+   "id": "I638",
    "kind": "control",
    "name": "command claude.enableAgent",
    "requirements": [
@@ -5649,7 +5757,7 @@
    ]
   },
   {
-   "id": "I627",
+   "id": "I639",
    "kind": "control",
    "name": "command claude.explainCommit",
    "requirements": [
@@ -5658,7 +5766,7 @@
    ]
   },
   {
-   "id": "I628",
+   "id": "I640",
    "kind": "control",
    "name": "command claude.explainDiff",
    "requirements": [
@@ -5667,7 +5775,7 @@
    ]
   },
   {
-   "id": "I629",
+   "id": "I641",
    "kind": "control",
    "name": "command claude.explainSelection",
    "requirements": [
@@ -5676,7 +5784,7 @@
    ]
   },
   {
-   "id": "I630",
+   "id": "I642",
    "kind": "control",
    "name": "command claude.exportDiagnostics",
    "requirements": [
@@ -5685,7 +5793,7 @@
    ]
   },
   {
-   "id": "I631",
+   "id": "I643",
    "kind": "control",
    "name": "command claude.exportTranscript",
    "requirements": [
@@ -5694,7 +5802,7 @@
    ]
   },
   {
-   "id": "I632",
+   "id": "I644",
    "kind": "control",
    "name": "command claude.findInChat",
    "requirements": [
@@ -5703,7 +5811,7 @@
    ]
   },
   {
-   "id": "I633",
+   "id": "I645",
    "kind": "control",
    "name": "command claude.findInChatAsList",
    "requirements": [
@@ -5712,7 +5820,7 @@
    ]
   },
   {
-   "id": "I634",
+   "id": "I646",
    "kind": "control",
    "name": "command claude.fixProblems",
    "requirements": [
@@ -5721,7 +5829,7 @@
    ]
   },
   {
-   "id": "I635",
+   "id": "I647",
    "kind": "control",
    "name": "command claude.focusAgent",
    "requirements": [
@@ -5730,7 +5838,7 @@
    ]
   },
   {
-   "id": "I636",
+   "id": "I648",
    "kind": "control",
    "name": "command claude.followAgentEdits.open",
    "requirements": [
@@ -5739,7 +5847,7 @@
    ]
   },
   {
-   "id": "I637",
+   "id": "I649",
    "kind": "control",
    "name": "command claude.generateCommitMessage",
    "requirements": [
@@ -5748,7 +5856,7 @@
    ]
   },
   {
-   "id": "I638",
+   "id": "I650",
    "kind": "control",
    "name": "command claude.goToTurn",
    "requirements": [
@@ -5757,7 +5865,7 @@
    ]
   },
   {
-   "id": "I639",
+   "id": "I651",
    "kind": "control",
    "name": "command claude.importFromClaudeCode",
    "requirements": [
@@ -5766,7 +5874,7 @@
    ]
   },
   {
-   "id": "I640",
+   "id": "I652",
    "kind": "control",
    "name": "command claude.importFromCursor",
    "requirements": [
@@ -5775,16 +5883,7 @@
    ]
   },
   {
-   "id": "I641",
-   "kind": "control",
-   "name": "command claude.importFromVSCode",
-   "requirements": [
-    "R77",
-    "R15"
-   ]
-  },
-  {
-   "id": "I642",
+   "id": "I653",
    "kind": "control",
    "name": "command claude.installRuntime",
    "requirements": [
@@ -5793,7 +5892,7 @@
    ]
   },
   {
-   "id": "I643",
+   "id": "I654",
    "kind": "control",
    "name": "command claude.investigateFailingCheck",
    "requirements": [
@@ -5802,7 +5901,7 @@
    ]
   },
   {
-   "id": "I644",
+   "id": "I655",
    "kind": "control",
    "name": "command claude.logOut",
    "requirements": [
@@ -5812,7 +5911,7 @@
    ]
   },
   {
-   "id": "I645",
+   "id": "I656",
    "kind": "control",
    "name": "command claude.manageModels",
    "requirements": [
@@ -5821,7 +5920,7 @@
    ]
   },
   {
-   "id": "I646",
+   "id": "I657",
    "kind": "control",
    "name": "command claude.moveChatToSideBar",
    "requirements": [
@@ -5830,7 +5929,7 @@
    ]
   },
   {
-   "id": "I647",
+   "id": "I658",
    "kind": "control",
    "name": "command claude.multitask.runQueued",
    "requirements": [
@@ -5839,7 +5938,7 @@
    ]
   },
   {
-   "id": "I648",
+   "id": "I659",
    "kind": "control",
    "name": "command claude.multitask.start",
    "requirements": [
@@ -5848,7 +5947,7 @@
    ]
   },
   {
-   "id": "I649",
+   "id": "I660",
    "kind": "control",
    "name": "command claude.newSession",
    "requirements": [
@@ -5857,7 +5956,7 @@
    ]
   },
   {
-   "id": "I650",
+   "id": "I661",
    "kind": "control",
    "name": "command claude.openAgentsWindow",
    "requirements": [
@@ -5866,7 +5965,7 @@
    ]
   },
   {
-   "id": "I651",
+   "id": "I662",
    "kind": "control",
    "name": "command claude.openAttributedTurn",
    "requirements": [
@@ -5875,7 +5974,7 @@
    ]
   },
   {
-   "id": "I652",
+   "id": "I663",
    "kind": "control",
    "name": "command claude.openBackgroundAgents",
    "requirements": [
@@ -5884,7 +5983,7 @@
    ]
   },
   {
-   "id": "I653",
+   "id": "I664",
    "kind": "control",
    "name": "command claude.openChatInEditor",
    "requirements": [
@@ -5893,7 +5992,7 @@
    ]
   },
   {
-   "id": "I654",
+   "id": "I665",
    "kind": "control",
    "name": "command claude.openChatInWindow",
    "requirements": [
@@ -5902,7 +6001,7 @@
    ]
   },
   {
-   "id": "I655",
+   "id": "I666",
    "kind": "control",
    "name": "command claude.openComparison",
    "requirements": [
@@ -5911,7 +6010,7 @@
    ]
   },
   {
-   "id": "I656",
+   "id": "I667",
    "kind": "control",
    "name": "command claude.openCustomize",
    "requirements": [
@@ -5920,7 +6019,7 @@
    ]
   },
   {
-   "id": "I657",
+   "id": "I668",
    "kind": "control",
    "name": "command claude.openInAgentPane",
    "requirements": [
@@ -5929,7 +6028,7 @@
    ]
   },
   {
-   "id": "I658",
+   "id": "I669",
    "kind": "control",
    "name": "command claude.openSessionHistory",
    "requirements": [
@@ -5938,7 +6037,7 @@
    ]
   },
   {
-   "id": "I659",
+   "id": "I670",
    "kind": "control",
    "name": "command claude.openSessionInspector",
    "requirements": [
@@ -5947,7 +6046,7 @@
    ]
   },
   {
-   "id": "I660",
+   "id": "I671",
    "kind": "control",
    "name": "command claude.openSettings",
    "requirements": [
@@ -5956,7 +6055,7 @@
    ]
   },
   {
-   "id": "I661",
+   "id": "I672",
    "kind": "control",
    "name": "command claude.openSharedChat",
    "requirements": [
@@ -5965,7 +6064,7 @@
    ]
   },
   {
-   "id": "I662",
+   "id": "I673",
    "kind": "control",
    "name": "command claude.openSubagentChat",
    "requirements": [
@@ -5974,7 +6073,7 @@
    ]
   },
   {
-   "id": "I663",
+   "id": "I674",
    "kind": "control",
    "name": "command claude.pickMode",
    "requirements": [
@@ -5983,7 +6082,7 @@
    ]
   },
   {
-   "id": "I664",
+   "id": "I675",
    "kind": "control",
    "name": "command claude.pickModel",
    "requirements": [
@@ -5992,171 +6091,72 @@
    ]
   },
   {
-   "id": "I665",
-   "kind": "control",
-   "name": "command claude.preview.open",
-   "requirements": [
-    "R14",
-    "R15"
-   ]
-  },
-  {
-   "id": "I666",
-   "kind": "control",
-   "name": "command claude.preview.toggleDesignMode",
-   "requirements": [
-    "R14",
-    "R15"
-   ]
-  },
-  {
-   "id": "I667",
-   "kind": "control",
-   "name": "command claude.queueMessage",
-   "requirements": [
-    "R16",
-    "R15"
-   ]
-  },
-  {
-   "id": "I668",
-   "kind": "control",
-   "name": "command claude.redetectRuntime",
-   "requirements": [
-    "R3",
-    "R15"
-   ]
-  },
-  {
-   "id": "I669",
-   "kind": "control",
-   "name": "command claude.referenceChat",
-   "requirements": [
-    "R16",
-    "R15"
-   ]
-  },
-  {
-   "id": "I670",
-   "kind": "control",
-   "name": "command claude.rejectAllChanges",
-   "requirements": [
-    "R22",
-    "R15"
-   ]
-  },
-  {
-   "id": "I671",
-   "kind": "control",
-   "name": "command claude.removeInstrumentation",
-   "requirements": [
-    "R45",
-    "R15"
-   ]
-  },
-  {
-   "id": "I672",
-   "kind": "control",
-   "name": "command claude.resolveConflicts",
-   "requirements": [
-    "R23",
-    "R15"
-   ]
-  },
-  {
-   "id": "I673",
-   "kind": "control",
-   "name": "command claude.restoreCheckpoint",
-   "requirements": [
-    "R20",
-    "R15"
-   ]
-  },
-  {
-   "id": "I674",
-   "kind": "control",
-   "name": "command claude.resumeGoal",
-   "requirements": [
-    "R54",
-    "R15"
-   ]
-  },
-  {
-   "id": "I675",
-   "kind": "control",
-   "name": "command claude.review.branchAgainstBase",
-   "requirements": [
-    "R22",
-    "R15"
-   ]
-  },
-  {
    "id": "I676",
    "kind": "control",
-   "name": "command claude.review.generateKnowledge",
+   "name": "command claude.preview.addConsoleErrors",
    "requirements": [
-    "R22",
+    "R14",
     "R15"
    ]
   },
   {
    "id": "I677",
    "kind": "control",
-   "name": "command claude.review.showEffectiveConfig",
+   "name": "command claude.preview.addElement",
    "requirements": [
-    "R22",
+    "R14",
     "R15"
    ]
   },
   {
    "id": "I678",
    "kind": "control",
-   "name": "command claude.reviewChanges",
+   "name": "command claude.preview.addScreenshot",
    "requirements": [
-    "R22",
+    "R14",
     "R15"
    ]
   },
   {
    "id": "I679",
    "kind": "control",
-   "name": "command claude.sessions.cleanUp",
+   "name": "command claude.preview.back",
    "requirements": [
-    "R50",
+    "R14",
     "R15"
    ]
   },
   {
    "id": "I680",
    "kind": "control",
-   "name": "command claude.sessions.show",
+   "name": "command claude.preview.copyConsoleErrors",
    "requirements": [
-    "R50",
+    "R14",
     "R15"
    ]
   },
   {
    "id": "I681",
    "kind": "control",
-   "name": "command claude.shareChatLink",
+   "name": "command claude.preview.device.desktop",
    "requirements": [
-    "R67",
+    "R14",
     "R15"
    ]
   },
   {
    "id": "I682",
    "kind": "control",
-   "name": "command claude.showAutoReport",
+   "name": "command claude.preview.device.mobile",
    "requirements": [
-    "R13",
+    "R14",
     "R15"
    ]
   },
   {
    "id": "I683",
    "kind": "control",
-   "name": "command claude.showCommandTerminal",
+   "name": "command claude.preview.device.tablet",
    "requirements": [
     "R14",
     "R15"
@@ -6165,24 +6165,25 @@
   {
    "id": "I684",
    "kind": "control",
-   "name": "command claude.showPlanUsage",
+   "name": "command claude.preview.fixElement",
    "requirements": [
-    "R31",
+    "R14",
     "R15"
    ]
   },
   {
    "id": "I685",
    "kind": "control",
-   "name": "command claude.showSecurityFindings",
+   "name": "command claude.preview.forward",
    "requirements": [
-    "R11"
+    "R14",
+    "R15"
    ]
   },
   {
    "id": "I686",
    "kind": "control",
-   "name": "command claude.showSentPrompt",
+   "name": "command claude.preview.freezeFrame",
    "requirements": [
     "R14",
     "R15"
@@ -6191,7 +6192,7 @@
   {
    "id": "I687",
    "kind": "control",
-   "name": "command claude.showStatus",
+   "name": "command claude.preview.open",
    "requirements": [
     "R14",
     "R15"
@@ -6200,14 +6201,257 @@
   {
    "id": "I688",
    "kind": "control",
-   "name": "command claude.showWorktreeDiskUse",
+   "name": "command claude.preview.pickElement",
    "requirements": [
-    "R49",
+    "R14",
     "R15"
    ]
   },
   {
    "id": "I689",
+   "kind": "control",
+   "name": "command claude.preview.refresh",
+   "requirements": [
+    "R14",
+    "R15"
+   ]
+  },
+  {
+   "id": "I690",
+   "kind": "control",
+   "name": "command claude.preview.toggleDesignMode",
+   "requirements": [
+    "R14",
+    "R15"
+   ]
+  },
+  {
+   "id": "I691",
+   "kind": "control",
+   "name": "command claude.queueMessage",
+   "requirements": [
+    "R16",
+    "R15"
+   ]
+  },
+  {
+   "id": "I692",
+   "kind": "control",
+   "name": "command claude.redetectRuntime",
+   "requirements": [
+    "R3",
+    "R15"
+   ]
+  },
+  {
+   "id": "I693",
+   "kind": "control",
+   "name": "command claude.referenceChat",
+   "requirements": [
+    "R16",
+    "R15"
+   ]
+  },
+  {
+   "id": "I694",
+   "kind": "control",
+   "name": "command claude.refreshSecurityFindings",
+   "requirements": [
+    "R11",
+    "R15"
+   ]
+  },
+  {
+   "id": "I695",
+   "kind": "control",
+   "name": "command claude.rejectAllChanges",
+   "requirements": [
+    "R22",
+    "R15"
+   ]
+  },
+  {
+   "id": "I696",
+   "kind": "control",
+   "name": "command claude.removeInstrumentation",
+   "requirements": [
+    "R45",
+    "R15"
+   ]
+  },
+  {
+   "id": "I697",
+   "kind": "control",
+   "name": "command claude.resolveConflicts",
+   "requirements": [
+    "R23",
+    "R15"
+   ]
+  },
+  {
+   "id": "I698",
+   "kind": "control",
+   "name": "command claude.restoreCheckpoint",
+   "requirements": [
+    "R20",
+    "R15"
+   ]
+  },
+  {
+   "id": "I699",
+   "kind": "control",
+   "name": "command claude.resumeGoal",
+   "requirements": [
+    "R54",
+    "R15"
+   ]
+  },
+  {
+   "id": "I700",
+   "kind": "control",
+   "name": "command claude.review.branchAgainstBase",
+   "requirements": [
+    "R22",
+    "R15"
+   ]
+  },
+  {
+   "id": "I701",
+   "kind": "control",
+   "name": "command claude.review.copyPrComment",
+   "requirements": [
+    "R22",
+    "R15"
+   ]
+  },
+  {
+   "id": "I702",
+   "kind": "control",
+   "name": "command claude.review.exportMarkdown",
+   "requirements": [
+    "R22",
+    "R15"
+   ]
+  },
+  {
+   "id": "I703",
+   "kind": "control",
+   "name": "command claude.review.exportSarif",
+   "requirements": [
+    "R22",
+    "R15"
+   ]
+  },
+  {
+   "id": "I704",
+   "kind": "control",
+   "name": "command claude.review.generateKnowledge",
+   "requirements": [
+    "R22",
+    "R15"
+   ]
+  },
+  {
+   "id": "I705",
+   "kind": "control",
+   "name": "command claude.review.showEffectiveConfig",
+   "requirements": [
+    "R22",
+    "R15"
+   ]
+  },
+  {
+   "id": "I706",
+   "kind": "control",
+   "name": "command claude.reviewChanges",
+   "requirements": [
+    "R22",
+    "R15"
+   ]
+  },
+  {
+   "id": "I707",
+   "kind": "control",
+   "name": "command claude.sessions.cleanUp",
+   "requirements": [
+    "R50",
+    "R15"
+   ]
+  },
+  {
+   "id": "I708",
+   "kind": "control",
+   "name": "command claude.sessions.show",
+   "requirements": [
+    "R50",
+    "R15"
+   ]
+  },
+  {
+   "id": "I709",
+   "kind": "control",
+   "name": "command claude.shareChatLink",
+   "requirements": [
+    "R67",
+    "R15"
+   ]
+  },
+  {
+   "id": "I710",
+   "kind": "control",
+   "name": "command claude.showAutoReport",
+   "requirements": [
+    "R13",
+    "R15"
+   ]
+  },
+  {
+   "id": "I711",
+   "kind": "control",
+   "name": "command claude.showCommandTerminal",
+   "requirements": [
+    "R14",
+    "R15"
+   ]
+  },
+  {
+   "id": "I712",
+   "kind": "control",
+   "name": "command claude.showPlanUsage",
+   "requirements": [
+    "R31",
+    "R15"
+   ]
+  },
+  {
+   "id": "I713",
+   "kind": "control",
+   "name": "command claude.showSecurityFindings",
+   "requirements": [
+    "R11",
+    "R15"
+   ]
+  },
+  {
+   "id": "I714",
+   "kind": "control",
+   "name": "command claude.showSentPrompt",
+   "requirements": [
+    "R14",
+    "R15"
+   ]
+  },
+  {
+   "id": "I715",
+   "kind": "control",
+   "name": "command claude.showStatus",
+   "requirements": [
+    "R14",
+    "R15"
+   ]
+  },
+  {
+   "id": "I716",
    "kind": "control",
    "name": "command claude.signIn",
    "requirements": [
@@ -6217,7 +6461,7 @@
    ]
   },
   {
-   "id": "I690",
+   "id": "I717",
    "kind": "control",
    "name": "command claude.splitIntoPullRequests",
    "requirements": [
@@ -6226,7 +6470,7 @@
    ]
   },
   {
-   "id": "I691",
+   "id": "I718",
    "kind": "control",
    "name": "command claude.startGoal",
    "requirements": [
@@ -6235,7 +6479,7 @@
    ]
   },
   {
-   "id": "I692",
+   "id": "I719",
    "kind": "control",
    "name": "command claude.startLoop",
    "requirements": [
@@ -6244,7 +6488,7 @@
    ]
   },
   {
-   "id": "I693",
+   "id": "I720",
    "kind": "control",
    "name": "command claude.stopAgent",
    "requirements": [
@@ -6253,7 +6497,7 @@
    ]
   },
   {
-   "id": "I694",
+   "id": "I721",
    "kind": "control",
    "name": "command claude.stopGoal",
    "requirements": [
@@ -6262,7 +6506,7 @@
    ]
   },
   {
-   "id": "I695",
+   "id": "I722",
    "kind": "control",
    "name": "command claude.stopSubagent",
    "requirements": [
@@ -6271,7 +6515,7 @@
    ]
   },
   {
-   "id": "I696",
+   "id": "I723",
    "kind": "control",
    "name": "command claude.stopTendingPullRequest",
    "requirements": [
@@ -6280,7 +6524,7 @@
    ]
   },
   {
-   "id": "I697",
+   "id": "I724",
    "kind": "control",
    "name": "command claude.suggestReviewers",
    "requirements": [
@@ -6289,7 +6533,7 @@
    ]
   },
   {
-   "id": "I698",
+   "id": "I725",
    "kind": "control",
    "name": "command claude.switchAccount",
    "requirements": [
@@ -6299,7 +6543,7 @@
    ]
   },
   {
-   "id": "I699",
+   "id": "I726",
    "kind": "control",
    "name": "command claude.switchProject",
    "requirements": [
@@ -6308,7 +6552,7 @@
    ]
   },
   {
-   "id": "I700",
+   "id": "I727",
    "kind": "control",
    "name": "command claude.tabEditGoal",
    "requirements": [
@@ -6317,7 +6561,7 @@
    ]
   },
   {
-   "id": "I701",
+   "id": "I728",
    "kind": "control",
    "name": "command claude.tabStopGoal",
    "requirements": [
@@ -6326,16 +6570,7 @@
    ]
   },
   {
-   "id": "I702",
-   "kind": "control",
-   "name": "command claude.tendPullRequest",
-   "requirements": [
-    "R75",
-    "R15"
-   ]
-  },
-  {
-   "id": "I703",
+   "id": "I729",
    "kind": "control",
    "name": "command claude.terminalPlugin.add",
    "requirements": [
@@ -6344,7 +6579,7 @@
    ]
   },
   {
-   "id": "I704",
+   "id": "I730",
    "kind": "control",
    "name": "command claude.terminalPlugin.remove",
    "requirements": [
@@ -6353,7 +6588,7 @@
    ]
   },
   {
-   "id": "I705",
+   "id": "I731",
    "kind": "control",
    "name": "command claude.toggleAgentsSidebar",
    "requirements": [
@@ -6362,7 +6597,7 @@
    ]
   },
   {
-   "id": "I706",
+   "id": "I732",
    "kind": "control",
    "name": "command claude.toggleAutocomplete",
    "requirements": [
@@ -6371,16 +6606,7 @@
    ]
   },
   {
-   "id": "I707",
-   "kind": "control",
-   "name": "command claude.toggleLineAttribution",
-   "requirements": [
-    "R70",
-    "R15"
-   ]
-  },
-  {
-   "id": "I708",
+   "id": "I733",
    "kind": "control",
    "name": "command claude.undoImport",
    "requirements": [
@@ -6389,7 +6615,7 @@
    ]
   },
   {
-   "id": "I709",
+   "id": "I734",
    "kind": "control",
    "name": "command claude.voice.deleteModel",
    "requirements": [
@@ -6398,7 +6624,7 @@
    ]
   },
   {
-   "id": "I710",
+   "id": "I735",
    "kind": "control",
    "name": "command claude.voice.toggle",
    "requirements": [
@@ -6407,7 +6633,7 @@
    ]
   },
   {
-   "id": "I711",
+   "id": "I736",
    "kind": "control",
    "name": "command claude.workers.handoff",
    "requirements": [
@@ -6416,7 +6642,7 @@
    ]
   },
   {
-   "id": "I712",
+   "id": "I737",
    "kind": "control",
    "name": "command claude.workers.message",
    "requirements": [
@@ -6425,7 +6651,7 @@
    ]
   },
   {
-   "id": "I713",
+   "id": "I738",
    "kind": "control",
    "name": "command claude.workers.restart",
    "requirements": [
@@ -6434,7 +6660,7 @@
    ]
   },
   {
-   "id": "I714",
+   "id": "I739",
    "kind": "control",
    "name": "command claude.workers.stop",
    "requirements": [
@@ -6443,7 +6669,7 @@
    ]
   },
   {
-   "id": "I715",
+   "id": "I740",
    "kind": "control",
    "name": "command klawly.agent.browseTerminalSessions",
    "requirements": [
@@ -6452,7 +6678,7 @@
    ]
   },
   {
-   "id": "I716",
+   "id": "I741",
    "kind": "control",
    "name": "command klawly.agent.importTerminalSession",
    "requirements": [
@@ -6461,7 +6687,7 @@
    ]
   },
   {
-   "id": "I717",
+   "id": "I742",
    "kind": "control",
    "name": "command klawly.agent.showTerminalWorkers",
    "requirements": [
@@ -6470,7 +6696,7 @@
    ]
   },
   {
-   "id": "I718",
+   "id": "I743",
    "kind": "control",
    "name": "command klawly.askAboutKlawly",
    "requirements": [
@@ -6479,7 +6705,7 @@
    ]
   },
   {
-   "id": "I719",
+   "id": "I744",
    "kind": "control",
    "name": "command klawly.background.start",
    "requirements": [
@@ -6488,7 +6714,7 @@
    ]
   },
   {
-   "id": "I720",
+   "id": "I745",
    "kind": "control",
    "name": "command klawly.chat.shareToPhone",
    "requirements": [
@@ -6497,7 +6723,7 @@
    ]
   },
   {
-   "id": "I721",
+   "id": "I746",
    "kind": "control",
    "name": "command klawly.chat.stopSharingToPhone",
    "requirements": [
@@ -6506,7 +6732,7 @@
    ]
   },
   {
-   "id": "I722",
+   "id": "I747",
    "kind": "control",
    "name": "command klawly.cloud.bringBack",
    "requirements": [
@@ -6515,7 +6741,7 @@
    ]
   },
   {
-   "id": "I723",
+   "id": "I748",
    "kind": "control",
    "name": "command klawly.cloud.send",
    "requirements": [
@@ -6524,7 +6750,7 @@
    ]
   },
   {
-   "id": "I724",
+   "id": "I749",
    "kind": "control",
    "name": "command klawly.cloud.start",
    "requirements": [
@@ -6533,7 +6759,7 @@
    ]
   },
   {
-   "id": "I725",
+   "id": "I750",
    "kind": "control",
    "name": "command klawly.github.signIn",
    "requirements": [
@@ -6543,7 +6769,7 @@
    ]
   },
   {
-   "id": "I726",
+   "id": "I751",
    "kind": "control",
    "name": "command klawly.github.signOut",
    "requirements": [
@@ -6553,7 +6779,7 @@
    ]
   },
   {
-   "id": "I727",
+   "id": "I752",
    "kind": "control",
    "name": "command klawly.inlineEdit.accept",
    "requirements": [
@@ -6562,7 +6788,7 @@
    ]
   },
   {
-   "id": "I728",
+   "id": "I753",
    "kind": "control",
    "name": "command klawly.inlineEdit.nextHunk",
    "requirements": [
@@ -6571,7 +6797,7 @@
    ]
   },
   {
-   "id": "I729",
+   "id": "I754",
    "kind": "control",
    "name": "command klawly.inlineEdit.previousHunk",
    "requirements": [
@@ -6580,7 +6806,7 @@
    ]
   },
   {
-   "id": "I730",
+   "id": "I755",
    "kind": "control",
    "name": "command klawly.inlineEdit.reject",
    "requirements": [
@@ -6589,7 +6815,7 @@
    ]
   },
   {
-   "id": "I731",
+   "id": "I756",
    "kind": "control",
    "name": "command klawly.inlineEdit.start",
    "requirements": [
@@ -6598,7 +6824,7 @@
    ]
   },
   {
-   "id": "I732",
+   "id": "I757",
    "kind": "control",
    "name": "command klawly.plan.build",
    "requirements": [
@@ -6607,7 +6833,7 @@
    ]
   },
   {
-   "id": "I733",
+   "id": "I758",
    "kind": "control",
    "name": "command klawly.plan.openFromChat",
    "requirements": [
@@ -6616,7 +6842,7 @@
    ]
   },
   {
-   "id": "I734",
+   "id": "I759",
    "kind": "control",
    "name": "command klawly.plan.saveToWorkspace",
    "requirements": [
@@ -6625,7 +6851,7 @@
    ]
   },
   {
-   "id": "I735",
+   "id": "I760",
    "kind": "control",
    "name": "command klawly.profile.open",
    "requirements": [
@@ -6635,7 +6861,7 @@
    ]
   },
   {
-   "id": "I736",
+   "id": "I761",
    "kind": "control",
    "name": "command klawly.project.new",
    "requirements": [
@@ -6644,7 +6870,7 @@
    ]
   },
   {
-   "id": "I737",
+   "id": "I762",
    "kind": "control",
    "name": "command klawly.project.open",
    "requirements": [
@@ -6653,16 +6879,7 @@
    ]
   },
   {
-   "id": "I738",
-   "kind": "control",
-   "name": "command klawly.review.acceptHunk",
-   "requirements": [
-    "R22",
-    "R15"
-   ]
-  },
-  {
-   "id": "I739",
+   "id": "I763",
    "kind": "control",
    "name": "command klawly.review.addComment",
    "requirements": [
@@ -6671,7 +6888,7 @@
    ]
   },
   {
-   "id": "I740",
+   "id": "I764",
    "kind": "control",
    "name": "command klawly.review.keepEditorFile",
    "requirements": [
@@ -6680,7 +6897,7 @@
    ]
   },
   {
-   "id": "I741",
+   "id": "I765",
    "kind": "control",
    "name": "command klawly.review.keepFile",
    "requirements": [
@@ -6689,7 +6906,7 @@
    ]
   },
   {
-   "id": "I742",
+   "id": "I766",
    "kind": "control",
    "name": "command klawly.review.keepHunkAtCursor",
    "requirements": [
@@ -6698,7 +6915,7 @@
    ]
   },
   {
-   "id": "I743",
+   "id": "I767",
    "kind": "control",
    "name": "command klawly.review.nextChange",
    "requirements": [
@@ -6707,7 +6924,7 @@
    ]
   },
   {
-   "id": "I744",
+   "id": "I768",
    "kind": "control",
    "name": "command klawly.review.openEditor",
    "requirements": [
@@ -6716,7 +6933,7 @@
    ]
   },
   {
-   "id": "I745",
+   "id": "I769",
    "kind": "control",
    "name": "command klawly.review.openFile",
    "requirements": [
@@ -6725,7 +6942,7 @@
    ]
   },
   {
-   "id": "I746",
+   "id": "I770",
    "kind": "control",
    "name": "command klawly.review.pendingMenu",
    "requirements": [
@@ -6734,7 +6951,7 @@
    ]
   },
   {
-   "id": "I747",
+   "id": "I771",
    "kind": "control",
    "name": "command klawly.review.previousChange",
    "requirements": [
@@ -6743,7 +6960,7 @@
    ]
   },
   {
-   "id": "I748",
+   "id": "I772",
    "kind": "control",
    "name": "command klawly.review.rejectHunk",
    "requirements": [
@@ -6752,7 +6969,7 @@
    ]
   },
   {
-   "id": "I749",
+   "id": "I773",
    "kind": "control",
    "name": "command klawly.review.toggleAutoKeep",
    "requirements": [
@@ -6761,7 +6978,7 @@
    ]
   },
   {
-   "id": "I750",
+   "id": "I774",
    "kind": "control",
    "name": "command klawly.review.undoFile",
    "requirements": [
@@ -6770,7 +6987,7 @@
    ]
   },
   {
-   "id": "I751",
+   "id": "I775",
    "kind": "control",
    "name": "command klawly.review.undoHunkAtCursor",
    "requirements": [
@@ -6779,7 +6996,7 @@
    ]
   },
   {
-   "id": "I752",
+   "id": "I776",
    "kind": "control",
    "name": "command klawly.runTestAgentSession",
    "requirements": [
@@ -6788,17 +7005,7 @@
    ]
   },
   {
-   "id": "I753",
-   "kind": "control",
-   "name": "command klawly.sendFeedback",
-   "requirements": [
-    "R60",
-    "R39",
-    "R15"
-   ]
-  },
-  {
-   "id": "I754",
+   "id": "I777",
    "kind": "control",
    "name": "command klawly.sync.deleteHistory",
    "requirements": [
@@ -6807,7 +7014,7 @@
    ]
   },
   {
-   "id": "I755",
+   "id": "I778",
    "kind": "control",
    "name": "command klawly.sync.previewHistory",
    "requirements": [
@@ -6816,7 +7023,7 @@
    ]
   },
   {
-   "id": "I756",
+   "id": "I779",
    "kind": "control",
    "name": "command klawly.sync.resume",
    "requirements": [
@@ -6825,7 +7032,7 @@
    ]
   },
   {
-   "id": "I757",
+   "id": "I780",
    "kind": "control",
    "name": "command klawly.sync.retry",
    "requirements": [
@@ -6834,7 +7041,7 @@
    ]
   },
   {
-   "id": "I758",
+   "id": "I781",
    "kind": "control",
    "name": "command klawly.sync.showDetails",
    "requirements": [
@@ -6843,7 +7050,7 @@
    ]
   },
   {
-   "id": "I759",
+   "id": "I782",
    "kind": "control",
    "name": "command klawly.sync.showMemory",
    "requirements": [
@@ -6852,16 +7059,7 @@
    ]
   },
   {
-   "id": "I760",
-   "kind": "control",
-   "name": "command klawly.sync.showStatus",
-   "requirements": [
-    "R40",
-    "R15"
-   ]
-  },
-  {
-   "id": "I761",
+   "id": "I783",
    "kind": "control",
    "name": "command klawly.sync.signIn",
    "requirements": [
@@ -6871,7 +7069,7 @@
    ]
   },
   {
-   "id": "I762",
+   "id": "I784",
    "kind": "control",
    "name": "command klawly.tab.acceptNextEdit",
    "requirements": [
@@ -6880,7 +7078,7 @@
    ]
   },
   {
-   "id": "I763",
+   "id": "I785",
    "kind": "control",
    "name": "command klawly.tab.dismissNextEdit",
    "requirements": [
@@ -6889,7 +7087,7 @@
    ]
   },
   {
-   "id": "I764",
+   "id": "I786",
    "kind": "control",
    "name": "command klawly.tab.pickModel",
    "requirements": [
@@ -6898,7 +7096,7 @@
    ]
   },
   {
-   "id": "I765",
+   "id": "I787",
    "kind": "control",
    "name": "command klawly.tab.resume",
    "requirements": [
@@ -6907,7 +7105,7 @@
    ]
   },
   {
-   "id": "I766",
+   "id": "I788",
    "kind": "control",
    "name": "command klawly.tab.showLatency",
    "requirements": [
@@ -6916,7 +7114,7 @@
    ]
   },
   {
-   "id": "I767",
+   "id": "I789",
    "kind": "control",
    "name": "command klawly.tab.snooze",
    "requirements": [
@@ -6925,7 +7123,7 @@
    ]
   },
   {
-   "id": "I768",
+   "id": "I790",
    "kind": "control",
    "name": "command klawly.terminalPrompt.start",
    "requirements": [
@@ -6934,7 +7132,52 @@
    ]
   },
   {
-   "id": "I769",
+   "id": "I791",
+   "kind": "control",
+   "name": "command voiceEventStream.copy",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I792",
+   "kind": "control",
+   "name": "command voiceEventStream.refresh",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I793",
+   "kind": "control",
+   "name": "command voiceTranscripts.archiveAll",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I794",
+   "kind": "control",
+   "name": "command voiceTranscripts.deleteAll",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I795",
+   "kind": "control",
+   "name": "command voiceTranscripts.refresh",
+   "requirements": [
+    "R18",
+    "R15"
+   ]
+  },
+  {
+   "id": "I796",
    "kind": "text",
    "name": "src/vs/platform/agentHost/common/claudeModelConfig.ts (2 localized strings)",
    "requirements": [
@@ -6942,7 +7185,7 @@
    ]
   },
   {
-   "id": "I770",
+   "id": "I797",
    "kind": "text",
    "name": "src/vs/platform/claude/common/claudeAutoApproach.ts (10 localized strings)",
    "requirements": [
@@ -6950,7 +7193,7 @@
    ]
   },
   {
-   "id": "I771",
+   "id": "I798",
    "kind": "text",
    "name": "src/vs/platform/claude/common/claudeAutoContextGuard.ts (2 localized strings)",
    "requirements": [
@@ -6958,7 +7201,7 @@
    ]
   },
   {
-   "id": "I772",
+   "id": "I799",
    "kind": "text",
    "name": "src/vs/platform/claude/common/claudeAutoCostGuard.ts (4 localized strings)",
    "requirements": [
@@ -6967,7 +7210,7 @@
    ]
   },
   {
-   "id": "I773",
+   "id": "I800",
    "kind": "text",
    "name": "src/vs/platform/claude/common/claudeAutoReviewRounds.ts (1 localized strings)",
    "requirements": [
@@ -6975,7 +7218,7 @@
    ]
   },
   {
-   "id": "I774",
+   "id": "I801",
    "kind": "text",
    "name": "src/vs/platform/claude/common/claudeAutoTaskLog.ts (27 localized strings)",
    "requirements": [
@@ -6983,7 +7226,7 @@
    ]
   },
   {
-   "id": "I775",
+   "id": "I802",
    "kind": "text",
    "name": "src/vs/platform/claude/common/claudeCloud.ts (9 localized strings)",
    "requirements": [
@@ -6991,7 +7234,7 @@
    ]
   },
   {
-   "id": "I776",
+   "id": "I803",
    "kind": "text",
    "name": "src/vs/platform/claude/common/claudeDelegateCostWatcher.ts (3 localized strings)",
    "requirements": [
@@ -7000,7 +7243,7 @@
    ]
   },
   {
-   "id": "I777",
+   "id": "I804",
    "kind": "text",
    "name": "src/vs/platform/claude/common/claudeExecutionTarget.ts (6 localized strings)",
    "requirements": [
@@ -7008,7 +7251,7 @@
    ]
   },
   {
-   "id": "I778",
+   "id": "I805",
    "kind": "text",
    "name": "src/vs/platform/claude/common/claudeGoalLoop.ts (3 localized strings)",
    "requirements": [
@@ -7016,7 +7259,7 @@
    ]
   },
   {
-   "id": "I779",
+   "id": "I806",
    "kind": "text",
    "name": "src/vs/platform/claude/common/claudeMachineSessions.ts (22 localized strings)",
    "requirements": [
@@ -7024,7 +7267,7 @@
    ]
   },
   {
-   "id": "I780",
+   "id": "I807",
    "kind": "text",
    "name": "src/vs/platform/claude/common/claudeRelease.ts (3 localized strings)",
    "requirements": [
@@ -7033,7 +7276,7 @@
    ]
   },
   {
-   "id": "I781",
+   "id": "I808",
    "kind": "text",
    "name": "src/vs/platform/claude/common/claudeReviewDepth.ts (9 localized strings)",
    "requirements": [
@@ -7041,7 +7284,7 @@
    ]
   },
   {
-   "id": "I782",
+   "id": "I809",
    "kind": "text",
    "name": "src/vs/platform/claude/common/claudeReviewLearning.ts (14 localized strings)",
    "requirements": [
@@ -7049,7 +7292,7 @@
    ]
   },
   {
-   "id": "I783",
+   "id": "I810",
    "kind": "text",
    "name": "src/vs/platform/claude/common/claudeSecurityConfiguration.ts (12 localized strings)",
    "requirements": [
@@ -7058,7 +7301,7 @@
    ]
   },
   {
-   "id": "I784",
+   "id": "I811",
    "kind": "text",
    "name": "src/vs/platform/claude/common/klawlySyncModel.ts (32 localized strings)",
    "requirements": [
@@ -7066,7 +7309,7 @@
    ]
   },
   {
-   "id": "I785",
+   "id": "I812",
    "kind": "text",
    "name": "src/vs/platform/claude/common/klawlySyncRuntime.ts (2 localized strings)",
    "requirements": [
@@ -7074,7 +7317,7 @@
    ]
   },
   {
-   "id": "I786",
+   "id": "I813",
    "kind": "text",
    "name": "src/vs/platform/claude/node/claudeCliQuery.ts (2 localized strings)",
    "requirements": [
@@ -7082,7 +7325,7 @@
    ]
   },
   {
-   "id": "I787",
+   "id": "I814",
    "kind": "text",
    "name": "src/vs/platform/claude/node/claudeExecutionTarget.ts (10 localized strings)",
    "requirements": [
@@ -7090,7 +7333,7 @@
    ]
   },
   {
-   "id": "I788",
+   "id": "I815",
    "kind": "text",
    "name": "src/vs/sessions/contrib/providers/agentHost/browser/agentHostClaudePermissionModePicker.ts (3 localized strings)",
    "requirements": [
@@ -7098,7 +7341,7 @@
    ]
   },
   {
-   "id": "I789",
+   "id": "I816",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts (33 localized strings)",
    "requirements": [
@@ -7106,7 +7349,7 @@
    ]
   },
   {
-   "id": "I790",
+   "id": "I817",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/agentsVoiceSessionsPicker.ts (2 localized strings)",
    "requirements": [
@@ -7114,7 +7357,7 @@
    ]
   },
   {
-   "id": "I791",
+   "id": "I818",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/agentsVoiceWidget.ts (25 localized strings)",
    "requirements": [
@@ -7122,7 +7365,7 @@
    ]
   },
   {
-   "id": "I792",
+   "id": "I819",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/agentsVoiceWidgetBinding.ts (3 localized strings)",
    "requirements": [
@@ -7130,7 +7373,7 @@
    ]
   },
   {
-   "id": "I793",
+   "id": "I820",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/components/confirmationComponent.ts (3 localized strings)",
    "requirements": [
@@ -7138,7 +7381,7 @@
    ]
   },
   {
-   "id": "I794",
+   "id": "I821",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/components/feedbackDialog.ts (8 localized strings)",
    "requirements": [
@@ -7146,7 +7389,7 @@
    ]
   },
   {
-   "id": "I795",
+   "id": "I822",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/components/headerComponent.ts (16 localized strings)",
    "requirements": [
@@ -7154,7 +7397,7 @@
    ]
   },
   {
-   "id": "I796",
+   "id": "I823",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/components/onboardingComponent.ts (12 localized strings)",
    "requirements": [
@@ -7162,7 +7405,7 @@
    ]
   },
   {
-   "id": "I797",
+   "id": "I824",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/components/sessionListComponent.ts (9 localized strings)",
    "requirements": [
@@ -7170,7 +7413,7 @@
    ]
   },
   {
-   "id": "I798",
+   "id": "I825",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/components/statusRowsComponent.ts (5 localized strings)",
    "requirements": [
@@ -7178,7 +7421,7 @@
    ]
   },
   {
-   "id": "I799",
+   "id": "I826",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/components/voiceBarComponent.ts (3 localized strings)",
    "requirements": [
@@ -7186,7 +7429,7 @@
    ]
   },
   {
-   "id": "I800",
+   "id": "I827",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/transcriptsView/voiceEventStream.contribution.ts (2 localized strings)",
    "requirements": [
@@ -7194,7 +7437,7 @@
    ]
   },
   {
-   "id": "I801",
+   "id": "I828",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/transcriptsView/voiceEventStreamView.ts (1 localized strings)",
    "requirements": [
@@ -7202,7 +7445,7 @@
    ]
   },
   {
-   "id": "I802",
+   "id": "I829",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/transcriptsView/voiceTranscripts.contribution.ts (5 localized strings)",
    "requirements": [
@@ -7210,7 +7453,7 @@
    ]
   },
   {
-   "id": "I803",
+   "id": "I830",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/transcriptsView/voiceTranscriptsView.ts (7 localized strings)",
    "requirements": [
@@ -7218,7 +7461,7 @@
    ]
   },
   {
-   "id": "I804",
+   "id": "I831",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/browser/voiceModeOnboarding.ts (28 localized strings)",
    "requirements": [
@@ -7226,7 +7469,7 @@
    ]
   },
   {
-   "id": "I805",
+   "id": "I832",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/common/agentsVoiceColors.ts (2 localized strings)",
    "requirements": [
@@ -7234,7 +7477,7 @@
    ]
   },
   {
-   "id": "I806",
+   "id": "I833",
    "kind": "text",
    "name": "src/vs/workbench/contrib/agentsVoice/common/voiceTranscriptStore.ts (1 localized strings)",
    "requirements": [
@@ -7242,7 +7485,7 @@
    ]
   },
   {
-   "id": "I807",
+   "id": "I834",
    "kind": "text",
    "name": "src/vs/workbench/contrib/chat/browser/claudePluginRecommendations.ts (3 localized strings)",
    "requirements": [
@@ -7250,7 +7493,7 @@
    ]
   },
   {
-   "id": "I808",
+   "id": "I835",
    "kind": "text",
    "name": "src/vs/workbench/contrib/chat/browser/widget/chatContentParts/chatDisabledClaudeHooksContentPart.ts (3 localized strings)",
    "requirements": [
@@ -7258,7 +7501,7 @@
    ]
   },
   {
-   "id": "I809",
+   "id": "I836",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeAgentEditorActions.ts (3 localized strings)",
    "requirements": [
@@ -7266,7 +7509,7 @@
    ]
   },
   {
-   "id": "I810",
+   "id": "I837",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeAgentEditorInput.ts (17 localized strings)",
    "requirements": [
@@ -7274,7 +7517,7 @@
    ]
   },
   {
-   "id": "I811",
+   "id": "I838",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeAgentsColumn.ts (45 localized strings)",
    "requirements": [
@@ -7282,7 +7525,7 @@
    ]
   },
   {
-   "id": "I812",
+   "id": "I839",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeChatOutline.ts (2 localized strings)",
    "requirements": [
@@ -7290,7 +7533,7 @@
    ]
   },
   {
-   "id": "I813",
+   "id": "I840",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeChatShare.ts (32 localized strings)",
    "requirements": [
@@ -7298,7 +7541,7 @@
    ]
   },
   {
-   "id": "I814",
+   "id": "I841",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeChatWidget.ts (84 localized strings)",
    "requirements": [
@@ -7306,7 +7549,7 @@
    ]
   },
   {
-   "id": "I815",
+   "id": "I842",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeCheckInvestigation.ts (14 localized strings)",
    "requirements": [
@@ -7314,7 +7557,7 @@
    ]
   },
   {
-   "id": "I816",
+   "id": "I843",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeComposer.ts (98 localized strings)",
    "requirements": [
@@ -7322,7 +7565,7 @@
    ]
   },
   {
-   "id": "I817",
+   "id": "I844",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeComposerTodos.ts (5 localized strings)",
    "requirements": [
@@ -7330,7 +7573,7 @@
    ]
   },
   {
-   "id": "I818",
+   "id": "I845",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeComposerVoice.ts (8 localized strings)",
    "requirements": [
@@ -7338,7 +7581,7 @@
    ]
   },
   {
-   "id": "I819",
+   "id": "I846",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeContextPicker.ts (53 localized strings)",
    "requirements": [
@@ -7346,7 +7589,7 @@
    ]
   },
   {
-   "id": "I820",
+   "id": "I847",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeContextRing.ts (4 localized strings)",
    "requirements": [
@@ -7354,7 +7597,7 @@
    ]
   },
   {
-   "id": "I821",
+   "id": "I848",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeDelegateCard.ts (27 localized strings)",
    "requirements": [
@@ -7362,7 +7605,7 @@
    ]
   },
   {
-   "id": "I822",
+   "id": "I849",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeDepartmentCardView.ts (6 localized strings)",
    "requirements": [
@@ -7370,7 +7613,7 @@
    ]
   },
   {
-   "id": "I823",
+   "id": "I850",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeDiagramBlocks.ts (14 localized strings)",
    "requirements": [
@@ -7378,7 +7621,7 @@
    ]
   },
   {
-   "id": "I824",
+   "id": "I851",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeElicitationCard.ts (41 localized strings)",
    "requirements": [
@@ -7386,7 +7629,7 @@
    ]
   },
   {
-   "id": "I825",
+   "id": "I852",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeEmptyState.ts (4 localized strings)",
    "requirements": [
@@ -7394,7 +7637,7 @@
    ]
   },
   {
-   "id": "I826",
+   "id": "I853",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeGitHubCard.ts (19 localized strings)",
    "requirements": [
@@ -7402,7 +7645,7 @@
    ]
   },
   {
-   "id": "I827",
+   "id": "I854",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeGoalLoopService.ts (8 localized strings)",
    "requirements": [
@@ -7410,7 +7653,7 @@
    ]
   },
   {
-   "id": "I828",
+   "id": "I855",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeGoalLoopStrip.ts (33 localized strings)",
    "requirements": [
@@ -7418,7 +7661,7 @@
    ]
   },
   {
-   "id": "I829",
+   "id": "I856",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeHandoffCard.ts (6 localized strings)",
    "requirements": [
@@ -7426,7 +7669,7 @@
    ]
   },
   {
-   "id": "I830",
+   "id": "I857",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeMcpAppView.ts (6 localized strings)",
    "requirements": [
@@ -7434,7 +7677,7 @@
    ]
   },
   {
-   "id": "I831",
+   "id": "I858",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeModeMenu.ts (8 localized strings)",
    "requirements": [
@@ -7442,7 +7685,7 @@
    ]
   },
   {
-   "id": "I832",
+   "id": "I859",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeModelMenu.ts (21 localized strings)",
    "requirements": [
@@ -7450,7 +7693,7 @@
    ]
   },
   {
-   "id": "I833",
+   "id": "I860",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeModelSwitchNotice.ts (7 localized strings)",
    "requirements": [
@@ -7458,7 +7701,7 @@
    ]
   },
   {
-   "id": "I834",
+   "id": "I861",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeModes.ts (13 localized strings)",
    "requirements": [
@@ -7466,7 +7709,7 @@
    ]
   },
   {
-   "id": "I835",
+   "id": "I862",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeMultitaskCards.ts (19 localized strings)",
    "requirements": [
@@ -7474,7 +7717,7 @@
    ]
   },
   {
-   "id": "I836",
+   "id": "I863",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeNoFolderStrip.ts (3 localized strings)",
    "requirements": [
@@ -7482,7 +7725,7 @@
    ]
   },
   {
-   "id": "I837",
+   "id": "I864",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudePermissionCard.ts (32 localized strings)",
    "requirements": [
@@ -7490,7 +7733,7 @@
    ]
   },
   {
-   "id": "I838",
+   "id": "I865",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudePluginRestartNotice.ts (4 localized strings)",
    "requirements": [
@@ -7498,7 +7741,7 @@
    ]
   },
   {
-   "id": "I839",
+   "id": "I866",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeQuestionCard.ts (25 localized strings)",
    "requirements": [
@@ -7506,7 +7749,7 @@
    ]
   },
   {
-   "id": "I840",
+   "id": "I867",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeReviewerSuggestions.ts (5 localized strings)",
    "requirements": [
@@ -7514,7 +7757,7 @@
    ]
   },
   {
-   "id": "I841",
+   "id": "I868",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeRunInPicker.ts (19 localized strings)",
    "requirements": [
@@ -7522,7 +7765,7 @@
    ]
   },
   {
-   "id": "I842",
+   "id": "I869",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeSessionActions.ts (17 localized strings)",
    "requirements": [
@@ -7530,7 +7773,7 @@
    ]
   },
   {
-   "id": "I843",
+   "id": "I870",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeSessionHistoryPopover.ts (15 localized strings)",
    "requirements": [
@@ -7538,7 +7781,7 @@
    ]
   },
   {
-   "id": "I844",
+   "id": "I871",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeSessionSwitches.ts (19 localized strings)",
    "requirements": [
@@ -7546,7 +7789,7 @@
    ]
   },
   {
-   "id": "I845",
+   "id": "I872",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeSessionTabs.ts (7 localized strings)",
    "requirements": [
@@ -7554,7 +7797,7 @@
    ]
   },
   {
-   "id": "I846",
+   "id": "I873",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeShareToPhone.ts (19 localized strings)",
    "requirements": [
@@ -7562,7 +7805,7 @@
    ]
   },
   {
-   "id": "I847",
+   "id": "I874",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeSideQuestion.ts (12 localized strings)",
    "requirements": [
@@ -7570,7 +7813,7 @@
    ]
   },
   {
-   "id": "I848",
+   "id": "I875",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeStatusLine.ts (3 localized strings)",
    "requirements": [
@@ -7578,7 +7821,7 @@
    ]
   },
   {
-   "id": "I849",
+   "id": "I876",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeStoppedChanges.ts (6 localized strings)",
    "requirements": [
@@ -7586,7 +7829,7 @@
    ]
   },
   {
-   "id": "I850",
+   "id": "I877",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeTendPullRequest.ts (25 localized strings)",
    "requirements": [
@@ -7594,7 +7837,7 @@
    ]
   },
   {
-   "id": "I851",
+   "id": "I878",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeTimelineRenderer.ts (84 localized strings)",
    "requirements": [
@@ -7602,15 +7845,15 @@
    ]
   },
   {
-   "id": "I852",
+   "id": "I879",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeTimelineSelection.ts (2 localized strings)",
    "requirements": [
-    "R19"
+    "R16"
    ]
   },
   {
-   "id": "I853",
+   "id": "I880",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeToolCardView.ts (52 localized strings)",
    "requirements": [
@@ -7618,7 +7861,7 @@
    ]
   },
   {
-   "id": "I854",
+   "id": "I881",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeUsageIndicator.ts (6 localized strings)",
    "requirements": [
@@ -7626,7 +7869,7 @@
    ]
   },
   {
-   "id": "I855",
+   "id": "I882",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeViewPane.ts (3 localized strings)",
    "requirements": [
@@ -7634,7 +7877,7 @@
    ]
   },
   {
-   "id": "I856",
+   "id": "I883",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeVoiceActions.ts (8 localized strings)",
    "requirements": [
@@ -7642,7 +7885,7 @@
    ]
   },
   {
-   "id": "I857",
+   "id": "I884",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/chat/claudeVoiceInputService.ts (4 localized strings)",
    "requirements": [
@@ -7650,7 +7893,7 @@
    ]
   },
   {
-   "id": "I858",
+   "id": "I885",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeAccountCommands.ts (7 localized strings)",
    "requirements": [
@@ -7659,7 +7902,7 @@
    ]
   },
   {
-   "id": "I859",
+   "id": "I886",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeActionService.ts (10 localized strings)",
    "requirements": [
@@ -7667,7 +7910,7 @@
    ]
   },
   {
-   "id": "I860",
+   "id": "I887",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeActions.ts (4 localized strings)",
    "requirements": [
@@ -7675,7 +7918,7 @@
    ]
   },
   {
-   "id": "I861",
+   "id": "I888",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeAttention.ts (17 localized strings)",
    "requirements": [
@@ -7683,7 +7926,7 @@
    ]
   },
   {
-   "id": "I862",
+   "id": "I889",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeAttributionContribution.ts (12 localized strings)",
    "requirements": [
@@ -7691,7 +7934,7 @@
    ]
   },
   {
-   "id": "I863",
+   "id": "I890",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeAutocompleteContribution.ts (4 localized strings)",
    "requirements": [
@@ -7699,7 +7942,7 @@
    ]
   },
   {
-   "id": "I864",
+   "id": "I891",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeCanvas.contribution.ts (3 localized strings)",
    "requirements": [
@@ -7707,7 +7950,7 @@
    ]
   },
   {
-   "id": "I865",
+   "id": "I892",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeCanvasEditor.ts (17 localized strings)",
    "requirements": [
@@ -7715,7 +7958,7 @@
    ]
   },
   {
-   "id": "I866",
+   "id": "I893",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeColors.ts (6 localized strings)",
    "requirements": [
@@ -7723,7 +7966,7 @@
    ]
   },
   {
-   "id": "I867",
+   "id": "I894",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeComingFromTerminal.ts (3 localized strings)",
    "requirements": [
@@ -7731,7 +7974,7 @@
    ]
   },
   {
-   "id": "I868",
+   "id": "I895",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeCommandTerminal.ts (1 localized strings)",
    "requirements": [
@@ -7739,7 +7982,7 @@
    ]
   },
   {
-   "id": "I869",
+   "id": "I896",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeCommands.ts (38 localized strings)",
    "requirements": [
@@ -7747,7 +7990,7 @@
    ]
   },
   {
-   "id": "I870",
+   "id": "I897",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeCommitReview.ts (7 localized strings)",
    "requirements": [
@@ -7755,7 +7998,7 @@
    ]
   },
   {
-   "id": "I871",
+   "id": "I898",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeCommitReviewState.ts (2 localized strings)",
    "requirements": [
@@ -7763,7 +8006,7 @@
    ]
   },
   {
-   "id": "I872",
+   "id": "I899",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeCommitReviewStatus.ts (26 localized strings)",
    "requirements": [
@@ -7771,7 +8014,7 @@
    ]
   },
   {
-   "id": "I873",
+   "id": "I900",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeCommitReviewThreads.ts (4 localized strings)",
    "requirements": [
@@ -7779,7 +8022,7 @@
    ]
   },
   {
-   "id": "I874",
+   "id": "I901",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeContextActions.ts (3 localized strings)",
    "requirements": [
@@ -7787,7 +8030,7 @@
    ]
   },
   {
-   "id": "I875",
+   "id": "I902",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeDebugCleanup.ts (2 localized strings)",
    "requirements": [
@@ -7795,7 +8038,7 @@
    ]
   },
   {
-   "id": "I876",
+   "id": "I903",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeDiagnosticsActions.ts (4 localized strings)",
    "requirements": [
@@ -7803,7 +8046,7 @@
    ]
   },
   {
-   "id": "I877",
+   "id": "I904",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeFileTouchDecorations.ts (6 localized strings)",
    "requirements": [
@@ -7811,7 +8054,7 @@
    ]
   },
   {
-   "id": "I878",
+   "id": "I905",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeFollowAgentEdits.ts (6 localized strings)",
    "requirements": [
@@ -7819,7 +8062,7 @@
    ]
   },
   {
-   "id": "I879",
+   "id": "I906",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeGitActions.ts (48 localized strings)",
    "requirements": [
@@ -7827,7 +8070,7 @@
    ]
   },
   {
-   "id": "I880",
+   "id": "I907",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeGuide.ts (6 localized strings)",
    "requirements": [
@@ -7835,7 +8078,7 @@
    ]
   },
   {
-   "id": "I881",
+   "id": "I908",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeImport.ts (61 localized strings)",
    "requirements": [
@@ -7843,7 +8086,7 @@
    ]
   },
   {
-   "id": "I882",
+   "id": "I909",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeLiveDiffView.ts (3 localized strings)",
    "requirements": [
@@ -7851,7 +8094,7 @@
    ]
   },
   {
-   "id": "I883",
+   "id": "I910",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeMakerService.ts (1 localized strings)",
    "requirements": [
@@ -7859,7 +8102,7 @@
    ]
   },
   {
-   "id": "I884",
+   "id": "I911",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeMenus.ts (7 localized strings)",
    "requirements": [
@@ -7867,7 +8110,7 @@
    ]
   },
   {
-   "id": "I885",
+   "id": "I912",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeMergeConflictActions.ts (1 localized strings)",
    "requirements": [
@@ -7875,7 +8118,7 @@
    ]
   },
   {
-   "id": "I886",
+   "id": "I913",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudePolicyDiagnostics.ts (24 localized strings)",
    "requirements": [
@@ -7883,7 +8126,7 @@
    ]
   },
   {
-   "id": "I887",
+   "id": "I914",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudePreview.contribution.ts (1 localized strings)",
    "requirements": [
@@ -7891,7 +8134,7 @@
    ]
   },
   {
-   "id": "I888",
+   "id": "I915",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudePreviewActions.ts (1 localized strings)",
    "requirements": [
@@ -7899,7 +8142,7 @@
    ]
   },
   {
-   "id": "I889",
+   "id": "I916",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudePreviewEditor.ts (25 localized strings)",
    "requirements": [
@@ -7907,7 +8150,7 @@
    ]
   },
   {
-   "id": "I890",
+   "id": "I917",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudePreviewFreeze.ts (18 localized strings)",
    "requirements": [
@@ -7915,7 +8158,7 @@
    ]
   },
   {
-   "id": "I891",
+   "id": "I918",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeProjectSwitcher.ts (3 localized strings)",
    "requirements": [
@@ -7923,7 +8166,7 @@
    ]
   },
   {
-   "id": "I892",
+   "id": "I919",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeProjects.ts (11 localized strings)",
    "requirements": [
@@ -7931,7 +8174,7 @@
    ]
   },
   {
-   "id": "I893",
+   "id": "I920",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeReadRulesDecorations.ts (7 localized strings)",
    "requirements": [
@@ -7939,7 +8182,7 @@
    ]
   },
   {
-   "id": "I894",
+   "id": "I921",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeReviewConfigCommand.ts (2 localized strings)",
    "requirements": [
@@ -7947,7 +8190,7 @@
    ]
   },
   {
-   "id": "I895",
+   "id": "I922",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeRunTargetNotices.ts (6 localized strings)",
    "requirements": [
@@ -7955,7 +8198,7 @@
    ]
   },
   {
-   "id": "I896",
+   "id": "I923",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeSaveBeforeCommands.ts (4 localized strings)",
    "requirements": [
@@ -7963,7 +8206,7 @@
    ]
   },
   {
-   "id": "I897",
+   "id": "I924",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeScmReviewSection.ts (5 localized strings)",
    "requirements": [
@@ -7971,7 +8214,7 @@
    ]
   },
   {
-   "id": "I898",
+   "id": "I925",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeSecurityFindingsView.ts (14 localized strings)",
    "requirements": [
@@ -7979,7 +8222,7 @@
    ]
   },
   {
-   "id": "I899",
+   "id": "I926",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeSetup.ts (20 localized strings)",
    "requirements": [
@@ -7987,7 +8230,7 @@
    ]
   },
   {
-   "id": "I900",
+   "id": "I927",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeSetupCard.ts (26 localized strings)",
    "requirements": [
@@ -7995,7 +8238,7 @@
    ]
   },
   {
-   "id": "I901",
+   "id": "I928",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeSplit.contribution.ts (1 localized strings)",
    "requirements": [
@@ -8003,7 +8246,7 @@
    ]
   },
   {
-   "id": "I902",
+   "id": "I929",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeSplitEditor.ts (23 localized strings)",
    "requirements": [
@@ -8011,7 +8254,7 @@
    ]
   },
   {
-   "id": "I903",
+   "id": "I930",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeStatus.ts (8 localized strings)",
    "requirements": [
@@ -8019,7 +8262,7 @@
    ]
   },
   {
-   "id": "I904",
+   "id": "I931",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeTabStatus.ts (13 localized strings)",
    "requirements": [
@@ -8027,7 +8270,7 @@
    ]
   },
   {
-   "id": "I905",
+   "id": "I932",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeTerminalBrowserCommand.ts (3 localized strings)",
    "requirements": [
@@ -8035,7 +8278,7 @@
    ]
   },
   {
-   "id": "I906",
+   "id": "I933",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeTerminalPluginCommands.ts (9 localized strings)",
    "requirements": [
@@ -8043,7 +8286,7 @@
    ]
   },
   {
-   "id": "I907",
+   "id": "I934",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeTerminalRuns.ts (2 localized strings)",
    "requirements": [
@@ -8051,7 +8294,7 @@
    ]
   },
   {
-   "id": "I908",
+   "id": "I935",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeTerminalSessionsCommand.ts (2 localized strings)",
    "requirements": [
@@ -8059,7 +8302,7 @@
    ]
   },
   {
-   "id": "I909",
+   "id": "I936",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/claudeTerminalWorkersCommand.ts (5 localized strings)",
    "requirements": [
@@ -8067,7 +8310,7 @@
    ]
   },
   {
-   "id": "I910",
+   "id": "I937",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/feedback/claudeFeedbackForm.ts (38 localized strings)",
    "requirements": [
@@ -8076,7 +8319,7 @@
    ]
   },
   {
-   "id": "I911",
+   "id": "I938",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/home/claudeHome.ts (16 localized strings)",
    "requirements": [
@@ -8084,7 +8327,7 @@
    ]
   },
   {
-   "id": "I912",
+   "id": "I939",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/inline/claudeInlineAsk.ts (4 localized strings)",
    "requirements": [
@@ -8092,7 +8335,7 @@
    ]
   },
   {
-   "id": "I913",
+   "id": "I940",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/inline/claudeInlineController.ts (23 localized strings)",
    "requirements": [
@@ -8100,7 +8343,7 @@
    ]
   },
   {
-   "id": "I914",
+   "id": "I941",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/inline/claudeInlineDiff.ts (6 localized strings)",
    "requirements": [
@@ -8108,7 +8351,7 @@
    ]
   },
   {
-   "id": "I915",
+   "id": "I942",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/inline/claudeSelectionToolbar.ts (4 localized strings)",
    "requirements": [
@@ -8116,7 +8359,7 @@
    ]
   },
   {
-   "id": "I916",
+   "id": "I943",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/klawlyProfile.ts (3 localized strings)",
    "requirements": [
@@ -8125,7 +8368,7 @@
    ]
   },
   {
-   "id": "I917",
+   "id": "I944",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/plan/claudeBuildButton.ts (10 localized strings)",
    "requirements": [
@@ -8133,7 +8376,7 @@
    ]
   },
   {
-   "id": "I918",
+   "id": "I945",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/plan/claudePlan.contribution.ts (10 localized strings)",
    "requirements": [
@@ -8141,7 +8384,7 @@
    ]
   },
   {
-   "id": "I919",
+   "id": "I946",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/plan/claudePlanEditor.ts (33 localized strings)",
    "requirements": [
@@ -8149,7 +8392,7 @@
    ]
   },
   {
-   "id": "I920",
+   "id": "I947",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/plan/claudePlanParallel.ts (1 localized strings)",
    "requirements": [
@@ -8157,7 +8400,7 @@
    ]
   },
   {
-   "id": "I921",
+   "id": "I948",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/review/claudeChangeNavigator.ts (12 localized strings)",
    "requirements": [
@@ -8165,7 +8408,7 @@
    ]
   },
   {
-   "id": "I922",
+   "id": "I949",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/review/claudeChangesCard.ts (38 localized strings)",
    "requirements": [
@@ -8173,7 +8416,7 @@
    ]
   },
   {
-   "id": "I923",
+   "id": "I950",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/review/claudeHunkWidget.ts (3 localized strings)",
    "requirements": [
@@ -8181,7 +8424,7 @@
    ]
   },
   {
-   "id": "I924",
+   "id": "I951",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/review/claudeKeepAll.ts (8 localized strings)",
    "requirements": [
@@ -8189,7 +8432,7 @@
    ]
   },
   {
-   "id": "I925",
+   "id": "I952",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/review/claudeNotebookCellBar.ts (12 localized strings)",
    "requirements": [
@@ -8197,7 +8440,7 @@
    ]
   },
   {
-   "id": "I926",
+   "id": "I953",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewBotService.ts (13 localized strings)",
    "requirements": [
@@ -8205,7 +8448,7 @@
    ]
   },
   {
-   "id": "I927",
+   "id": "I954",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewEditor.ts (89 localized strings)",
    "requirements": [
@@ -8213,7 +8456,7 @@
    ]
   },
   {
-   "id": "I928",
+   "id": "I955",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewEditorActions.ts (2 localized strings)",
    "requirements": [
@@ -8221,7 +8464,7 @@
    ]
   },
   {
-   "id": "I929",
+   "id": "I956",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewEvidence.ts (10 localized strings)",
    "requirements": [
@@ -8229,7 +8472,7 @@
    ]
   },
   {
-   "id": "I930",
+   "id": "I957",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewFeedback.ts (9 localized strings)",
    "requirements": [
@@ -8237,7 +8480,7 @@
    ]
   },
   {
-   "id": "I931",
+   "id": "I958",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewFindings.ts (52 localized strings)",
    "requirements": [
@@ -8245,7 +8488,7 @@
    ]
   },
   {
-   "id": "I932",
+   "id": "I959",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewPane.ts (4 localized strings)",
    "requirements": [
@@ -8253,7 +8496,7 @@
    ]
   },
   {
-   "id": "I933",
+   "id": "I960",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewSummary.ts (34 localized strings)",
    "requirements": [
@@ -8261,7 +8504,7 @@
    ]
   },
   {
-   "id": "I934",
+   "id": "I961",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/settings/claudeCodeImporter.ts (8 localized strings)",
    "requirements": [
@@ -8269,7 +8512,7 @@
    ]
   },
   {
-   "id": "I935",
+   "id": "I962",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/settings/claudeCustomizeDiscover.ts (77 localized strings)",
    "requirements": [
@@ -8277,7 +8520,7 @@
    ]
   },
   {
-   "id": "I936",
+   "id": "I963",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/settings/claudeCustomizeFiles.ts (2 localized strings)",
    "requirements": [
@@ -8285,7 +8528,7 @@
    ]
   },
   {
-   "id": "I937",
+   "id": "I964",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/settings/claudeSettingsEditor.ts (301 localized strings)",
    "requirements": [
@@ -8293,7 +8536,7 @@
    ]
   },
   {
-   "id": "I938",
+   "id": "I965",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/settings/claudeSettingsEditorActions.ts (6 localized strings)",
    "requirements": [
@@ -8301,7 +8544,7 @@
    ]
   },
   {
-   "id": "I939",
+   "id": "I966",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/settings/claudeSettingsEditorInput.ts (1 localized strings)",
    "requirements": [
@@ -8309,7 +8552,7 @@
    ]
   },
   {
-   "id": "I940",
+   "id": "I967",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/terminal/claudeTerminalPrompt.ts (9 localized strings)",
    "requirements": [
@@ -8317,7 +8560,7 @@
    ]
   },
   {
-   "id": "I941",
+   "id": "I968",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/terminal/claudeTerminalSelectionBar.ts (3 localized strings)",
    "requirements": [
@@ -8325,7 +8568,7 @@
    ]
   },
   {
-   "id": "I942",
+   "id": "I969",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/browser/titlebar/claudeTitleBar.ts (4 localized strings)",
    "requirements": [
@@ -8333,7 +8576,7 @@
    ]
   },
   {
-   "id": "I943",
+   "id": "I970",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeAccountActions.ts (31 localized strings)",
    "requirements": [
@@ -8342,7 +8585,7 @@
    ]
   },
   {
-   "id": "I944",
+   "id": "I971",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeAccountContinue.ts (12 localized strings)",
    "requirements": [
@@ -8351,7 +8594,7 @@
    ]
   },
   {
-   "id": "I945",
+   "id": "I972",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeAgentsList.ts (24 localized strings)",
    "requirements": [
@@ -8359,7 +8602,7 @@
    ]
   },
   {
-   "id": "I946",
+   "id": "I973",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeAnnouncer.ts (8 localized strings)",
    "requirements": [
@@ -8367,7 +8610,7 @@
    ]
   },
   {
-   "id": "I947",
+   "id": "I974",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeAutoStatus.ts (24 localized strings)",
    "requirements": [
@@ -8375,7 +8618,7 @@
    ]
   },
   {
-   "id": "I948",
+   "id": "I975",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeAutoSwitch.ts (2 localized strings)",
    "requirements": [
@@ -8383,7 +8626,7 @@
    ]
   },
   {
-   "id": "I949",
+   "id": "I976",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeAutomationDraft.ts (43 localized strings)",
    "requirements": [
@@ -8391,7 +8634,7 @@
    ]
   },
   {
-   "id": "I950",
+   "id": "I977",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeAutomationTemplates.ts (7 localized strings)",
    "requirements": [
@@ -8399,7 +8642,7 @@
    ]
   },
   {
-   "id": "I951",
+   "id": "I978",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeChatOutline.ts (4 localized strings)",
    "requirements": [
@@ -8407,7 +8650,7 @@
    ]
   },
   {
-   "id": "I952",
+   "id": "I979",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeCommandMirror.ts (13 localized strings)",
    "requirements": [
@@ -8415,7 +8658,7 @@
    ]
   },
   {
-   "id": "I953",
+   "id": "I980",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeContextKeys.ts (9 localized strings)",
    "requirements": [
@@ -8423,7 +8666,7 @@
    ]
   },
   {
-   "id": "I954",
+   "id": "I981",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeCustomizeCreate.ts (18 localized strings)",
    "requirements": [
@@ -8431,7 +8674,7 @@
    ]
   },
   {
-   "id": "I955",
+   "id": "I982",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeFeedback.ts (6 localized strings)",
    "requirements": [
@@ -8440,7 +8683,7 @@
    ]
   },
   {
-   "id": "I956",
+   "id": "I983",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeGitHubCards.ts (18 localized strings)",
    "requirements": [
@@ -8448,7 +8691,7 @@
    ]
   },
   {
-   "id": "I957",
+   "id": "I984",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeImageAttachments.ts (1 localized strings)",
    "requirements": [
@@ -8456,7 +8699,7 @@
    ]
   },
   {
-   "id": "I958",
+   "id": "I985",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeImport.ts (73 localized strings)",
    "requirements": [
@@ -8464,7 +8707,7 @@
    ]
   },
   {
-   "id": "I959",
+   "id": "I986",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeKeepAll.ts (17 localized strings)",
    "requirements": [
@@ -8472,7 +8715,7 @@
    ]
   },
   {
-   "id": "I960",
+   "id": "I987",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeLimitBanner.ts (27 localized strings)",
    "requirements": [
@@ -8480,7 +8723,7 @@
    ]
   },
   {
-   "id": "I961",
+   "id": "I988",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeMcpAppBridge.ts (4 localized strings)",
    "requirements": [
@@ -8488,7 +8731,7 @@
    ]
   },
   {
-   "id": "I962",
+   "id": "I989",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeModelControls.ts (36 localized strings)",
    "requirements": [
@@ -8496,7 +8739,7 @@
    ]
   },
   {
-   "id": "I963",
+   "id": "I990",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudePastePill.ts (2 localized strings)",
    "requirements": [
@@ -8504,7 +8747,7 @@
    ]
   },
   {
-   "id": "I964",
+   "id": "I991",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudePermissionLevels.ts (6 localized strings)",
    "requirements": [
@@ -8512,7 +8755,7 @@
    ]
   },
   {
-   "id": "I965",
+   "id": "I992",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudePreview.ts (8 localized strings)",
    "requirements": [
@@ -8520,7 +8763,7 @@
    ]
   },
   {
-   "id": "I966",
+   "id": "I993",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudePreviewDesign.ts (1 localized strings)",
    "requirements": [
@@ -8528,7 +8771,7 @@
    ]
   },
   {
-   "id": "I967",
+   "id": "I994",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudePrivacy.ts (11 localized strings)",
    "requirements": [
@@ -8536,7 +8779,7 @@
    ]
   },
   {
-   "id": "I968",
+   "id": "I995",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeReviewerSuggestions.ts (10 localized strings)",
    "requirements": [
@@ -8544,7 +8787,7 @@
    ]
   },
   {
-   "id": "I969",
+   "id": "I996",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeRuntimeStatus.ts (48 localized strings)",
    "requirements": [
@@ -8552,7 +8795,7 @@
    ]
   },
   {
-   "id": "I970",
+   "id": "I997",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeSecretGuard.ts (12 localized strings)",
    "requirements": [
@@ -8560,7 +8803,7 @@
    ]
   },
   {
-   "id": "I971",
+   "id": "I998",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeSettingsPages.ts (316 localized strings)",
    "requirements": [
@@ -8568,7 +8811,7 @@
    ]
   },
   {
-   "id": "I972",
+   "id": "I999",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeSlashMenu.ts (9 localized strings)",
    "requirements": [
@@ -8576,7 +8819,7 @@
    ]
   },
   {
-   "id": "I973",
+   "id": "I1000",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeTabProvider.ts (1 localized strings)",
    "requirements": [
@@ -8584,7 +8827,7 @@
    ]
   },
   {
-   "id": "I974",
+   "id": "I1001",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeTerminalAttachment.ts (2 localized strings)",
    "requirements": [
@@ -8592,7 +8835,7 @@
    ]
   },
   {
-   "id": "I975",
+   "id": "I1002",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeTimelineModel.ts (18 localized strings)",
    "requirements": [
@@ -8600,7 +8843,7 @@
    ]
   },
   {
-   "id": "I976",
+   "id": "I1003",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeUsageRow.ts (7 localized strings)",
    "requirements": [
@@ -8608,7 +8851,7 @@
    ]
   },
   {
-   "id": "I977",
+   "id": "I1004",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeVersionUpdates.ts (18 localized strings)",
    "requirements": [
@@ -8617,7 +8860,7 @@
    ]
   },
   {
-   "id": "I978",
+   "id": "I1005",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/common/claudeVoiceInput.ts (3 localized strings)",
    "requirements": [
@@ -8625,7 +8868,7 @@
    ]
   },
   {
-   "id": "I979",
+   "id": "I1006",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts (183 localized strings)",
    "requirements": [
@@ -8634,7 +8877,7 @@
    ]
   },
   {
-   "id": "I980",
+   "id": "I1007",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/electron-browser/claudeAgentEntryPoints.ts (18 localized strings)",
    "requirements": [
@@ -8642,7 +8885,7 @@
    ]
   },
   {
-   "id": "I981",
+   "id": "I1008",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/electron-browser/claudeAgentsWindowActions.ts (1 localized strings)",
    "requirements": [
@@ -8650,7 +8893,7 @@
    ]
   },
   {
-   "id": "I982",
+   "id": "I1009",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/electron-browser/claudeAgentsWindowLayout.ts (5 localized strings)",
    "requirements": [
@@ -8658,7 +8901,7 @@
    ]
   },
   {
-   "id": "I983",
+   "id": "I1010",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/electron-browser/claudeBrowserOffer.ts (2 localized strings)",
    "requirements": [
@@ -8666,7 +8909,7 @@
    ]
   },
   {
-   "id": "I984",
+   "id": "I1011",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/electron-browser/claudeBrowserToolHandler.ts (17 localized strings)",
    "requirements": [
@@ -8674,7 +8917,7 @@
    ]
   },
   {
-   "id": "I985",
+   "id": "I1012",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/electron-browser/claudeCloudAgents.ts (27 localized strings)",
    "requirements": [
@@ -8682,7 +8925,7 @@
    ]
   },
   {
-   "id": "I986",
+   "id": "I1013",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/electron-browser/claudeDiagnosticsExport.ts (4 localized strings)",
    "requirements": [
@@ -8690,7 +8933,7 @@
    ]
   },
   {
-   "id": "I987",
+   "id": "I1014",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/electron-browser/claudeFeedback.ts (15 localized strings)",
    "requirements": [
@@ -8699,7 +8942,7 @@
    ]
   },
   {
-   "id": "I988",
+   "id": "I1015",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/electron-browser/claudeShellCommandOffer.ts (2 localized strings)",
    "requirements": [
@@ -8707,7 +8950,7 @@
    ]
   },
   {
-   "id": "I989",
+   "id": "I1016",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claude/electron-browser/klawlySyncStatusBar.ts (25 localized strings)",
    "requirements": [
@@ -8715,7 +8958,7 @@
    ]
   },
   {
-   "id": "I990",
+   "id": "I1017",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeAutomations.ts (13 localized strings)",
    "requirements": [
@@ -8723,7 +8966,7 @@
    ]
   },
   {
-   "id": "I991",
+   "id": "I1018",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeBackground.contribution.ts (13 localized strings)",
    "requirements": [
@@ -8731,7 +8974,7 @@
    ]
   },
   {
-   "id": "I992",
+   "id": "I1019",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeBackgroundViewPane.ts (5 localized strings)",
    "requirements": [
@@ -8739,7 +8982,7 @@
    ]
   },
   {
-   "id": "I993",
+   "id": "I1020",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeCompareModels.ts (15 localized strings)",
    "requirements": [
@@ -8747,7 +8990,7 @@
    ]
   },
   {
-   "id": "I994",
+   "id": "I1021",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeComparisonEditor.ts (25 localized strings)",
    "requirements": [
@@ -8755,7 +8998,7 @@
    ]
   },
   {
-   "id": "I995",
+   "id": "I1022",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeMachineSessionsViewPane.ts (37 localized strings)",
    "requirements": [
@@ -8763,7 +9006,7 @@
    ]
   },
   {
-   "id": "I996",
+   "id": "I1023",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeMultitask.ts (1 localized strings)",
    "requirements": [
@@ -8771,7 +9014,7 @@
    ]
   },
   {
-   "id": "I997",
+   "id": "I1024",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeWorkerActions.ts (5 localized strings)",
    "requirements": [
@@ -8779,7 +9022,7 @@
    ]
   },
   {
-   "id": "I998",
+   "id": "I1025",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeWorkersViewPane.ts (34 localized strings)",
    "requirements": [
@@ -8787,7 +9030,7 @@
    ]
   },
   {
-   "id": "I999",
+   "id": "I1026",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeWorktreeCommands.ts (6 localized strings)",
    "requirements": [
@@ -8795,7 +9038,7 @@
    ]
   },
   {
-   "id": "I1000",
+   "id": "I1027",
    "kind": "text",
    "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeWorktreeRetention.ts (10 localized strings)",
    "requirements": [
@@ -8803,7 +9046,7 @@
    ]
   },
   {
-   "id": "I1001",
+   "id": "I1028",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeAgentService.ts (38 localized strings)",
    "requirements": [
@@ -8811,7 +9054,7 @@
    ]
   },
   {
-   "id": "I1002",
+   "id": "I1029",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeAgentState.ts (35 localized strings)",
    "requirements": [
@@ -8819,7 +9062,7 @@
    ]
   },
   {
-   "id": "I1003",
+   "id": "I1030",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeAutomationService.ts (13 localized strings)",
    "requirements": [
@@ -8827,7 +9070,7 @@
    ]
   },
   {
-   "id": "I1004",
+   "id": "I1031",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeBackgroundAgent.ts (17 localized strings)",
    "requirements": [
@@ -8835,7 +9078,7 @@
    ]
   },
   {
-   "id": "I1005",
+   "id": "I1032",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeBackgroundCards.ts (19 localized strings)",
    "requirements": [
@@ -8843,7 +9086,7 @@
    ]
   },
   {
-   "id": "I1006",
+   "id": "I1033",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeCheckpointService.ts (4 localized strings)",
    "requirements": [
@@ -8851,7 +9094,7 @@
    ]
   },
   {
-   "id": "I1007",
+   "id": "I1034",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeComparison.ts (14 localized strings)",
    "requirements": [
@@ -8859,7 +9102,7 @@
    ]
   },
   {
-   "id": "I1008",
+   "id": "I1035",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeDelegation.ts (14 localized strings)",
    "requirements": [
@@ -8867,7 +9110,7 @@
    ]
   },
   {
-   "id": "I1009",
+   "id": "I1036",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeDelegationModel.ts (4 localized strings)",
    "requirements": [
@@ -8875,7 +9118,7 @@
    ]
   },
   {
-   "id": "I1010",
+   "id": "I1037",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeElicitationService.ts (2 localized strings)",
    "requirements": [
@@ -8883,7 +9126,7 @@
    ]
   },
   {
-   "id": "I1011",
+   "id": "I1038",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeExtensionAgentService.ts (6 localized strings)",
    "requirements": [
@@ -8891,7 +9134,7 @@
    ]
   },
   {
-   "id": "I1012",
+   "id": "I1039",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeFileTouchService.ts (2 localized strings)",
    "requirements": [
@@ -8899,7 +9142,7 @@
    ]
   },
   {
-   "id": "I1013",
+   "id": "I1040",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeInlineEdit.ts (19 localized strings)",
    "requirements": [
@@ -8907,7 +9150,7 @@
    ]
   },
   {
-   "id": "I1014",
+   "id": "I1041",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeMultitask.ts (12 localized strings)",
    "requirements": [
@@ -8915,7 +9158,7 @@
    ]
   },
   {
-   "id": "I1015",
+   "id": "I1042",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeNotebookSnapshotFileSystem.ts (2 localized strings)",
    "requirements": [
@@ -8923,7 +9166,7 @@
    ]
   },
   {
-   "id": "I1016",
+   "id": "I1043",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudePermissionService.ts (11 localized strings)",
    "requirements": [
@@ -8931,7 +9174,7 @@
    ]
   },
   {
-   "id": "I1017",
+   "id": "I1044",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeRemoteFileSystemProvider.ts (3 localized strings)",
    "requirements": [
@@ -8939,7 +9182,7 @@
    ]
   },
   {
-   "id": "I1018",
+   "id": "I1045",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeRewind.ts (10 localized strings)",
    "requirements": [
@@ -8947,7 +9190,7 @@
    ]
   },
   {
-   "id": "I1019",
+   "id": "I1046",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeSessionInspector.ts (19 localized strings)",
    "requirements": [
@@ -8955,7 +9198,7 @@
    ]
   },
   {
-   "id": "I1020",
+   "id": "I1047",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeToolCards.ts (25 localized strings)",
    "requirements": [
@@ -8963,7 +9206,7 @@
    ]
   },
   {
-   "id": "I1021",
+   "id": "I1048",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeWorkerControls.ts (15 localized strings)",
    "requirements": [
@@ -8971,7 +9214,7 @@
    ]
   },
   {
-   "id": "I1022",
+   "id": "I1049",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/claudeWorkersView.ts (30 localized strings)",
    "requirements": [
@@ -8979,7 +9222,7 @@
    ]
   },
   {
-   "id": "I1023",
+   "id": "I1050",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/common/klawlyProfileMenu.ts (5 localized strings)",
    "requirements": [
@@ -8988,7 +9231,7 @@
    ]
   },
   {
-   "id": "I1024",
+   "id": "I1051",
    "kind": "text",
    "name": "src/vs/workbench/services/claude/electron-browser/claude.contribution.ts (3 localized strings)",
    "requirements": [
@@ -8997,7 +9240,7 @@
    ]
   },
   {
-   "id": "I1025",
+   "id": "I1052",
    "kind": "route",
    "name": "shared-process channel CLAUDE_RUNTIME_CHANNEL",
    "requirements": [
@@ -9005,79 +9248,80 @@
    ]
   },
   {
-   "id": "I1026",
+   "id": "I1053",
    "kind": "route",
    "name": "shared-process channel CLAUDE_WORKTREE_CHANNEL",
    "requirements": [
-    "R4"
+    "R49"
    ]
   },
   {
-   "id": "I1027",
+   "id": "I1054",
    "kind": "route",
    "name": "shared-process channel CLAUDE_MACHINE_SESSION_CHANNEL",
    "requirements": [
-    "R4"
+    "R50"
    ]
   },
   {
-   "id": "I1028",
+   "id": "I1055",
    "kind": "route",
    "name": "shared-process channel CLAUDE_PLUGIN_CHANNEL",
    "requirements": [
-    "R4"
+    "R36"
    ]
   },
   {
-   "id": "I1029",
+   "id": "I1056",
    "kind": "route",
    "name": "shared-process channel CLAUDE_REMOTE_FILES_CHANNEL",
    "requirements": [
-    "R4"
+    "R51"
    ]
   },
   {
-   "id": "I1030",
+   "id": "I1057",
    "kind": "route",
    "name": "shared-process channel CLAUDE_FEEDBACK_CHANNEL",
    "requirements": [
-    "R4"
+    "R39",
+    "R60"
    ]
   },
   {
-   "id": "I1031",
+   "id": "I1058",
    "kind": "route",
    "name": "shared-process channel KLAWLY_SYNC_CHANNEL",
    "requirements": [
-    "R4"
+    "R40"
    ]
   },
   {
-   "id": "I1032",
+   "id": "I1059",
    "kind": "route",
    "name": "shared-process channel CLAUDE_CHECK_INVESTIGATOR_CHANNEL",
    "requirements": [
-    "R4"
+    "R24"
    ]
   },
   {
-   "id": "I1033",
+   "id": "I1060",
    "kind": "route",
    "name": "shared-process channel CLAUDE_GITHUB_API_CHANNEL",
    "requirements": [
-    "R4"
+    "R28"
    ]
   },
   {
-   "id": "I1034",
+   "id": "I1061",
    "kind": "route",
    "name": "shared-process channel CLAUDE_OS_SCHEDULE_CHANNEL",
    "requirements": [
-    "R4"
+    "R29"
    ]
   },
   {
-   "id": "I1035",
+   "id": "I1062",
    "kind": "route",
    "name": "POST /mcp/{token}/klawly_permission (127.0.0.1)",
    "requirements": [
@@ -9086,7 +9330,7 @@
    ]
   },
   {
-   "id": "I1036",
+   "id": "I1063",
    "kind": "route",
    "name": "POST /hook/{token}/{event} (127.0.0.1)",
    "requirements": [
@@ -9095,7 +9339,7 @@
    ]
   },
   {
-   "id": "I1037",
+   "id": "I1064",
    "kind": "route",
    "name": "klawly://agent/new",
    "requirements": [
@@ -9103,7 +9347,7 @@
    ]
   },
   {
-   "id": "I1038",
+   "id": "I1065",
    "kind": "route",
    "name": "klawly://agent/open",
    "requirements": [
@@ -9111,7 +9355,7 @@
    ]
   },
   {
-   "id": "I1039",
+   "id": "I1066",
    "kind": "route",
    "name": "klawly://agent/import",
    "requirements": [
@@ -9119,7 +9363,7 @@
    ]
   },
   {
-   "id": "I1040",
+   "id": "I1067",
    "kind": "route",
    "name": "POST klawly-feedback.vercel.app/api/feedback",
    "requirements": [
@@ -9128,7 +9372,7 @@
    ]
   },
   {
-   "id": "I1041",
+   "id": "I1068",
    "kind": "route",
    "name": "GET klawly-feedback.vercel.app/api/feedback/status",
    "requirements": [
@@ -9137,7 +9381,7 @@
    ]
   },
   {
-   "id": "I1042",
+   "id": "I1069",
    "kind": "route",
    "name": "alpha update feed (relay)",
    "requirements": [
@@ -9146,7 +9390,7 @@
    ]
   },
   {
-   "id": "I1043",
+   "id": "I1070",
    "kind": "route",
    "name": "POST github.com/login/device/code and /login/oauth/access_token",
    "requirements": [
@@ -9155,7 +9399,7 @@
    ]
   },
   {
-   "id": "I1044",
+   "id": "I1071",
    "kind": "route",
    "name": "GET api.github.com/user and repos/<login>/<repo>/git/...",
    "requirements": [
@@ -9164,7 +9408,7 @@
    ]
   },
   {
-   "id": "I1045",
+   "id": "I1072",
    "kind": "route",
    "name": "CLI klawly review [status]",
    "requirements": [
@@ -9172,7 +9416,7 @@
    ]
   },
   {
-   "id": "I1046",
+   "id": "I1073",
    "kind": "route",
    "name": "CLI klawly automations run",
    "requirements": [
@@ -9180,7 +9424,7 @@
    ]
   },
   {
-   "id": "I1047",
+   "id": "I1074",
    "kind": "route",
    "name": "CLI klawly chat (--worktree, --resume)",
    "requirements": [
@@ -9188,7 +9432,7 @@
    ]
   },
   {
-   "id": "I1048",
+   "id": "I1075",
    "kind": "route",
    "name": "CLI --agents-layout",
    "requirements": [
@@ -9196,7 +9440,7 @@
    ]
   },
   {
-   "id": "I1049",
+   "id": "I1076",
    "kind": "route",
    "name": "CLI --background-start",
    "requirements": [
@@ -9204,7 +9448,7 @@
    ]
   },
   {
-   "id": "I1050",
+   "id": "I1077",
    "kind": "route",
    "name": "MCP tool klawly_browser: action: enum (required); url: string; selector: string; text: string; submit: boolean; x: number; y: number; width: number; height: number; expression: string; format: 'tree'|",
    "requirements": [
@@ -9212,7 +9456,7 @@
    ]
   },
   {
-   "id": "I1051",
+   "id": "I1078",
    "kind": "route",
    "name": "MCP tool klawly_canvas: name: string (required; becomes file name); title: string (optional); html: string (required, the whole page). alwaysLoad true.",
    "requirements": [
@@ -9220,7 +9464,7 @@
    ]
   },
   {
-   "id": "I1052",
+   "id": "I1079",
    "kind": "route",
    "name": "MCP tool klawly_delegate: task: string default '' ; template: enum watch-ci|run-tests|merge-pr|find; args: string; model: string (haiku|sonnet|opus or full id); effort: low|medium|high|xhigh|max; titl",
    "requirements": [
@@ -9228,7 +9472,7 @@
    ]
   },
   {
-   "id": "I1053",
+   "id": "I1080",
    "kind": "route",
    "name": "MCP tool klawly_department: project: string (required); brief: string (required); facts: string (optional); userWords: string (required). alwaysLoad true.",
    "requirements": [
@@ -9236,7 +9480,7 @@
    ]
   },
   {
-   "id": "I1054",
+   "id": "I1081",
    "kind": "route",
    "name": "MCP tool klawly_feedback: title: string (required); description: string (required); kind: bug|idea|other, default 'bug'. alwaysLoad true.",
    "requirements": [
@@ -9244,7 +9488,7 @@
    ]
   },
   {
-   "id": "I1055",
+   "id": "I1082",
    "kind": "route",
    "name": "MCP tool klawly_message_helper: helper: string (required, card id or title); text: string (required, whole message). alwaysLoad true; registered only when delegation is available.",
    "requirements": [
@@ -9252,7 +9496,7 @@
    ]
   },
   {
-   "id": "I1056",
+   "id": "I1083",
    "kind": "route",
    "name": "MCP tool klawly_mode: none (empty shape). alwaysLoad true.",
    "requirements": [
@@ -9260,7 +9504,7 @@
    ]
   },
   {
-   "id": "I1057",
+   "id": "I1084",
    "kind": "route",
    "name": "MCP tool klawly_settings_find: query: string (required). alwaysLoad true.",
    "requirements": [
@@ -9268,7 +9512,7 @@
    ]
   },
   {
-   "id": "I1058",
+   "id": "I1085",
    "kind": "route",
    "name": "MCP tool klawly_settings_set: key: string (required, exact key); value: unknown (required); scope: user|workspace, default user. alwaysLoad true.",
    "requirements": [
@@ -9276,7 +9520,7 @@
    ]
   },
   {
-   "id": "I1059",
+   "id": "I1086",
    "kind": "route",
    "name": "MCP tool klawly_start_agent: prompt: string (required); project: string (optional, same matching as klawly_department; omitted = this chat's project); title: string (optional). alwaysLoad true.",
    "requirements": [
@@ -9284,7 +9528,7 @@
    ]
   },
   {
-   "id": "I1060",
+   "id": "I1087",
    "kind": "route",
    "name": "MCP tool klawly_status: text: string (required); kind: info|attention|done, default 'info'. alwaysLoad true.",
    "requirements": [
@@ -9292,7 +9536,7 @@
    ]
   },
   {
-   "id": "I1061",
+   "id": "I1088",
    "kind": "control",
    "name": "feature phone: Phone sharing, remote control and QR",
    "requirements": [
@@ -9300,7 +9544,7 @@
    ]
   },
   {
-   "id": "I1062",
+   "id": "I1089",
    "kind": "control",
    "name": "feature pricing: Model pricing and fast mode",
    "requirements": [
@@ -9308,7 +9552,7 @@
    ]
   },
   {
-   "id": "I1063",
+   "id": "I1090",
    "kind": "control",
    "name": "feature policy: Managed settings and unasked policy",
    "requirements": [
@@ -9316,7 +9560,7 @@
    ]
   },
   {
-   "id": "I1064",
+   "id": "I1091",
    "kind": "control",
    "name": "feature attribution: Line attribution",
    "requirements": [
@@ -9324,7 +9568,7 @@
    ]
   },
   {
-   "id": "I1065",
+   "id": "I1092",
    "kind": "control",
    "name": "feature network: Sandbox network allow and deny rules",
    "requirements": [
@@ -9332,7 +9576,7 @@
    ]
   },
   {
-   "id": "I1066",
+   "id": "I1093",
    "kind": "control",
    "name": "feature departments: Departments hand-off",
    "requirements": [
@@ -9340,7 +9584,7 @@
    ]
   },
   {
-   "id": "I1067",
+   "id": "I1094",
    "kind": "control",
    "name": "feature autocomplete: Autocomplete and inline edit",
    "requirements": [
@@ -9348,7 +9592,7 @@
    ]
   },
   {
-   "id": "I1068",
+   "id": "I1095",
    "kind": "control",
    "name": "feature statusline: Status line",
    "requirements": [
@@ -9356,7 +9600,7 @@
    ]
   },
   {
-   "id": "I1069",
+   "id": "I1096",
    "kind": "control",
    "name": "feature tend: Tend pull request",
    "requirements": [
@@ -9364,7 +9608,7 @@
    ]
   },
   {
-   "id": "I1070",
+   "id": "I1097",
    "kind": "control",
    "name": "feature mcp: MCP elicitation and MCP apps",
    "requirements": [
@@ -9372,7 +9616,7 @@
    ]
   },
   {
-   "id": "I1071",
+   "id": "I1098",
    "kind": "control",
    "name": "feature import: Import from another editor",
    "requirements": [
@@ -9380,7 +9624,7 @@
    ]
   },
   {
-   "id": "I1072",
+   "id": "I1099",
    "kind": "control",
    "name": "feature update: Squirrel update (macOS) and the alpha feed",
    "requirements": [
@@ -9388,7 +9632,7 @@
    ]
   },
   {
-   "id": "I1073",
+   "id": "I1100",
    "kind": "job",
    "name": "minute tick",
    "requirements": [
@@ -9396,7 +9640,7 @@
    ]
   },
   {
-   "id": "I1074",
+   "id": "I1101",
    "kind": "job",
    "name": "GitHub poll every 3 min",
    "requirements": [
@@ -9404,7 +9648,7 @@
    ]
   },
   {
-   "id": "I1075",
+   "id": "I1102",
    "kind": "job",
    "name": "lease 60 s with heartbeat 20 s",
    "requirements": [
@@ -9412,7 +9656,7 @@
    ]
   },
   {
-   "id": "I1076",
+   "id": "I1103",
    "kind": "job",
    "name": "catch-up for a gap over 5 min",
    "requirements": [
@@ -9420,7 +9664,7 @@
    ]
   },
   {
-   "id": "I1077",
+   "id": "I1104",
    "kind": "job",
    "name": "OS schedule (launchd, Task Scheduler, systemd)",
    "requirements": [
@@ -9428,7 +9672,7 @@
    ]
   },
   {
-   "id": "I1078",
+   "id": "I1105",
    "kind": "job",
    "name": "run-at-login item",
    "requirements": [
@@ -9436,7 +9680,7 @@
    ]
   },
   {
-   "id": "I1079",
+   "id": "I1106",
    "kind": "job",
    "name": "turn silence watchdog: kills the turn after 10 minutes without output",
    "requirements": [
@@ -9444,7 +9688,7 @@
    ]
   },
   {
-   "id": "I1080",
+   "id": "I1107",
    "kind": "job",
    "name": "Klawly Sync every 5 min and 3 s after a change",
    "requirements": [
@@ -9452,7 +9696,7 @@
    ]
   },
   {
-   "id": "I1081",
+   "id": "I1108",
    "kind": "job",
    "name": "plan usage poll every 5 min while focused",
    "requirements": [
@@ -9460,7 +9704,7 @@
    ]
   },
   {
-   "id": "I1082",
+   "id": "I1109",
    "kind": "job",
    "name": "plugin catalog cache 5 min",
    "requirements": [
@@ -9468,7 +9712,7 @@
    ]
   },
   {
-   "id": "I1083",
+   "id": "I1110",
    "kind": "job",
    "name": "feedback auto-send retries 5 min, 30 min, hourly",
    "requirements": [
@@ -9476,7 +9720,7 @@
    ]
   },
   {
-   "id": "I1084",
+   "id": "I1111",
    "kind": "job",
    "name": "CI wait poll every 30 s",
    "requirements": [
@@ -9484,7 +9728,7 @@
    ]
   },
   {
-   "id": "I1085",
+   "id": "I1112",
    "kind": "job",
    "name": "chat search index save debounced 1 s",
    "requirements": [
@@ -9492,7 +9736,7 @@
    ]
   },
   {
-   "id": "I1086",
+   "id": "I1113",
    "kind": "job",
    "name": "update check 30 s after start (macOS, signed builds)",
    "requirements": [
@@ -9500,7 +9744,7 @@
    ]
   },
   {
-   "id": "I1087",
+   "id": "I1114",
    "kind": "job",
    "name": "tend poll (default 90 s)",
    "requirements": [
@@ -9508,7 +9752,7 @@
    ]
   },
   {
-   "id": "I1088",
+   "id": "I1115",
    "kind": "job",
    "name": "worktree cleanup after claude.worktrees.cleanupAfterDays",
    "requirements": [
@@ -9516,7 +9760,7 @@
    ]
   },
   {
-   "id": "I1089",
+   "id": "I1116",
    "kind": "data",
    "name": "agent-sessions/<id>/events.jsonl, session.json, reviews.json",
    "requirements": [
@@ -9525,7 +9769,7 @@
    ]
   },
   {
-   "id": "I1090",
+   "id": "I1117",
    "kind": "data",
    "name": "agent database schemaVersion 2 (SessionIndexRecord)",
    "requirements": [
@@ -9534,7 +9778,7 @@
    ]
   },
   {
-   "id": "I1091",
+   "id": "I1118",
    "kind": "data",
    "name": "checkpoints/<id>.json and checkpoint-objects blobs",
    "requirements": [
@@ -9543,7 +9787,7 @@
    ]
   },
   {
-   "id": "I1092",
+   "id": "I1119",
    "kind": "data",
    "name": "agent-sessions/search-index.json",
    "requirements": [
@@ -9551,7 +9795,7 @@
    ]
   },
   {
-   "id": "I1093",
+   "id": "I1120",
    "kind": "data",
    "name": "automations.json",
    "requirements": [
@@ -9560,7 +9804,7 @@
    ]
   },
   {
-   "id": "I1094",
+   "id": "I1121",
    "kind": "data",
    "name": "permission grants (session and workspace)",
    "requirements": [
@@ -9569,7 +9813,7 @@
    ]
   },
   {
-   "id": "I1095",
+   "id": "I1122",
    "kind": "data",
    "name": "klawly-sync local root ~/.klawly/claude with .syncbase and conflict files",
    "requirements": [
@@ -9577,7 +9821,7 @@
    ]
   },
   {
-   "id": "I1096",
+   "id": "I1123",
    "kind": "data",
    "name": "plugin catalog cache with etag",
    "requirements": [
@@ -9585,7 +9829,7 @@
    ]
   },
   {
-   "id": "I1097",
+   "id": "I1124",
    "kind": "data",
    "name": "worktrees under <userData>/worktrees and <repo>/.worktrees",
    "requirements": [
@@ -9593,7 +9837,7 @@
    ]
   },
   {
-   "id": "I1098",
+   "id": "I1125",
    "kind": "data",
    "name": "compare history (last 50) and goal-loop state",
    "requirements": [
@@ -9602,7 +9846,7 @@
    ]
   },
   {
-   "id": "I1099",
+   "id": "I1126",
    "kind": "permission",
    "name": "permission modes (incl. Allow Everything, Auto)",
    "requirements": [
@@ -9611,7 +9855,7 @@
    ]
   },
   {
-   "id": "I1100",
+   "id": "I1127",
    "kind": "permission",
    "name": "session and workspace grants",
    "requirements": [
@@ -9619,7 +9863,7 @@
    ]
   },
   {
-   "id": "I1101",
+   "id": "I1128",
    "kind": "permission",
    "name": "secret guard dialog (Send Anyway, Remove Secrets, Cancel)",
    "requirements": [
@@ -9627,7 +9871,7 @@
    ]
   },
   {
-   "id": "I1102",
+   "id": "I1129",
    "kind": "permission",
    "name": "loopback token",
    "requirements": [
@@ -9635,7 +9879,7 @@
    ]
   },
   {
-   "id": "I1103",
+   "id": "I1130",
    "kind": "permission",
    "name": "managed-settings policy file",
    "requirements": [
@@ -9643,7 +9887,7 @@
    ]
   },
   {
-   "id": "I1104",
+   "id": "I1131",
    "kind": "signing",
    "name": "macOS Developer ID plus notary profile",
    "requirements": [
@@ -9651,7 +9895,7 @@
    ]
   },
   {
-   "id": "I1105",
+   "id": "I1132",
    "kind": "signing",
    "name": "macOS ad-hoc fallback",
    "requirements": [
@@ -9659,7 +9903,7 @@
    ]
   },
   {
-   "id": "I1106",
+   "id": "I1133",
    "kind": "signing",
    "name": "Windows unsigned (no Authenticode)",
    "requirements": [
@@ -9667,7 +9911,7 @@
    ]
   },
   {
-   "id": "I1107",
+   "id": "I1134",
    "kind": "signing",
    "name": "Linux tar.gz unsigned",
    "requirements": [
@@ -9675,7 +9919,7 @@
    ]
   },
   {
-   "id": "I1108",
+   "id": "I1135",
    "kind": "script",
    "name": "build/klawly/auto-status-shots.ts",
    "requirements": [
@@ -9683,7 +9927,7 @@
    ]
   },
   {
-   "id": "I1109",
+   "id": "I1136",
    "kind": "script",
    "name": "build/klawly/batch-check.ts",
    "requirements": [
@@ -9691,7 +9935,7 @@
    ]
   },
   {
-   "id": "I1110",
+   "id": "I1137",
    "kind": "script",
    "name": "build/klawly/bench-auto-delegation.ts",
    "requirements": [
@@ -9699,7 +9943,7 @@
    ]
   },
   {
-   "id": "I1111",
+   "id": "I1138",
    "kind": "script",
    "name": "build/klawly/bundled-dictation.ts",
    "requirements": [
@@ -9707,7 +9951,7 @@
    ]
   },
   {
-   "id": "I1112",
+   "id": "I1139",
    "kind": "script",
    "name": "build/klawly/check-held.ts",
    "requirements": [
@@ -9716,7 +9960,7 @@
    ]
   },
   {
-   "id": "I1113",
+   "id": "I1140",
    "kind": "script",
    "name": "build/klawly/check-icons.ts",
    "requirements": [
@@ -9724,7 +9968,7 @@
    ]
   },
   {
-   "id": "I1114",
+   "id": "I1141",
    "kind": "script",
    "name": "build/klawly/check-licenses.ts",
    "requirements": [
@@ -9732,7 +9976,7 @@
    ]
   },
   {
-   "id": "I1115",
+   "id": "I1142",
    "kind": "script",
    "name": "build/klawly/check-names.ts",
    "requirements": [
@@ -9741,7 +9985,7 @@
    ]
   },
   {
-   "id": "I1116",
+   "id": "I1143",
    "kind": "script",
    "name": "build/klawly/check-package.ts",
    "requirements": [
@@ -9749,7 +9993,7 @@
    ]
   },
   {
-   "id": "I1117",
+   "id": "I1144",
    "kind": "script",
    "name": "build/klawly/check-release-notes.ts",
    "requirements": [
@@ -9757,7 +10001,7 @@
    ]
   },
   {
-   "id": "I1118",
+   "id": "I1145",
    "kind": "script",
    "name": "build/klawly/contrast.ts",
    "requirements": [
@@ -9766,7 +10010,7 @@
    ]
   },
   {
-   "id": "I1119",
+   "id": "I1146",
    "kind": "script",
    "name": "build/klawly/design-accepts.ts",
    "requirements": [
@@ -9775,7 +10019,7 @@
    ]
   },
   {
-   "id": "I1120",
+   "id": "I1147",
    "kind": "script",
    "name": "build/klawly/design-parity.ts",
    "requirements": [
@@ -9784,7 +10028,7 @@
    ]
   },
   {
-   "id": "I1121",
+   "id": "I1148",
    "kind": "script",
    "name": "build/klawly/design-sync.ts",
    "requirements": [
@@ -9793,7 +10037,7 @@
    ]
   },
   {
-   "id": "I1122",
+   "id": "I1149",
    "kind": "script",
    "name": "build/klawly/electron-icons.ts",
    "requirements": [
@@ -9801,7 +10045,7 @@
    ]
   },
   {
-   "id": "I1123",
+   "id": "I1150",
    "kind": "script",
    "name": "build/klawly/generate-icons.ts",
    "requirements": [
@@ -9809,7 +10053,7 @@
    ]
   },
   {
-   "id": "I1124",
+   "id": "I1151",
    "kind": "script",
    "name": "build/klawly/guide-bundle.ts",
    "requirements": [
@@ -9817,7 +10061,7 @@
    ]
   },
   {
-   "id": "I1125",
+   "id": "I1152",
    "kind": "script",
    "name": "build/klawly/integration-queue.ts",
    "requirements": [
@@ -9825,7 +10069,7 @@
    ]
   },
   {
-   "id": "I1126",
+   "id": "I1153",
    "kind": "script",
    "name": "build/klawly/merge-design-sync.ts",
    "requirements": [
@@ -9834,7 +10078,7 @@
    ]
   },
   {
-   "id": "I1127",
+   "id": "I1154",
    "kind": "script",
    "name": "build/klawly/redesign-shots.ts",
    "requirements": [
@@ -9842,7 +10086,7 @@
    ]
   },
   {
-   "id": "I1128",
+   "id": "I1155",
    "kind": "script",
    "name": "build/klawly/sample-mcp-app-server.ts",
    "requirements": [
@@ -9850,7 +10094,7 @@
    ]
   },
   {
-   "id": "I1129",
+   "id": "I1156",
    "kind": "script",
    "name": "build/klawly/sign-darwin.ts",
    "requirements": [
@@ -9858,7 +10102,7 @@
    ]
   },
   {
-   "id": "I1130",
+   "id": "I1157",
    "kind": "script",
    "name": "build/klawly/sourcemaps.ts",
    "requirements": [
@@ -9866,7 +10110,7 @@
    ]
   },
   {
-   "id": "I1131",
+   "id": "I1158",
    "kind": "script",
    "name": "build/klawly/test-tier.ts",
    "requirements": [
@@ -9874,7 +10118,7 @@
    ]
   },
   {
-   "id": "I1132",
+   "id": "I1159",
    "kind": "script",
    "name": "build/klawly/worktree-setup.ts",
    "requirements": [
@@ -9882,7 +10126,7 @@
    ]
   },
   {
-   "id": "I1133",
+   "id": "I1160",
    "kind": "ci",
    "name": ".github/workflows/ci.yml",
    "requirements": [
@@ -9890,7 +10134,7 @@
    ]
   },
   {
-   "id": "I1134",
+   "id": "I1161",
    "kind": "ci",
    "name": ".github/workflows/codeql.yml",
    "requirements": [
@@ -9898,7 +10142,7 @@
    ]
   },
   {
-   "id": "I1135",
+   "id": "I1162",
    "kind": "ci",
    "name": ".github/workflows/dependency-scan.yml",
    "requirements": [
@@ -9906,7 +10150,7 @@
    ]
   },
   {
-   "id": "I1136",
+   "id": "I1163",
    "kind": "ci",
    "name": ".github/workflows/heavy-tests.yml",
    "requirements": [
@@ -9914,7 +10158,7 @@
    ]
   },
   {
-   "id": "I1137",
+   "id": "I1164",
    "kind": "ci",
    "name": ".github/workflows/klawly-capture.yml",
    "requirements": [
@@ -9922,7 +10166,7 @@
    ]
   },
   {
-   "id": "I1138",
+   "id": "I1165",
    "kind": "ci",
    "name": ".github/workflows/package.yml",
    "requirements": [
@@ -9931,7 +10175,7 @@
    ]
   },
   {
-   "id": "I1139",
+   "id": "I1166",
    "kind": "ci",
    "name": ".github/workflows/pr-ripple.yml",
    "requirements": [
@@ -9939,7 +10183,7 @@
    ]
   },
   {
-   "id": "I1140",
+   "id": "I1167",
    "kind": "ci",
    "name": ".github/workflows/scorecard.yml",
    "requirements": [
@@ -9947,7 +10191,7 @@
    ]
   },
   {
-   "id": "I1141",
+   "id": "I1168",
    "kind": "script",
    "name": "extensions/theme-klawly/.vscodeignore",
    "requirements": [
@@ -9956,7 +10200,7 @@
    ]
   },
   {
-   "id": "I1142",
+   "id": "I1169",
    "kind": "script",
    "name": "extensions/theme-klawly/package.json",
    "requirements": [
@@ -9965,7 +10209,7 @@
    ]
   },
   {
-   "id": "I1143",
+   "id": "I1170",
    "kind": "script",
    "name": "extensions/theme-klawly/package.nls.json",
    "requirements": [
@@ -9974,7 +10218,7 @@
    ]
   },
   {
-   "id": "I1144",
+   "id": "I1171",
    "kind": "data",
    "name": "extensions/theme-klawly/themes/klawly-dark.json",
    "requirements": [
@@ -9982,7 +10226,7 @@
    ]
   },
   {
-   "id": "I1145",
+   "id": "I1172",
    "kind": "data",
    "name": "extensions/theme-klawly/themes/klawly-light.json",
    "requirements": [
@@ -9990,7 +10234,7 @@
    ]
   },
   {
-   "id": "I1146",
+   "id": "I1173",
    "kind": "script",
    "name": "plugins/klawly/.claude-plugin/plugin.json",
    "requirements": [
@@ -9998,7 +10242,7 @@
    ]
   },
   {
-   "id": "I1147",
+   "id": "I1174",
    "kind": "script",
    "name": "plugins/klawly/skills/klawly/SKILL.md",
    "requirements": [
@@ -10006,7 +10250,7 @@
    ]
   },
   {
-   "id": "I1148",
+   "id": "I1175",
    "kind": "script",
    "name": "UPSTREAM.md and the list of upstream files Klawly edits",
    "requirements": [
@@ -10014,7 +10258,7 @@
    ]
   },
   {
-   "id": "I1149",
+   "id": "I1176",
    "kind": "script",
    "name": "src/vs/{platform,workbench/services}/claude and workbench/contrib/{claude,claudeBackground,klawly} folder layout",
    "requirements": [
@@ -10022,7 +10266,7 @@
    ]
   },
   {
-   "id": "I1150",
+   "id": "I1177",
    "kind": "script",
    "name": "files over 800 lines in Klawly folders (claudeAgentService.ts has 3,625)",
    "requirements": [
@@ -10030,7 +10274,7 @@
    ]
   },
   {
-   "id": "I1151",
+   "id": "I1178",
    "kind": "script",
    "name": "rule and lint set in docs/rules and npm run precommit",
    "requirements": [
@@ -10039,7 +10283,7 @@
    ]
   },
   {
-   "id": "I1152",
+   "id": "I1179",
    "kind": "script",
    "name": "unit and integration tests under test/ folders of the Klawly folders",
    "requirements": [
@@ -10047,7 +10291,7 @@
    ]
   },
   {
-   "id": "I1153",
+   "id": "I1180",
    "kind": "script",
    "name": "log files and error reports of the app (claudeDiagnosticsExport, debug.retainRawEvents)",
    "requirements": [
@@ -10055,7 +10299,7 @@
    ]
   },
   {
-   "id": "I1154",
+   "id": "I1181",
    "kind": "script",
    "name": "process ownership: CLI child processes live in the window or shared process that spawned them",
    "requirements": [
@@ -10063,7 +10307,7 @@
    ]
   },
   {
-   "id": "I1155",
+   "id": "I1182",
    "kind": "seen",
    "name": "seen: pending (needs running app): Automations list screen",
    "requirements": [
@@ -10071,7 +10315,7 @@
    ]
   },
   {
-   "id": "I1156",
+   "id": "I1183",
    "kind": "seen",
    "name": "seen: pending (needs running app): Automation Editor screen",
    "requirements": [
@@ -10079,7 +10323,7 @@
    ]
   },
   {
-   "id": "I1157",
+   "id": "I1184",
    "kind": "seen",
    "name": "seen: pending (needs running app): every runtime state of the setup card on a real signed-out machine",
    "requirements": [
@@ -10088,7 +10332,7 @@
    ]
   },
   {
-   "id": "I1158",
+   "id": "I1185",
    "kind": "seen",
    "name": "seen: pending (needs running app): Windows and Linux process ownership of a closed window",
    "requirements": [
@@ -10096,7 +10340,7 @@
    ]
   },
   {
-   "id": "I1159",
+   "id": "I1186",
    "kind": "seen",
    "name": "seen: pending (needs running app): macOS package size and Squirrel update on a real Mac",
    "requirements": [
@@ -10105,7 +10349,7 @@
    ]
   },
   {
-   "id": "I1160",
+   "id": "I1187",
    "kind": "seen",
    "name": "seen: pending (needs running app): crash card after a real CLI death",
    "requirements": [
@@ -10113,7 +10357,7 @@
    ]
   },
   {
-   "id": "I1161",
+   "id": "I1188",
    "kind": "seen",
    "name": "seen: pending (needs running app): idle memory and start-to-composer time (frozen baseline, phase 5)",
    "requirements": [

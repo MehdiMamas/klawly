@@ -87,6 +87,7 @@ export const rules = {
     [/claudeSetup|claudeGuide|ComingFromTerminal/, 'R3'], [/AccountActions|AccountCommands|AccountContinue|klawlyProfile/, 'R12 R37'],
     [/claudeFeedback|feedback\//, 'R60 R39'], [/DiagnosticsExport|DebugCleanup|DiagnosticsActions/, 'R45'],
     [/AutomationService|claudeAutomations|AutomationDraft|AutomationTemplates/, 'R28'],
+    [/claudeTimelineSelection/, 'R16'],
     [/SessionHistory|SessionInspector|SessionActions|SessionSwitches|SessionTabs|claudeTimeline|claudeAgentService|claudeAgentState|ChatOutline|claudeChatWidget|claudeChatOutline/, 'R19'],
     [/CheckpointService|claudeRewind|NotebookSnapshot/, 'R20'],
     [/SettingsEditor|SettingsPages|SettingsEditorActions|claudeSettingsEditorInput/, 'R35'],
@@ -96,7 +97,7 @@ export const rules = {
     [/claudeAgentsWindowLayout|claudeAgentsWindowActions|QuestionCard/, 'R14'], [/claude.contribution/, 'R32 R14'],
   ],
   control: [
-    [/^claude.showSecurityFindings/, 'R11'],
+    [/SecurityFindings/, 'R11 R15'], [/agentsVoice|voiceEventStream|voiceTranscripts/, 'R18 R15'],
     [/policyDiagnostics/, 'R69'],
     [/acceptAllChanges|rejectAllChanges|commitAcceptedChanges|followAgentEdits|claude\.review\.|klawly\.review\.|reviewChanges|explainCommit|explainDiff|commitReview|suggestReviewers|splitIntoPullRequests/, 'R22 R15'],
     [/investigateFailingCheck/, 'R24 R15'], [/tendPullRequest|stopTendingPullRequest/, 'R75 R15'],

@@ -45,8 +45,8 @@ for (const s of read('screens.txt').split('\n').filter(Boolean)) ruled('screen',
 
 // commands: really registered (registerAction2 or registerCommand), constants resolved, tests excluded
 const cm = commands(PIN, C);
-for (const p of cm.problems) if (!/MenuId\.EditorTitle|agentsVoice/.test(p)) problems.push('command id: ' + p);
-for (const id of [...cm.ids.keys()].filter(k => /^(claude|klawly|_claude)/.test(k)).sort()) ruled('control', id, 'command ' + id);
+for (const p of cm.problems) problems.push('command id: ' + p);
+for (const id of [...cm.ids.keys()].sort()) ruled('control', id, 'command ' + id);
 
 // text: one line per source file with localized strings in Klawly-owned folders
 const own = /(claude|agentsVoice|klawly)/i;
@@ -57,7 +57,8 @@ for (const [p, n] of loc) ruled('text', p, `${p} (${n} localized strings)`);
 
 // routes
 const ch = git('grep', '-ohE', 'registerChannel[(](CLAUDE|KLAWLY)_[A-Z_]+', PIN, '--', 'src/vs/code/electron-utility/sharedProcess/sharedProcessMain.ts').split('\n').filter(Boolean).map(l => l.split('(')[1]);
-for (const c of ch) add('route', 'shared-process channel ' + c, 'R4');
+const chRule = { RUNTIME: 'R4', WORKTREE: 'R49', MACHINE_SESSION: 'R50', PLUGIN: 'R36', REMOTE_FILES: 'R51', FEEDBACK: 'R39 R60', SYNC: 'R40', CHECK_INVESTIGATOR: 'R24', GITHUB_API: 'R28', OS_SCHEDULE: 'R29' };
+for (const c of ch) { const k = c.replace(/^(CLAUDE|KLAWLY)_|_CHANNEL$/g, ''); if (!chRule[k]) problems.push('no channel rule for ' + c); else add('route', 'shared-process channel ' + c, chRule[k]); }
 add('route', 'POST /mcp/{token}/klawly_permission (127.0.0.1)', 'R8 R10');
 add('route', 'POST /hook/{token}/{event} (127.0.0.1)', 'R38 R10');
 for (const r of ['klawly://agent/new', 'klawly://agent/open', 'klawly://agent/import']) add('route', r, 'R33');
