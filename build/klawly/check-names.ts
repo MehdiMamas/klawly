@@ -19,8 +19,7 @@ const KLAWLY_PATHS = [
 	'src/vs/platform/claude', 'src/vs/workbench/services/claude', 'src/vs/workbench/contrib/claude',
 ];
 
-/** Files exempt from the name check (none). */
-// rebuild/strings.json dumps the old code's strings, which include the import feature's.
+/** Files exempt from the name check: only rebuild/strings.json, a dump of the old code's strings, which include the import feature's. */
 const SKIPPED_FILES = /^rebuild\/strings\.json$/;
 
 /** References to the product: its name in product phrases, its old-derived names, and its folders. */

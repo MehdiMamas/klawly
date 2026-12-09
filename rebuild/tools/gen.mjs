@@ -48,8 +48,11 @@ for (const s of read('screens.txt').split('\n').filter(Boolean)) ruled('screen',
 // commands: every registration site of the old code, read with the TypeScript checker (old-code.mjs, scan-ts.mjs)
 const cm = scan(PIN);
 for (const p of cm.problems) problems.push('scan: ' + p);
-console.log('upstream sites with an id that could not be resolved (not kept, listed in scan.json): ' + cm.upstreamUnresolved.length);
-for (const u of cm.upstreamUnresolved) if (/['"`](claude|klawly|agentsVoice|agents)[.]/.test(u.text)) problems.push('upstream site looks like ours: ' + u.where + ' ' + u.text);
+console.log('upstream sites with an id that could not be resolved (not kept, listed in ' + cm.path + '): ' + cm.upstreamUnresolved.length);
+const upstreamEdited = new Set([...git('show', PIN + ':UPSTREAM.md').matchAll(/`([^`\s]+[.]ts)`/g)].map(m => m[1]));
+// Checked by hand at the pin: these 4 sites pass an id through (the extension host command API, 3 lines, and user-defined chat modes), so the id is not Klawly's.
+const PLUMBING = new Set(['src/vs/workbench/api/common/extHost.api.impl.ts:382', 'src/vs/workbench/api/common/extHost.api.impl.ts:385', 'src/vs/workbench/api/common/extHost.api.impl.ts:405', 'src/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts:3183']);
+for (const u of cm.upstreamUnresolved.filter(u => !PLUMBING.has(u.where))) if (/['"`](claude|klawly|agentsVoice|agents)[.]|CLAUDE_|KLAWLY_/.test(u.text) || upstreamEdited.has(u.where.replace(/:[0-9]+$/, ''))) problems.push('upstream site looks like ours: ' + u.where + ' ' + u.text);
 console.log(`scan: TypeScript ${cm.ts}, ${cm.files} files, ${cm.programFiles} in program, sites ${JSON.stringify(cm.forms)}, kept sites ${cm.sites.length}, command ids ${cm.ids.size}, settings ${cm.settings.size}, localized strings ${cm.strings.length}, problems ${cm.problems.length}, peak ${cm.rssMB} MB`);
 for (const id of [...cm.ids.keys()].sort()) ruled('control', id, 'command ' + id);
 // ids that earlier reviews found missing must be present
