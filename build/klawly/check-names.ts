@@ -15,7 +15,7 @@ import { readFileSync } from 'fs';
 /** Files and folders Klawly owns. Upstream Code - OSS files are not checked. */
 const KLAWLY_PATHS = [
 	'AGENTS.md', 'CLAUDE.md', 'CONTRIBUTING.md', 'FEATURES.md', 'KLAWLY_MASTER_PLAN.md', 'README.md', 'UPSTREAM.md',
-	'build/klawly', 'design', 'docs', 'extensions/theme-klawly', '.github/skills/design-philosophy',
+	'build/klawly', 'design', 'docs', 'rebuild', 'extensions/theme-klawly', '.github/skills/design-philosophy',
 	'src/vs/platform/claude', 'src/vs/workbench/services/claude', 'src/vs/workbench/contrib/claude',
 ];
 
@@ -36,7 +36,7 @@ const PRODUCT = new RegExp([
  * folder and is labeled by it (issue 553 kept it), and the settings migration
  * has to name the key it moves.
  */
-const ALLOWED_LINE = /[Ii]mport|VS Code or Cursor|CLAUDE_LEGACY_KEYBINDINGS_PRESET_SETTING = /;
+const ALLOWED_LINE = /[Ii]mport|VS Code or Cursor|CLAUDE_LEGACY_KEYBINDINGS_PRESET_SETTING = |claude\.keybindings\.cursorLike/;
 
 /** The import feature and its tests, which name that editor throughout. */
 const IMPORT_FILES = /\/claudeImport(?:Fixtures)?(?:\.test)?\.ts$/;

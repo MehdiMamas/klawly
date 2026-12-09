@@ -1,0 +1,605 @@
+{
+ "tools": [
+  {
+   "tool": "klawly_browser",
+   "source": "src/vs/platform/claude/node/claudeTerminalTool.ts:260",
+   "description": "Open and drive a web page in the Agent Browser, a tab beside the chat that the user can watch and take over; localhost allowed, other sites follow the network allow list.",
+   "arguments": "action: enum (required); url: string; selector: string; text: string; submit: boolean; x: number; y: number; width: number; height: number; expression: string; format: 'tree'|'html'; keep: boolean. No numeric or length limits in the zod schema (not found). alwaysLoad true.",
+   "actions": [
+    "open: needs url; opens a tab (closes the session's previous page unless keep=true), waits up to 30000 ms for ready, returns page summary + JPEG screenshot",
+    "navigate: needs url; page.goto waitUntil load (acts like open if no page is open)",
+    "click: selector or text (getByText), first match, 10000 ms timeout; error 'The click action needs a selector or text.'",
+    "type: needs selector; fill text (default ''), 10000 ms timeout, Enter if submit=true",
+    "scroll: selector scrollIntoView (10000 ms) else wheel x,y (default 0,0)",
+    "snapshot: ariaSnapshot of body, or page HTML if format='html'; text only",
+    "console: drain console/pageerror lines since last read; 'Nothing new since the last read.' if empty",
+    "network: drain response/requestfailed lines; same empty text",
+    "evaluate: needs expression; string returned as is else JSON; text only",
+    "resize: width,height default 1280x800",
+    "screenshot: JPEG quality 70",
+    "close: closes the page and Playwright session; 'No page was open.' if none"
+   ],
+   "limits": "Text result cut at 30000 chars with '[cut: N more characters]'. Console and network buffers keep the last 200 entries each (ENTRY_LIMIT 200). One page per session. Only http/https ('Only http and https addresses can be opened.'); local = localhost, *.localhost, 127.0.0.1, ::1, 0.0.0.0 (other hosts checked against network allow list again in the handler, refusal returned as error text). Permission (claudeToolPolicy.ts:679): no url or local url = allow without card; other url follows the network setting: allow / deny ('Denied by the IDE: network access is turned off. The browser did not open <url>.') / ask card. Results: text plus image item (JPEG base64) except for snapshot, console, network, evaluate. Errors: 'The browser could not do that: <msg>'; 'The <action> action needs a url.'; 'The type action needs a selector.'; 'The evaluate action needs an expression.'; 'No page is open. Use the open action with a url first.'; 'Unknown action <a>.'. Screenshots and console are filed as evidence on the running turn.",
+   "given": "A chat session owned by a window, with a browser host available.",
+   "when": "Claude calls klawly_browser with an action and the fields it needs.",
+   "then": "A rebuild must offer the 12 actions with the same timeouts (30000 ms open, 10000 ms click/type/scroll), 30000-char output cap, 200-entry log buffers, JPEG q70 screenshot image items, one page per session, localhost-free and network-policy-gated URLs, and the exact error texts.",
+   "check": "Test each action against a local page: open returns text plus image, console drains once then says 'Nothing new since the last read.', a 40000-char snapshot is cut at 30000 with the cut note, and a non-http url is refused.",
+   "step": "S4",
+   "frame": "architecture/arch-endpoints"
+  },
+  {
+   "tool": "klawly_canvas",
+   "source": "src/vs/platform/claude/node/claudeTerminalTool.ts:311",
+   "description": "Show the user a live page beside the chat (dashboard, audit, chart, table) from one self-contained HTML file with no network, saved and opened in a Canvas tab.",
+   "arguments": "name: string (required; becomes file name); title: string (optional); html: string (required, the whole page). alwaysLoad true.",
+   "actions": [
+    "not found (no action argument)"
+   ],
+   "limits": "File name = name NFKD, lowercased, non [a-z0-9] runs to '-', trimmed, max 60 chars, + '.html'; saved at <data folder>/canvases/<session>/<name>.html. Title one line, whitespace collapsed, max 120 chars ('…' cut), default name. HTML max 2 MB (2*1024*1024 bytes, UTF-8) else 'The page is larger than 2 MB. Show less data, or summarize it.'. Empty name slug: 'Give the canvas a name with letters or digits, such as \"slow-tests\".'. Empty html: 'Give the HTML of the page.'. Success text lines: 'Canvas file: <path>', 'Canvas title: <title>', then 'Klawly opened the canvas beside the chat. Call klawly_canvas again with the name \"<name>\" to update it.' or 'Klawly updated the canvas and reloaded its tab. ...'. Same name rewrites the file and tab reloads. Page runs sealed (no network, no workbench access). Permission: in NON_MUTATING_TOOLS (claudeModePolicy.ts:89) so no card. Failures return the host message as error.",
+   "given": "A session with a canvas host.",
+   "when": "Claude calls klawly_canvas with name and html.",
+   "then": "A rebuild must save <name>.html under canvases/<session>/, refuse html over 2 MB or an empty slug, cap slug at 60 and title at 120, reload on same name, return the two header lines plus the opened/updated sentence, and run the page sealed.",
+   "check": "Call twice with the same name and see updated text and one file; a 2 MB+1 page returns the size error; name '!!!' returns the name error.",
+   "step": "S4",
+   "frame": "architecture/arch-endpoints"
+  },
+  {
+   "tool": "klawly_delegate",
+   "source": "src/vs/platform/claude/node/claudeTerminalTool.ts:324",
+   "description": "Hands one self-contained task to a delegated Klawly chat on another Claude model and waits for its answer.",
+   "arguments": "task: string default '' ; template: enum watch-ci|run-tests|merge-pr|find; args: string; model: string (haiku|sonnet|opus or full id); effort: low|medium|high|xhigh|max; title: string; objective: string; files: string[]; approach: string; acceptance: string; budget: {calls: int>0, usd: number>0}; retries: int>=0; tier: small|medium|large; reason: string; name: string; profile: lean|full; orchestrates: boolean. All except task optional. alwaysLoad true.",
+   "actions": [
+    "template watch-ci: args = PR number, 'repo #N' or run id/URL (regex ^(#?\\d+|\\S+\\s+#?\\d+|https?://\\S+)$), waits via CI-wait tool",
+    "template run-tests: args = test command (required)",
+    "template merge-pr: args = PR number (^#?\\d+$), dry_run first via merge-gate tool",
+    "template find: args = question (required), read-only search",
+    "profile lean (default per Settings > Agents > Delegation): file and shell tools plus delegation tools, no MCP/plugins/slash commands",
+    "profile full: same tools, MCP servers, skills as the chat",
+    "tier small|medium|large: model capability; large needs a reason, runs Sonnet under an Opus chat unless orchestrates=true; no tier/model = task is rated"
+   ],
+   "limits": "Errors before run: 'Give the task to delegate.' (empty task, no template); 'template is one of watch-ci, run-tests, merge-pr, find.'; template-specific: 'Watch CI needs a pull request number or a run id.', 'Run Tests needs the test command.', 'Merge Pull Request needs a pull request number.', 'Find needs the question.'; contract: 'budget.calls is a whole number above zero.', 'budget.usd is a number above zero.', 'retries is a whole number, zero or more.', 'tier is small, medium or large.', 'profile is lean or full.', 'orchestrates is true or false.'. Template expansion forces tier small, budget default {calls:25}, report failures only max 100 words, reason 'Template <t>: a cheap job with a fixed brief.'. Contract worker report max 300 words; notice at 80% of budget, stop at 100%; '[[quiet]]' marker = nothing to say. Max nesting depth 2 (manager, coordinator, helper). Result cut at 8000 chars with '[The answer is cut here.]'. Returns 'The delegated chat on <model> answered:\\n\\n<text>' (empty: 'The delegated chat finished without an answer.'). Stopped by user: error 'The user stopped the delegated chat before it finished. Do not delegate this task again unless the user asks.'. Failure: 'Klawly could not run the delegated chat: <msg>'. Blocks until the worker ends. Permission: in NON_MUTATING_TOOLS (no card) and exempt from the cost watcher; cost watcher refuses after more than its ignored-nudge limit with 'Refused by the cost watcher: ...'.",
+   "given": "A chat at delegation depth below 2.",
+   "when": "Claude calls klawly_delegate with a task or a template.",
+   "then": "A rebuild must validate args with the exact messages, expand templates to small tier with 25-call budget, run a worker with the contract prompt, wait, and return its report capped at 8000 chars, with 80%/100% budget notice/stop and depth cap 2.",
+   "check": "Unit-test claudeDelegateArgsProblem messages and template expansion (tier small, budget 25), and an integration run that stops a worker and sees the stopped error.",
+   "step": "S7",
+   "frame": "architecture/arch-endpoints"
+  },
+  {
+   "tool": "klawly_department",
+   "source": "src/vs/platform/claude/node/claudeTerminalTool.ts:361",
+   "description": "Hands a request that belongs to another project to that project's own chat, without asking the user, and returns at once.",
+   "arguments": "project: string (required); brief: string (required); facts: string (optional); userWords: string (required). alwaysLoad true.",
+   "actions": [
+    "not found (no action argument)"
+   ],
+   "limits": "Project match: names = folder name, repo name, owner/repo, normalised to lowercase [a-z0-9]; score 3 exact, 2 prefix, 1 contains, 0 none; best unique wins, tie = ambiguous (user picks), empty query = none. Errors: 'Name the project this request belongs to.', 'Write the request for the other chat in brief.', 'Pass what the user said, word for word, in userWords.'. Message to receiving chat: 'From <project> chat. This is a hand-off from another project's chat, not a worker: nobody waits for a reply.' + 'The user said: <userWords>' + brief + 'Known so far: <facts>'. Results: delivered 'Handed to the <project> chat (opened a new one). It is a peer: no reply will come back. Tell the user it was handed over.'; needsPick 'More than one project fits (a, b). The user is asked to pick; do not hand it over again unless they ask.' (not an error); failed 'Klawly could not hand the request over: <msg>' (error). Card statuses: Delivered, Working, Waiting on you, Done, Failed. Not in NON_MUTATING_TOOLS: falls to the generic MCP ask (not found whether a special rule exists).",
+   "given": "Another open or known project folder.",
+   "when": "Claude calls klawly_department with project, brief, userWords.",
+   "then": "A rebuild must fuzzy-match the project with the 3/2/1 score, ask the user on a tie, open or reuse that project's top-level chat, send the banner message, return at once with the exact result texts, and show a status card.",
+   "check": "Test matching (exact beats prefix beats contains, tie gives ambiguous) and that an empty userWords returns the exact error.",
+   "step": "S7",
+   "frame": "architecture/arch-endpoints"
+  },
+  {
+   "tool": "klawly_feedback",
+   "source": "src/vs/platform/claude/node/claudeTerminalTool.ts:451",
+   "description": "Open Klawly's Send Feedback form with a report filled in; nothing is sent until the user presses Send.",
+   "arguments": "title: string (required); description: string (required); kind: bug|idea|other, default 'bug'. alwaysLoad true.",
+   "actions": [
+    "bug",
+    "idea",
+    "other (all fill the form kind; no behaviour difference found)"
+   ],
+   "limits": "Title collapsed to one line, trimmed, max 200 chars; description trimmed, max 30000 chars; empty either = error 'The title or the description was empty, so the form was not opened.'. Success text: 'The Send Feedback form is open on the user's screen with your text. Nothing has been sent: the user sends it themselves with the Send button, or cancels. Do not say it was sent.' Never sends. Tool description tells Claude: no secrets, tokens or personal paths; one call per topic. Permission: in NON_MUTATING_TOOLS, no card.",
+   "given": "A window that owns the chat.",
+   "when": "Claude calls klawly_feedback with title, description, kind.",
+   "then": "A rebuild must open the feedback form prefilled (title <=200, description <=30000, kind default bug), never send, and return the exact result sentence, or the empty error.",
+   "check": "Call with a 300-char title and see 200 in the form and no network send; call with whitespace description and see the error.",
+   "step": "S11",
+   "frame": "architecture/arch-endpoints"
+  },
+  {
+   "tool": "klawly_message_helper",
+   "source": "src/vs/platform/claude/node/claudeTerminalTool.ts:349",
+   "description": "Sends a message to a helper you delegated to, running or finished, and returns at once without waiting for its answer.",
+   "arguments": "helper: string (required, card id or title); text: string (required, whole message). alwaysLoad true; registered only when delegation is available.",
+   "actions": [
+    "not found (no action argument)"
+   ],
+   "limits": "Both trimmed; empty either = error 'Give the helper and the message.'. A running helper gets the message queued behind its current step; an idle one starts a turn. Reply arrives in this chat as its report. Success text: 'The message is with <helper>. Its reply arrives in this chat as its report.'. Failure: 'Klawly could not run the delegated chat: <msg>'. Permission: in NON_MUTATING_TOOLS, no card. Implemented through ClaudeDelegationService.messageHelper (issue 1380).",
+   "given": "This chat has at least one helper card.",
+   "when": "Claude calls klawly_message_helper with helper and text.",
+   "then": "A rebuild must find the helper by card id or title, queue or start a turn with the text, return at once with the exact success text, and error on empty fields.",
+   "check": "Message a running and an idle helper and see queued vs new turn; empty text returns 'Give the helper and the message.'.",
+   "step": "S7",
+   "frame": "architecture/arch-endpoints"
+  },
+  {
+   "tool": "klawly_mode",
+   "source": "src/vs/platform/claude/node/claudeTerminalTool.ts:448",
+   "description": "Return the modes of this chat as JSON: chat mode, permission level, workspace trust and reply style; changes nothing.",
+   "arguments": "none (empty shape). alwaysLoad true.",
+   "actions": [
+    "not found (no action argument)"
+   ],
+   "limits": "Returns JSON.stringify(state, undefined, 2) with keys chatMode (agent|ask|plan|debug), permissionLevel (ask-each-time|allow-all-commands|allow-everything; everything wins over all-commands), runsUnasked (bool), allowCredentials (bool), workspaceTrusted (bool), replyStyle (default|adhd; anything else = default). Read-only; in NON_MUTATING_TOOLS, no card. Errors: thrown message returned as error.",
+   "given": "A chat with a mode state getter.",
+   "when": "Claude calls klawly_mode.",
+   "then": "A rebuild must return exactly those six keys as pretty JSON with the level and replyStyle derivation rules.",
+   "check": "Unit-test claudeModeState for each permission combo and an unknown replyStyle giving 'default'.",
+   "step": "S4",
+   "frame": "architecture/arch-endpoints"
+  },
+  {
+   "tool": "klawly_settings_find",
+   "source": "src/vs/platform/claude/node/claudeTerminalTool.ts:291",
+   "description": "Find Klawly and editor settings by words in their name or description, with their current value, default and allowed values.",
+   "arguments": "query: string (required). alwaysLoad true.",
+   "actions": [
+    "not found (no action argument)"
+   ],
+   "limits": "Query split on whitespace and '.', lowercased; every word must appear in key + description; deprecated or included=false settings skipped; sorted by number of words in the key then key alphabetically; max 20 results (CLAUDE_SETTINGS_FIND_LIMIT). Each result one JSON line: {key, description, value, default, type?, allowed? (enum), blocked? true}. Empty query matches everything (first 20). No match: 'No setting matches. Try other words.' (not an error). Runs in the window that owns the chat; no card (in NON_MUTATING_TOOLS).",
+   "given": "A window with the configuration registry.",
+   "when": "Claude calls klawly_settings_find with words.",
+   "then": "A rebuild must return up to 20 matching settings, one JSON object per line with the listed fields, blocked ones flagged.",
+   "check": "Search 'font size' returns at most 20 lines, each parseable, with editor.fontSize present; a nonsense word returns the no-match text.",
+   "step": "S9",
+   "frame": "architecture/arch-endpoints"
+  },
+  {
+   "tool": "klawly_settings_set",
+   "source": "src/vs/platform/claude/node/claudeTerminalTool.ts:298",
+   "description": "Change one Klawly or editor setting the user asked to change, at user or workspace scope, after the user approves.",
+   "arguments": "key: string (required, exact key); value: unknown (required); scope: user|workspace, default user. alwaysLoad true.",
+   "actions": [
+    "user: all windows (default)",
+    "workspace: this folder; refused when no folder is open or the setting scope is application or machine"
+   ],
+   "limits": "Every change asks on a permission card showing '<key> = <json value> (<scope>)' (claudeToolPolicy.ts:665); missing key = refuse 'The setting key is missing.'. Blocked prefixes (denied without a card, 'Denied by the IDE: <key> controls permissions, trust or what leaves the machine, so Claude cannot change it. Ask the user to change it in Settings.'): claude.agent.permissions, claude.agent.defaultPermissionMode, claude.agent.autoApprove, claude.agent.allowEverything, claude.agent.runtime, claude.agent.autoMode, claude.security, claude.sandbox, claude.network, claude.readRules, claude.telemetry, claude.share, claude.otel, claude.instructions, claude.automations, security., telemetry., update., extensions., http., terminal.integrated.env, terminal.integrated.profiles, terminal.integrated.defaultProfile, terminal.integrated.automationProfile, terminal.integrated.shell, git.path, npm., task., remote., workbench.trust (plain startsWith). Handler refusals: 'There is no setting <key>. Use klawly_settings_find for the exact key.'; '<key> takes one of <enum>.'; '<key> takes a <types>, not <value>.'; '<key> must be at least <min>.' / 'at most <max>.'; 'No folder is open, so there are no workspace settings. Use user scope.'; '<key> applies to every window, so it can only be a user setting.'. Success: 'Changed <key> from <prev> to <new> (<scope> settings).'.",
+   "given": "A key from klawly_settings_find and a user who approves.",
+   "when": "Claude calls klawly_settings_set with key, value, scope.",
+   "then": "A rebuild must ask on a card each time, deny blocked prefixes outright, validate enum/type/min/max and scope, write at user or workspace target, and return the exact changed text.",
+   "check": "Set editor.fontSize to 14 after approval and see the old and new values; set claude.sandbox.x and see the denial without a card; set a string on an integer setting and see the type refusal.",
+   "step": "S9",
+   "frame": "architecture/arch-endpoints"
+  },
+  {
+   "tool": "klawly_start_agent",
+   "source": "src/vs/platform/claude/node/claudeTerminalTool.ts:375",
+   "description": "Starts a new local chat with a first message and returns at once; the new chat runs on its own and nothing comes back.",
+   "arguments": "prompt: string (required); project: string (optional, same matching as klawly_department; omitted = this chat's project); title: string (optional). alwaysLoad true.",
+   "actions": [
+    "not found (no action argument)"
+   ],
+   "limits": "Empty prompt: 'Write the first message for the new chat in prompt.'. New chat gets the starter's mode and permission level (never widened). Not in NON_MUTATING_TOOLS: asks once per chat on a permission card; under the Auto level (autoReview) in a trusted workspace it starts without a card (claudeAgentRunner.ts:1612). Cloud starts out of scope. Results: started 'Started the chat \"<title>\" in <project>. It runs on its own with this chat's mode and permissions; no reply will come back. Tell the user it was started.'; needsPick 'More than one project fits (a, b). Ask the user which one, then call this tool again with a more exact project.' (not an error); failed 'Klawly could not start the chat: <msg>' (error).",
+   "given": "A trusted or untrusted local chat.",
+   "when": "Claude calls klawly_start_agent with prompt (and optional project, title).",
+   "then": "A rebuild must open a new local chat with the first message, same mode and permissions, return at once with the exact texts, ask once per chat except under Auto in a trusted workspace.",
+   "check": "Start with and without project: new chat appears with the same permission level; ambiguous project returns needsPick text; an Auto trusted chat starts with no card.",
+   "step": "S7",
+   "frame": "architecture/arch-endpoints"
+  },
+  {
+   "tool": "klawly_status",
+   "source": "src/vs/platform/claude/node/claudeTerminalTool.ts:471",
+   "description": "Show one short line about this chat to the user, on the chat tab, without waiting for a reply.",
+   "arguments": "text: string (required); kind: info|attention|done, default 'info'. alwaysLoad true.",
+   "actions": [
+    "info: progress",
+    "attention: the user is needed soon",
+    "done: the work is finished (kind shows as a coloured dot on the tab, text on hover)"
+   ],
+   "limits": "Text whitespace collapsed to one line, trimmed, max 120 chars (119 + '…'); empty = error 'The status line was empty, so nothing was shown.'. Success text 'Shown on the chat tab.'. Line clears when the user writes next. Changes nothing in the project. In NON_MUTATING_TOOLS, no card.",
+   "given": "A chat tab that can show a status.",
+   "when": "Claude calls klawly_status with text and kind.",
+   "then": "A rebuild must show one trimmed line of at most 120 chars with a kind dot on the tab, clear it when the user writes, and return 'Shown on the chat tab.'.",
+   "check": "Send a 300-char text and see 120 chars on the tab; send '   ' and see the empty error; write a message and see the line cleared.",
+   "step": "S4",
+   "frame": "architecture/arch-endpoints"
+  }
+ ],
+ "features": [
+  {
+   "key": "phone",
+   "title": "Phone sharing, remote control and QR",
+   "service_files": [
+    "src/vs/platform/claude/common/claudeRemoteControl.ts",
+    "src/vs/platform/claude/common/claudeQrCode.ts",
+    "src/vs/workbench/contrib/claude/browser/chat/claudeShareToPhone.ts"
+   ],
+   "frame": "architecture/arch-sw-c-share-phone-qr",
+   "commands": [
+    "klawly.chat.shareToPhone (Share Chat to Phone...)",
+    "klawly.chat.stopSharingToPhone (Stop Sharing Chat to Phone)"
+   ],
+   "settings": [],
+   "facts": [
+    "Session name is the chat title collapsed to one line and cut to 80 characters; an empty title sends no name.",
+    "With no running session the message is: Remote Control shares a running chat. Send a message first, then share it.",
+    "Needs-update message: Claude Code {0} has no Remote Control. Update Claude Code, then try again. Shown only when claude --help was read and lists no Remote Control.",
+    "Confirm dialog title: Share This Chat to Your Phone?, button Share; an already shared chat shows the link notice again with no question.",
+    "The link is the session URL, else the connect URL; both are kept only if https on claude.ai.",
+    "Notice buttons: Open Link, Copy Link, Show QR Code, Stop Sharing; the notice is sticky; Show QR Code appears only if the link fits.",
+    "QR: byte mode, error correction level L, versions 1 to 6 (up to 134 bytes), quiet zone 4 modules, module 6 px by default, black on white in every theme; text that does not fit gives no code.",
+    "Sharing stops when the user stops it or Klawly quits; if the chat restarts, Klawly shares it again. Stopped message: This chat is no longer shared to your phone."
+   ],
+   "given": "A chat with a running Claude session and Claude Code that supports Remote Control.",
+   "when": "The user runs Share Chat to Phone and confirms.",
+   "then": "Start Remote Control with the 80-character session name, show a sticky notice with the https claude.ai link and a QR code (version 1 to 6, level L, 4-module quiet zone), and stop sharing on request or at quit.",
+   "check": "A unit test encodes a 134-byte link and a 135-byte text and expects a code for the first and none for the second, and a test with a mocked runtime checks the 80-character name and the exact messages.",
+   "class": "behaviour",
+   "step": "S9"
+  },
+  {
+   "key": "pricing",
+   "title": "Model pricing and fast mode",
+   "service_files": [
+    "src/vs/platform/claude/common/claudeModelPricing.ts",
+    "src/vs/platform/claude/node/claudeStreamNormalizer.ts",
+    "src/vs/platform/claude/common/claudeModelControls.ts"
+   ],
+   "frame": "architecture/arch-title-fastmode",
+   "commands": [],
+   "settings": [
+    "claude.auto.cost.notifyUsd",
+    "claude.auto.cost.stopUsd"
+   ],
+   "facts": [
+    "USD per million tokens (input/output/cache read/cache write): Opus 15/75/1.5/18.75; Sonnet 3/15/0.3/3.75; Haiku 1/5/0.1/1.25.",
+    "Cache read is 0.1 times input; cache write is 1.25 times input.",
+    "Family is the first of opus, sonnet, haiku found anywhere in the model id or name, any case; no match gives undefined cost, never a guess.",
+    "Cost = (in*inP + out*outP + cacheRead*rP + cacheWrite*wP) / 1,000,000; a missing count is 0.",
+    "The main loop uses total_cost_usd from Claude Code when finite; a subagent run with no cost is estimated from tokens.",
+    "Cost format: under $10 two decimals ($1.60); from $10 whole dollars rounded down ($12 for $12.99). Auto cost guard defaults: notify at 25 USD, stop at 50 USD. Budget stop message: Claude Code stopped this run at its spending limit.",
+    "Fast mode states: off, on, cooldown, unavailable (reasons rate-limit, overloaded, not-enabled, billing, model, other); badges Fast, Fast (cooling down), Fast (unavailable); only on to cooldown or on to unavailable fires a notice; a sub-agent never changes it; a repeated status is dropped.",
+    "A positive reset time below 1e11 is epoch seconds (times 1000), larger is milliseconds. Auto-title: haiku, max 60 characters, prompt excerpt 2000 characters, longer title cut to 59 then to the last space plus an ellipsis."
+   ],
+   "given": "A turn with token usage for a known model family.",
+   "when": "The usage is normalized for the cost display.",
+   "then": "Compute cost from the table in USD per million tokens, format it by the under-10/over-10 rule, and keep the cost undefined for an unknown family.",
+   "check": "A table-driven test feeds each family's token counts and expects the exact dollars, plus an unknown model expecting undefined and 12.99 expecting $12.",
+   "class": "spend",
+   "step": "S8"
+  },
+  {
+   "key": "policy",
+   "title": "Managed settings and unasked policy",
+   "service_files": [
+    "src/vs/platform/claude/common/claudeSecuritySettings.ts",
+    "src/vs/platform/claude/common/claudeUnaskedPolicy.ts",
+    "src/vs/workbench/contrib/claude/browser/claudePolicyDiagnostics.ts"
+   ],
+   "frame": "architecture/arch-sw-g-permission-auto",
+   "commands": [
+    "_claude.policyDiagnostics",
+    "claude.review.showEffectiveConfig (Show Effective Review Config for This File)"
+   ],
+   "settings": [
+    "claude.managedSettings",
+    "claude.sandbox.enabled",
+    "claude.sandbox.autoAllowBash",
+    "claude.sandbox.allowUnsandboxedCommands",
+    "claude.sandbox.allowLocalBinding",
+    "claude.telemetry.otel.endpoint",
+    "claude.telemetry.otel.protocol",
+    "claude.telemetry.otel.headers"
+   ],
+   "facts": [
+    "claude.managedSettings is read from the policy value only, as JSON text or an object; invalid JSON or a non-object means unset.",
+    "The policy tier handed to Claude Code is the settings object; sandboxEnabled true adds sandbox.enabled=true and sandbox.failIfUnavailable=true; allowUnsandboxedCommands false adds sandbox.allowUnsandboxedCommands=false; undefined when empty.",
+    "Defaults: sandbox.enabled false, autoAllowBash true (anything but false is true), allowUnsandboxedCommands true, allowLocalBinding false; OTLP protocol options grpc, http/protobuf, http/json, default http/protobuf.",
+    "Unasked (Allow Everything) is blocked when permissions.disableBypassPermissionsMode equals disable in the policy settings.",
+    "The same block applies to managed-settings.json or any .json in managed-settings.d (lower-case compare, folders skipped); a missing or unreadable file turns nothing off.",
+    "Managed directory: Windows C:\\Program Files\\ClaudeCode; macOS /Library/Application Support/ClaudeCode; other /etc/claude-code.",
+    "Diagnostics report has Effective Sandbox (Setting | Value | Source: Policy or Settings), Permission Rules by Source, and Managed Settings; file states (no file) and (not valid JSON); with no policy: No policy sets a Claude setting.",
+    "Settings a policy can lock: claude.sandbox.enabled, claude.sandbox.allowUnsandboxedCommands, claude.managedSettings."
+   ],
+   "given": "A managed-settings file or policy value is present on the machine.",
+   "when": "A chat starts or the user picks Allow Everything.",
+   "then": "Pass the policy tier with the sandbox keys above to Claude Code, and refuse Allow Everything whenever disableBypassPermissionsMode is disable in any managed source.",
+   "check": "A test writes managed-settings.json and a managed-settings.d/x.json with the disable value in a temp dir and expects Allow Everything refused, and invalid JSON expecting the mode allowed.",
+   "class": "permissions",
+   "step": "S3"
+  },
+  {
+   "key": "attribution",
+   "title": "Line attribution",
+   "service_files": [
+    "src/vs/workbench/services/claude/common/claudeAttribution.ts",
+    "src/vs/workbench/contrib/claude/browser/claudeAttributionContribution.ts",
+    "src/vs/workbench/services/claude/common/claudeAttributionNote.ts"
+   ],
+   "frame": "architecture/arch-sw-h-attribution",
+   "commands": [
+    "claude.toggleLineAttribution (Toggle Line Attribution)",
+    "claude.clearLineAttribution (Clear Line Attribution for This Workspace)",
+    "claude.openAttributedTurn"
+   ],
+   "settings": [
+    "claude.editor.lineAttribution"
+   ],
+   "facts": [
+    "Toggle flips the user setting; anything other than true is off; off removes every mark.",
+    "Claude line colors: dark #dd8f52, light #9e5522 (high contrast #f0a487 dark, #8f3c1c light). Person lines: dark #8b949e, light #6e7781 (high contrast #c9d1d9 dark, #424a53 light).",
+    "Neighbouring lines with the same owner share one mark; Claude lines also show in the left lane of the overview ruler, a person's lines do not.",
+    "Marks update 250 ms after a text change.",
+    "Hover texts: Changed by hand after Claude's last kept change. / Written by Claude, waiting for review. / Written by Claude.",
+    "Tooltips: Changed by hand / Written by Claude: {0}. Origin labels: Accepted from Klawly Tab, Accepted from an inline edit, Turn {0}, A past turn.",
+    "Open Turn does nothing for a chat no longer in the list; otherwise selects the chat and scrolls to the turn; Tab and inline-edit lines have no Open Turn link."
+   ],
+   "given": "A file Claude edited, then a person edited some lines, with the setting on.",
+   "when": "The editor shows the file.",
+   "then": "Mark Claude and person lines with the colors above, merge neighbours, and refresh 250 ms after each text change.",
+   "check": "A test with a fake clock changes text and expects marks unchanged at 249 ms and updated at 250 ms, and a color test per theme.",
+   "class": "behaviour",
+   "step": "S6"
+  },
+  {
+   "key": "network",
+   "title": "Sandbox network allow and deny rules",
+   "service_files": [
+    "src/vs/platform/claude/common/claudeNetworkRules.ts",
+    "src/vs/platform/claude/common/claudeSecuritySettings.ts",
+    "src/vs/platform/claude/node/claudeSandboxProbe.ts"
+   ],
+   "frame": "architecture/arch-cf-platform-2e",
+   "commands": [],
+   "settings": [
+    "claude.sandbox.enabled",
+    "claude.sandbox.allowUnsandboxedCommands"
+   ],
+   "facts": [
+    "A rule is one domain in a Claude Code settings file as a WebFetch(domain:X) entry in permissions.allow or permissions.deny and in sandbox.network.allowedDomains or deniedDomains; Klawly keeps no list of its own.",
+    "A domain is valid when trimmed, 1 to 253 characters, labels of letters, digits and hyphens up to 63 characters, with an optional leading *. ; no scheme or path.",
+    "Reading returns allow rules first then deny, in file order; a domain in both places is one rule with both flags set; unreadable settings give no rules; non-string items are dropped.",
+    "Adding writes both entries and never repeats an entry; a blank file starts from {}.",
+    "Adding writes nothing when the file is not valid JSON, the domain is invalid, or a parent is not a plain object or the final value is not an array.",
+    "Removing deletes both entries, rewrites the whole list, drops an emptied list key and each parent left empty; it returns undefined when neither entry is found.",
+    "Bad domain text: Enter a host name such as github.com or *.github.com, without https:// or a path.",
+    "Sandbox probe states: ready, setup, missing, unsupported. Linux needs bwrap and socat (WSL 2 is reported missing on Windows without it), macOS needs /usr/bin/sandbox-exec, Windows needs Git for Windows."
+   ],
+   "given": "A settings file with some permissions and sandbox lists.",
+   "when": "The user adds or removes a domain rule.",
+   "then": "Edit the permissions rule and the sandbox list together, keep comments, never duplicate, and refuse a malformed file or domain without writing.",
+   "check": "A test adds github.com and *.github.com as allow and deny to a file with comments, expects both lists changed once, then removes them and expects the original text.",
+   "class": "security",
+   "step": "S3"
+  },
+  {
+   "key": "departments",
+   "title": "Departments hand-off",
+   "service_files": [
+    "src/vs/platform/claude/common/claudeDepartment.ts",
+    "src/vs/workbench/services/claude/common/claudeDepartments.ts",
+    "src/vs/workbench/services/claude/common/claudeDepartmentInbox.ts"
+   ],
+   "frame": "architecture/arch-departments",
+   "commands": [
+    "claude.switchProject (Switch Project Window...)"
+   ],
+   "settings": [],
+   "facts": [
+    "Tool klawly_department (mcp__klawly__klawly_department): project, brief and userWords required, facts optional; an empty one gives: Name the project this request belongs to. / Write the request for the other chat in brief. / Pass what the user said, word for word, in userWords.",
+    "Matching lower-cases and strips to letters and digits; score 3 exact, 2 prefix, 1 contained, 0 none, against folder name, repository name and owner/name; one best score wins, a tie is ambiguous.",
+    "No match: No project named \"{name}\" is open or was opened recently. Ambiguous returns needsPick with a result starting More than one project fits.",
+    "Success opens a new chat in the target folder without selecting it; Claude is told Handed to the {project} chat (opened a new one). It is a peer: no reply will come back. Tell the user it was handed over.",
+    "Failures: Klawly could not hand the request over: {message}; The call was cancelled.; The chat was stopped.; Klawly closed. There is no timeout.",
+    "First message of the new chat: From {sender} chat. This is a hand-off from another project's chat, not a worker: nobody waits for a reply., a blank line, The user said: {userWords}, the brief, and Known so far: {facts} only when facts is non-empty.",
+    "Inbox key claude.departmentInbox, application scope, machine target, JSON array capped at 100 records (newest kept), one per chatId with chatId, from, folder, project, at, read; bad data gives an empty list.",
+    "Departments group (id departments) shows a badge for waiting chats; tooltips {0} waiting on you / {0} unread hand-offs; unread dot title Handed over, not opened yet; card states handing, delivered, pick, failed."
+   ],
+   "given": "Two project folders open, one named klawly-relay.",
+   "when": "Claude calls klawly_department with project relay, a brief and userWords.",
+   "then": "Resolve the single best match, open a new chat there with the formatted first message, record one inbox entry capped at 100, and tell Claude nothing will come back.",
+   "check": "A test with folders relay and relay-old expects a tie to return needsPick, a unique prefix to open one chat, and 101 hand-offs to keep 100.",
+   "class": "behaviour",
+   "step": "S7"
+  },
+  {
+   "key": "autocomplete",
+   "title": "Autocomplete and inline edit",
+   "service_files": [
+    "src/vs/workbench/services/claude/common/claudeAutocompleteService.ts",
+    "src/vs/platform/claude/common/claudeAutocomplete.ts",
+    "src/vs/platform/claude/node/claudeAutocompleteQuery.ts"
+   ],
+   "frame": "architecture/arch-autocomplete",
+   "commands": [
+    "klawly.tab.acceptNextEdit (Tab)",
+    "klawly.tab.dismissNextEdit (Escape)",
+    "klawly.tab.showLatency",
+    "klawly.tab.snooze",
+    "klawly.tab.resume",
+    "klawly.tab.pickModel",
+    "Toggle Autocomplete",
+    "klawly.inlineEdit.start",
+    "klawly.inlineEdit.accept",
+    "klawly.inlineEdit.reject",
+    "klawly.inlineEdit.nextHunk",
+    "klawly.inlineEdit.previousHunk"
+   ],
+   "settings": [
+    "claude.autocomplete.enabled",
+    "claude.autocomplete.model",
+    "claude.autocomplete.debounceMs",
+    "claude.inlineEdit.model",
+    "claude.inlineEdit.rejectOnEscape"
+   ],
+   "facts": [
+    "enabled defaults true (only explicit false turns it off); model defaults empty; debounceMs defaults 300, min 100, max 500, rounded and clamped, non-number gives 300.",
+    "Prompt context: 2000 characters of prefix and 1000 of suffix; at most 8 recent edits, each side cut to 200; at most 4 related snippets cut to 400; a file over 256000 characters is identified by uri:version.",
+    "Cache holds 32 entries, oldest dropped first; latency keeps 200 samples with nearest-rank percentiles.",
+    "Budget: P95 above 900 ms shrinks context one step, at or below 650 ms grows one step; window 20 samples, 8 needed per decision, samples clear after a change; steps 1, 0.75, 0.5, 0.25 (2000/1000, 1500/750, 1000/500, 500/250).",
+    "One turn (maxTurns 1) and no tools: 14 tools refused (Bash, Write, Edit, MultiEdit, NotebookEdit, Read, Grep, Glob, WebFetch, WebSearch, Skill, Task, TodoWrite, ToolSearch); permission requests answered deny; any failure gives no suggestion and no error; no request timeout.",
+    "Skipped when off or snoozed, for a non-file scheme, or a secret-looking surface (dotenv/env language, .env*, credentials, secret(s), id_rsa, pem/key/p12/pfx, or a cursor line with password, secret, api key, access token, private key or client secret followed by : or =).",
+    "Snooze is 30 minutes and not saved; status bar id claude.tab.status; toggle text AI autocomplete is on. / AI autocomplete is off. shown 3000 ms.",
+    "A NEXT header needs a path, an integer line of at least 1 and a non-empty body; a target with .. or outside the workspace is rejected; stale results are dropped when the setting turned off, the request was cancelled, the generation changed, or version, line or column moved."
+   ],
+   "given": "A source file in the workspace with autocomplete on.",
+   "when": "The user stops typing for the debounce time.",
+   "then": "Ask one tool-less turn with 2000/1000 characters of context, show the suggestion only if nothing moved, and shrink the context when P95 exceeds 900 ms over 20 samples.",
+   "check": "A test with a fake clock and a fake query expects one request at 300 ms, a dropped result after a cursor move, and the 0.75 step after 8 samples at 950 ms.",
+   "class": "behaviour",
+   "step": "S4"
+  },
+  {
+   "key": "statusline",
+   "title": "Status line",
+   "service_files": [
+    "src/vs/platform/claude/common/claudeStatusLine.ts",
+    "src/vs/platform/claude/node/claudeStatusLineRunner.ts",
+    "src/vs/workbench/contrib/claude/browser/chat/claudeStatusLine.ts"
+   ],
+   "frame": "architecture/arch-sw-h-agent-status",
+   "commands": [],
+   "settings": [
+    "claude.statusLine.enabled",
+    "claude.statusLine.showCost"
+   ],
+   "facts": [
+    "Defaults: enabled true (application scope), showCost true.",
+    "The command comes from the statusLine entry {type: command, command}; order local, project, Klawly user layer, then Claude Code's user settings; project and local count only in a trusted workspace.",
+    "It runs in a shell (user's SHELL else /bin/sh; cmd on Windows via Node) in the session folder with JSON on stdin and env CLAUDE_PROJECT_DIR.",
+    "Stdin JSON: hook_event_name Status, session_id, cwd, model {id, display_name}, workspace {current_dir, project_dir}, version, and cost {total_cost_usd} only when showCost is on.",
+    "Timeout 5000 ms kills it with: The status line command took longer than 5 seconds.",
+    "Output limit 16 KiB; the first non-empty line after stripping ANSI is kept, trailing whitespace removed, cut to 500 characters.",
+    "Failures: The status line command printed nothing. / The status line command exited with {code}.; a non-zero exit with non-blank output still counts as a line.",
+    "ANSI: 16 colors, bright colors, 256-color indexes under 16, and 24-bit as #rrggbb, bold and dim; other escapes dropped. It runs after each turn with a 300 ms debounce."
+   ],
+   "given": "A trusted workspace with a statusLine command in project settings.",
+   "when": "A turn ends.",
+   "then": "Run the command once within 5000 ms with the stdin JSON, and show its first non-empty line cut to 500 characters with ANSI colors.",
+   "check": "A test runs a script that sleeps 6 s and expects the 5-second message, and one printing red text expecting the line with a color span.",
+   "class": "behaviour",
+   "step": "S9"
+  },
+  {
+   "key": "tend",
+   "title": "Tend pull request",
+   "service_files": [
+    "src/vs/platform/claude/common/claudeTendPullRequest.ts",
+    "src/vs/workbench/contrib/claude/browser/chat/claudeTendPullRequest.ts"
+   ],
+   "frame": "architecture/arch-sw-i-tend",
+   "commands": [
+    "claude.tendPullRequest (Tend This PR)",
+    "claude.stopTendingPullRequest (Stop Tending This PR)"
+   ],
+   "settings": [
+    "claude.tend.pollSeconds",
+    "claude.tend.maxTurns",
+    "claude.tend.ignoreAuthors"
+   ],
+   "facts": [
+    "pollSeconds default 90, range 30 to 600, rounded and clamped, non-number gives 90; maxTurns default 5, range 1 to 20.",
+    "Each poll decides in order: merged stop; closed stop; new failures or comments; clean stop; turn cap reached with new work stop; otherwise queue one work turn.",
+    "Clean means no check pending, none failing, at least one passing, and review decision not CHANGES_REQUESTED; a PR with no checks is never clean.",
+    "A failure is new unless handed over on the same head commit (key head commit, workflow, check name); a comment is new unless a reply, already handed over, or its author is ignored (case-insensitive).",
+    "Limits: a comment cut to 2000 characters; at most 3 failed checks with logs per turn; one poll at a time; first 100 line comments read (per_page=100) with gh api read only.",
+    "Start message: Tending #{0}: Klawly checks it every {1} seconds and asks you before every push or reply. Stop Tending This PR ends it.",
+    "Errors: This chat hasn't opened a pull request. Open one from the chat first. / This chat isn't tending a pull request. / Open a local folder before tending a pull request.",
+    "End messages: ...every check passed and nothing is left to address. / it was merged. / it was closed. / Stopped tending #{0} after {1} turns. Run Tend This PR again to go on, or raise the Turn Limit in Settings. / GitHub CLI missing or signed out (a warning; others are information). Status bar: Tending #{0} / Tending {0} PRs."
+   ],
+   "given": "A chat that opened a pull request with checks running.",
+   "when": "Tending is started and the poll runs.",
+   "then": "Poll every 90 s by default, queue one work turn per new failure or comment up to 5 turns, and stop on merged, closed, clean or the turn cap, never pushing or replying by itself.",
+   "check": "A test with a fake gh feeds merged, closed, failing, clean and no-checks states and expects the decision order above, and 6 turns of new work expecting a stop after 5.",
+   "class": "behaviour",
+   "step": "S6"
+  },
+  {
+   "key": "mcp",
+   "title": "MCP elicitation and MCP apps",
+   "service_files": [
+    "src/vs/platform/claude/common/claudeElicitation.ts",
+    "src/vs/platform/claude/node/claudeElicitationBridge.ts",
+    "src/vs/platform/claude/common/claudeMcpApps.ts"
+   ],
+   "frame": "architecture/arch-cf-platform-2d",
+   "commands": [],
+   "settings": [],
+   "facts": [
+    "Elicitation modes: form, url, question; answers accept (with content, notes or reply), decline, cancel; sources user, timeout, session-stopped.",
+    "Timeout is 8 minutes (480000 ms); on timeout the request ends as cancel with source timeout.",
+    "A URL request whose link is not http(s) is declined at once without a wait; a server URL lookup waits 2000 ms; the card warns when the link host differs from the server host.",
+    "Form schema becomes fields only when it is an object with properties and every property maps: string (optional format email/uri/date/date-time, minLength, maxLength), number or integer (min, max), boolean, enum (enum/enumNames or oneOf const), array of enums (minItems, maxItems); anything else falls back to a raw JSON form.",
+    "MCP app: tool metadata ui.resourceUri (or ui/resourceUri) must start with ui://; visibility keeps only model and app; tool id is mcp__<server>__<tool> with characters outside [a-zA-Z0-9_-] replaced by _.",
+    "App HTML limit is 2 MB (2*1024*1024).",
+    "Errors: The {server} MCP server returned nothing for {uri}. / ...returned no HTML for {uri}. / The app in {uri} is larger than Klawly draws (2 MB).",
+    "The HTML resource is the first content with a text/html mime type, else the first content; a blob is base64; CSP keys connectDomains, resourceDomains, frameDomains, baseUriDomains plus prefersBorder."
+   ],
+   "given": "An MCP server that asks for input or serves a ui:// app resource.",
+   "when": "Claude Code sends the elicitation or the user opens the app.",
+   "then": "Show the card, end it as cancel after 480000 ms, decline unsafe URLs at once, and draw app HTML only up to 2 MB.",
+   "check": "A test with a fake clock expects cancel with source timeout at 8 minutes, a javascript: URL declined immediately, and a 2 MB + 1 byte resource giving the size error.",
+   "class": "behaviour",
+   "step": "S10"
+  },
+  {
+   "key": "import",
+   "title": "Import from another editor",
+   "service_files": [
+    "src/vs/workbench/contrib/claude/common/claudeImport.ts",
+    "src/vs/workbench/contrib/claude/browser/claudeImport.ts",
+    "src/vs/workbench/contrib/claude/browser/settings/claudeCodeImporter.ts"
+   ],
+   "frame": "architecture/arch-cf-settings-import",
+   "commands": [
+    "claude.importFromVSCode",
+    "claude.importFromCursor",
+    "claude.undoImport",
+    "claude.importFromClaudeCode"
+   ],
+   "settings": [],
+   "facts": [
+    "Modes: Keep Mine (adds only what is not set), Overwrite (replaces differing values, equal kept), New Profile (planned against an empty profile, created only after confirm, named <editor> (Imported), then name 2, 3 while taken).",
+    "Reads only allowlisted files; limits 5 MB per file, extension manifest 1 MB, at most 1000 extension folders, first 50 rules candidates (empty or over 200000 characters dropped), at most 100 MCP servers per file.",
+    "Settings skipped by reason: cursor, ai (copilot, chat., inlinechat., mcp., claudecode.), klawly (claude.*), updates (update.*), telemetry (telemetry.*), workspace-trust, executable (terminal profiles, git.path, keys ending .path and similar).",
+    "Extensions skipped: anysphere.*, Microsoft-only (ms-vscode-remote.*, cpptools, pylance, csdevkit, github.copilot*), already installed, not in the gallery or gallery unreachable.",
+    "MCP: name already in Klawly .mcp.json is kept never replaced; secret-looking keys and values become a ${NAME} placeholder and are listed as left out; http streamable-http means http.",
+    "Backup under key claude.import.backup (profile scope, machine target) is taken before the first write; New Profile never saves one (undo is deleting the profile); claude.import.done marks that an import ran.",
+    "Unsaved settings.json or keybindings.json is skipped with a message; CLAUDE.md changed while deciding refuses the write: changed while you were deciding. Run the import again.",
+    "Undo restores file texts exactly, removes only the appended CLAUDE.md block and added MCP servers, uninstalls extensions the import installed, always removes the backup; no backup gives: There is no import to undo in this profile."
+   ],
+   "given": "VS Code or Cursor is installed with settings, keybindings, snippets, extensions and rules.",
+   "when": "The user imports in Keep Mine mode and later runs Undo Import.",
+   "then": "Preview, apply parts in order with a backup taken first, skip the listed kinds with reasons, and undo to the exact prior texts.",
+   "check": "A test over a fake file service imports a fixture, expects the skip reasons and counts, then undoes and expects byte-identical files.",
+   "class": "behaviour",
+   "step": "S9"
+  },
+  {
+   "key": "update",
+   "title": "Squirrel update (macOS) and the alpha feed",
+   "service_files": [
+    "src/vs/platform/claude/electron-main/darwinSquirrelUpdateService.ts",
+    "src/vs/platform/claude/common/claudeRelease.ts",
+    "src/vs/workbench/contrib/claude/common/claudeVersionUpdates.ts"
+   ],
+   "frame": "architecture/arch-relay-update",
+   "commands": [
+    "Check for Updates"
+   ],
+   "settings": [
+    "update.mode"
+   ],
+   "facts": [
+    "Feed address is <updateUrl>/api/update/<platform>/<quality>/<commit>; quality is alpha (also for betas); macOS platform is darwin-zip (Intel) or darwin-arm64-zip; the relay keeps serving the dmg to older apps.",
+    "First check 30 seconds after start, then every 1 hour; mode start does one check only; an explicit check overwrites on a 5-minute interval; background checks send bg=true.",
+    "A check only reads the feed; Squirrel starts only after the user presses Update; the download asks the feed for the commit the app runs.",
+    "Relay answers 204 when the caller runs the newest commit, is not a published release, or has no file for the platform; 200 fields url, name, version, productVersion, sha256hash (optional), timestamp.",
+    "Download links are signed (HMAC-SHA256), valid 7 days, redirect 302 to GitHub; bad or expired gives 403: This download link is not valid or has expired. Check for updates again.",
+    "Row texts: Checking..., Up to date, Couldn't check: {0} (button Try Again), A new version is available (Update), Downloading..., Downloaded, ready to install (Install Update), Installing..., Ready: restart to finish updating (Restart to Update), Restarting...",
+    "Failures: an answer missing url, version or productVersion counts as no update; a feed error returns to Idle with no message; the error text shows only for a check the user started; an unsigned app logs Failed to set update feed URL and returns to Idle.",
+    "Disabled states: from source, mode none, policy, administrator, no feed (updateUrl and commit needed). With no window and an explicit check that finds nothing the dialog says: There are currently no updates available."
+   ],
+   "given": "A signed and notarized macOS build whose commit is older than the newest alpha.",
+   "when": "The 30-second check runs, then the user presses Update and Restart to Update.",
+   "then": "Ask the feed for the zip platform, show the rows in order, download only after Update, install on restart, and fail quietly to Idle on feed errors.",
+   "check": "A test with a fake relay expects 200 for an old commit and 204 for the newest, a first check at 30 s and the next at 1 h, and no download before Update.",
+   "class": "behaviour",
+   "step": "S11"
+  }
+ ]
+}

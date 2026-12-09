@@ -1,0 +1,292 @@
+
+Settings reference
+Settings reference
+Status: current. Created 2026-12-05. Updated 2026-12-05. Source: Klawly repo at bd4764f1c (main).
+Every Klawly setting key with default, type, scope and file:line.
+What this frame covers
+Every setting registered through registerConfiguration in the Klawly contribution files, read in full: claudeSecurityConfiguration.ts, claude.contribution.ts, claudeBackground.contribution.ts, agentsVoice.contribution.ts, and the small contributions (live diff, follow edits, read-rules decorations, diagram blocks, status line, chat share, voice actions, Tend pull request). 168 keys extracted with the TypeScript compiler API, plus one key added by hand (claude.maker.active). Scopes found: WINDOW (per window or workspace) and APPLICATION (per user). Where a default or bound is a named constant it is written as the constant name.
+agents.voice.* (14)
+Key | Default | Type | Scope | Source | 
+agents.voice.agentProgress | true | boolean | APPLICATION | src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts:697 | 
+agents.voice.backendUrl | '' | string | APPLICATION | src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts:684 | 
+agents.voice.enabled | false | boolean | APPLICATION | src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts:639 | 
+agents.voice.handsFree | true | boolean | APPLICATION | src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts:749 | 
+agents.voice.language | 'auto' | string enum ['auto', 'en', 'de', 'es', 'fr', 'it', 'pt', 'ja', 'ko', 'zh'] | APPLICATION | src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts:718 | 
+agents.voice.liveTranscript | false | boolean | APPLICATION | src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts:743 | 
+agents.voice.sessionAwareness | true | boolean | APPLICATION | src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts:676 | 
+agents.voice.showButton | true | boolean | APPLICATION | src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts:662 | 
+agents.voice.showTranscript | false | boolean | APPLICATION | src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts:737 | 
+agents.voice.speakResponses | true | boolean | APPLICATION | src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts:691 | 
+agents.voice.turn.silenceMs | 800 | number | APPLICATION | src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts:755 | 
+agents.voice.turn.stopPhrases | ['send it'] | array | APPLICATION | src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts:772 | 
+agents.voice.useBYOKVoiceModel | '' | string | APPLICATION | src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts:669 | 
+agents.voice.voice | 'birch_neutral' | string enum ['harper_neutral', 'birch_neutral', 'junho_neutral', 'oak_neutral'] | APPLICATION | src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts:704 | 
+claude.accounts.* (3)
+Key | Default | Type | Scope | Source | 
+claude.accounts.defaultAccount | '' | string | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1107 | 
+claude.accounts.limitOptions | {} | object | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1120 | 
+claude.accounts.onLimit | 'ask' | string enum ['ask', 'extraUsage', 'apiKey', 'otherAccount'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1113 | 
+claude.actions.* (1)
+Key | Default | Type | Scope | Source | 
+claude.actions.preferClaudeCommands | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:345 | 
+claude.agent.* (25)
+Key | Default | Type | Scope | Source | 
+claude.agent.allowEverythingConfirm | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:552 | 
+claude.agent.autoApproveWorkspaceReads | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:558 | 
+claude.agent.autoApproveWorkspaceWrites | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:564 | 
+claude.agent.autoMode.allowInstructions | [] | array | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:520 | 
+claude.agent.autoMode.blockInstructions | [] | array | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:527 | 
+claude.agent.autoMode.reviewAgentBrowser | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:546 | 
+claude.agent.autoMode.reviewDeletions | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:534 | 
+claude.agent.autoMode.reviewOutsideWrites | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:540 | 
+claude.agent.defaultMode | 'agent' | string enum ['agent', 'plan', 'ask'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:487 | 
+claude.agent.defaultPermissionMode | 'strict' | string enum ['strict', 'prompt', 'acceptEdits', 'auto', 'allowEverythingExceptCredentials', 'allowEverything'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:505 | 
+claude.agent.enabled | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:475 | 
+claude.agent.maxParallelSessions | 4 | number  min 1 | APPLICATION | src/vs/workbench/contrib/claudeBackground/browser/claudeBackground.contribution.ts:116 | 
+claude.agent.newChatsFirst | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:499 | 
+claude.agent.permissions.network | 'ask' | string enum ['ask', 'allow', 'deny'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1094 | 
+claude.agent.permissions.shellDestructive | 'ask' | string enum ['ask', 'deny'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1087 | 
+claude.agent.permissions.shellSafe | 'allow' | string enum ['allow', 'ask'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1080 | 
+claude.agent.permissions.writeOutsideWorkspace | 'ask' | string enum ['ask', 'deny'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1073 | 
+claude.agent.permissions.writeWorkspace | 'ask' | string enum ['ask', 'allow'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1066 | 
+claude.agent.replyStyle | 'default' | string enum ['default', 'adhd'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:599 | 
+claude.agent.retainSessionDays | 30 | number  min 0 | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1159 | 
+claude.agent.runtime | 'live' | string enum ['fake', 'live'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:327 | 
+claude.agent.runtimePath | '' | string | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:338 | 
+claude.agent.saveBeforeCommands | 'prompt' | string enum ['prompt', 'always', 'never'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:570 | 
+claude.agent.verifyUiChanges | 'off' | string enum ['off', 'ask', 'always'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:610 | 
+claude.agent.workRules | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:622 | 
+claude.agents.* (1)
+Key | Default | Type | Scope | Source | 
+claude.agents.sessionListLocation | 'top' | string enum ['top', 'side'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:381 | 
+claude.agentsWindow.* (1)
+Key | Default | Type | Scope | Source | 
+claude.agentsWindow.enabled | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:481 | 
+claude.auto.* (6)
+Key | Default | Type | Scope | Source | 
+claude.auto.context.capTokens | 150000 | number  min CLAUDE_AUTO_CONTEXT_CAP_TOKENS_MIN max CLAUDE_AUTO_CONTEXT_CAP_TOKENS_MAX | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:900 | 
+claude.auto.cost.notifyUsd | 25 | number  min CLAUDE_AUTO_COST_USD_MIN max CLAUDE_AUTO_COST_USD_MAX | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:908 | 
+claude.auto.cost.stopUsd | 50 | number  min CLAUDE_AUTO_COST_USD_MIN max CLAUDE_AUTO_COST_USD_MAX | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:916 | 
+claude.auto.enabled | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:634 | 
+claude.auto.reuseHelpers | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:640 | 
+claude.auto.review.maxRounds | 2 | number  min CLAUDE_AUTO_REVIEW_MAX_ROUNDS_MIN max CLAUDE_AUTO_REVIEW_MAX_ROUNDS_MAX | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:924 | 
+claude.autocomplete.* (3)
+Key | Default | Type | Scope | Source | 
+claude.autocomplete.debounceMs | 300 | number  min CLAUDE_AUTOCOMPLETE_DEBOUNCE_MIN_MS max CLAUDE_AUTOCOMPLETE_DEBOUNCE_MAX_MS | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1178 | 
+claude.autocomplete.enabled | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1166 | 
+claude.autocomplete.model | '' | string | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1172 | 
+claude.automations.* (3)
+Key | Default | Type | Scope | Source | 
+claude.automations.enabled | false | boolean | APPLICATION | src/vs/workbench/contrib/claudeBackground/browser/claudeBackground.contribution.ts:159 | 
+claude.automations.githubPollMinutes | 3 | number  min 1 | APPLICATION | src/vs/workbench/contrib/claudeBackground/browser/claudeBackground.contribution.ts:171 | 
+claude.automations.runAtLogin | false | boolean | APPLICATION | src/vs/workbench/contrib/claudeBackground/browser/claudeBackground.contribution.ts:165 | 
+claude.chat.* (1)
+Key | Default | Type | Scope | Source | 
+claude.chat.renderDiagrams | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/browser/chat/claudeDiagramBlocks.ts:34 | 
+claude.chatReferences.* (1)
+Key | Default | Type | Scope | Source | 
+claude.chatReferences.summaryChars | 1500 | number  min 200 | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1126 | 
+claude.checkpoints.* (1)
+Key | Default | Type | Scope | Source | 
+claude.checkpoints.enabled | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1101 | 
+claude.compare.* (1)
+Key | Default | Type | Scope | Source | 
+claude.compare.maxBudgetUsd | 2 | number | APPLICATION | src/vs/workbench/contrib/claudeBackground/browser/claudeBackground.contribution.ts:123 | 
+claude.composer.* (3)
+Key | Default | Type | Scope | Source | 
+claude.composer.longPasteChipChars | 2000 | number  min 1 | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:351 | 
+claude.composer.pasteAsReference | true | boolean | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:358 | 
+claude.composer.whileWorking | 'queue' | string enum ['queue', 'steer'] | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:370 | 
+claude.customize.* (1)
+Key | Default | Type | Scope | Source | 
+claude.customize.useClaudeCodeSetup | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:950 | 
+claude.debug.* (2)
+Key | Default | Type | Scope | Source | 
+claude.debug.includeTerminalOutput | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1153 | 
+claude.debug.retainRawEvents | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1147 | 
+claude.diagnostics.* (3)
+Key | Default | Type | Scope | Source | 
+claude.diagnostics.autoVerify | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1186 | 
+claude.diagnostics.maxVerifyCycles | 2 | number  min 1 max CLAUDE_DIAGNOSTICS_HARD_CAP | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1192 | 
+claude.diagnostics.settleMs | 750 | number  min CLAUDE_DIAGNOSTICS_SETTLE_MIN_MS max CLAUDE_DIAGNOSTICS_SETTLE_MAX_MS | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1200 | 
+claude.editor.* (5)
+Key | Default | Type | Scope | Source | 
+claude.editor.followAgentEdits | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/browser/claudeFollowAgentEdits.ts:30 | 
+claude.editor.followAgentEditsDiff | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/browser/claudeLiveDiffView.ts:34 | 
+claude.editor.lineAttribution | false | boolean | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:422 | 
+claude.editor.lineAttribution.gitNotes | false | boolean | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:428 | 
+claude.editor.selectionToolbar | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1220 | 
+claude.git.* (7)
+Key | Default | Type | Scope | Source | 
+claude.git.branchPrefix | "agent/" | string | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:469 | 
+claude.git.commitAttribution | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:410 | 
+claude.git.prAttribution | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:416 | 
+claude.git.reviewAfterCommit | 'off' | string enum ['off', 'quick', 'deep'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:451 | 
+claude.git.reviewFixSendsAtOnce | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:463 | 
+claude.git.workflowInstructions | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:434 | 
+claude.git.worktreeBase | 'fresh' | string enum ['fresh', 'head'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:440 | 
+claude.goal.* (2)
+Key | Default | Type | Scope | Source | 
+claude.goal.maxBudgetUsd | 5 | number  min 0 | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1140 | 
+claude.goal.maxTurns | 10 | number  min 1 | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1133 | 
+claude.inlineEdit.* (2)
+Key | Default | Type | Scope | Source | 
+claude.inlineEdit.model | '' | string | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:938 | 
+claude.inlineEdit.rejectOnEscape | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1214 | 
+claude.instructions.* (2)
+Key | Default | Type | Scope | Source | 
+claude.instructions.agentsMd | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:956 | 
+claude.instructions.agentsSkills | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:962 | 
+claude.keybindings.* (1)
+Key | Default | Type | Scope | Source | 
+claude.keybindings.klawlyKeys | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1208 | 
+claude.managedSettings.* (1)
+Key | Default | Type | Scope | Source | 
+claude.managedSettings | {} | object | APPLICATION | src/vs/platform/claude/common/claudeSecurityConfiguration.ts:89 | 
+claude.mergeConflicts.* (1)
+Key | Default | Type | Scope | Source | 
+claude.mergeConflicts.stageAfterKeep | false | boolean | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:783 | 
+claude.models.* (8)
+Key | Default | Type | Scope | Source | 
+claude.models.auto | 'off' | string enum ['off', 'auto', 'cost', 'balance', 'intelligence'] | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:885 | 
+claude.models.custom | [] | array | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:859 | 
+claude.models.default | '' | string | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:853 | 
+claude.models.effort | {} | object | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:866 | 
+claude.models.enabled | [] | array | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:846 | 
+claude.models.fastMode | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:873 | 
+claude.models.ultracode | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:879 | 
+claude.models.warnOnSwitch | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:932 | 
+claude.notifications.* (3)
+Key | Default | Type | Scope | Source | 
+claude.notifications.approval | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:392 | 
+claude.notifications.finished | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:398 | 
+claude.notifications.sound | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:404 | 
+claude.plugins.* (1)
+Key | Default | Type | Scope | Source | 
+claude.plugins.builtInMarketplaces | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:968 | 
+claude.preview.* (1)
+Key | Default | Type | Scope | Source | 
+claude.preview.enabled | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:789 | 
+claude.privacy.* (1)
+Key | Default | Type | Scope | Source | 
+claude.privacy.explorerDecorations | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/browser/claudeReadRulesDecorations.ts:34 | 
+claude.review.* (16)
+Key | Default | Type | Scope | Source | 
+claude.review.autoKeep | 'off' | string enum ['off', 'thisChat', 'always'] | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:646 | 
+claude.review.categories | ['security','bug','logic','performance','tests'] (CLAUDE_REVIEW_DEFAULT_CATEGORIES, claudeReviewLoop.ts:64) | array | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:694 | 
+claude.review.configFile | ".claude/review.json" | string | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:680 | 
+claude.review.depth | 'auto' | string enum [...CLAUDE_REVIEW_DEPTHS] | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:714 | 
+claude.review.impactContext | 'symbols' | string enum [...CLAUDE_REVIEW_IMPACT_CONTEXTS] | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:726 | 
+claude.review.learnAfter | 3 | integer  min 1 | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:687 | 
+claude.review.maxTurns | 0 | number  min 0 max 100 | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:744 | 
+claude.review.minSeverity | 'low' | string enum [...CLAUDE_REVIEW_SEVERITIES] | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:660 | 
+claude.review.model | '' | string | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:738 | 
+claude.review.openAfterAgentEdit | true | boolean | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:628 | 
+claude.review.postStatus | false | boolean | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:673 | 
+claude.review.showReadiness | true | boolean | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:752 | 
+claude.review.strictness | 'balanced' | string enum ['relaxed', 'balanced', 'strict'] | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:702 | 
+claude.review.summary | 'summary' | string enum [...CLAUDE_REVIEW_SUMMARY_MODES] | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:771 | 
+claude.review.ticketPatterns | ['\\b[A-Z][A-Z0-9]+-\\d+\\b', '(?<![\\w&])#\\d+\\b'] (claudeReviewTickets.ts:14) | array | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:764 | 
+claude.review.useTickets | false | boolean | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:758 | 
+claude.sandbox.* (4)
+Key | Default | Type | Scope | Source | 
+claude.sandbox.allowLocalBinding | false | boolean | APPLICATION | src/vs/platform/claude/common/claudeSecurityConfiguration.ts:63 | 
+claude.sandbox.allowUnsandboxedCommands | true | boolean | APPLICATION | src/vs/platform/claude/common/claudeSecurityConfiguration.ts:46 | 
+claude.sandbox.autoAllowBash | true | boolean | APPLICATION | src/vs/platform/claude/common/claudeSecurityConfiguration.ts:40 | 
+claude.sandbox.enabled | false | boolean | APPLICATION | src/vs/platform/claude/common/claudeSecurityConfiguration.ts:23 | 
+claude.security.* (1)
+Key | Default | Type | Scope | Source | 
+claude.security.scanAttachmentsForSecrets | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:840 | 
+claude.share.* (1)
+Key | Default | Type | Scope | Source | 
+claude.share.links | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/browser/chat/claudeChatShare.ts:36 | 
+claude.statusLine.* (2)
+Key | Default | Type | Scope | Source | 
+claude.statusLine.enabled | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/browser/chat/claudeStatusLine.ts:27 | 
+claude.statusLine.showCost | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/browser/chat/claudeStatusLine.ts:33 | 
+claude.subagents.* (2)
+Key | Default | Type | Scope | Source | 
+claude.subagents.builtInAgents | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:944 | 
+claude.subagents.openOnStart | false | boolean | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:974 | 
+claude.telemetry.* (4)
+Key | Default | Type | Scope | Source | 
+claude.telemetry.enabled | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:834 | 
+claude.telemetry.otel.endpoint | '' | string | APPLICATION | src/vs/platform/claude/common/claudeSecurityConfiguration.ts:69 | 
+claude.telemetry.otel.headers | '' | string | APPLICATION | src/vs/platform/claude/common/claudeSecurityConfiguration.ts:82 | 
+claude.telemetry.otel.protocol | 'http/protobuf' | string enum [...CLAUDE_OTEL_PROTOCOLS] | APPLICATION | src/vs/platform/claude/common/claudeSecurityConfiguration.ts:75 | 
+claude.tend.* (3)
+Key | Default | Type | Scope | Source | 
+claude.tend.ignoreAuthors | [] | array | APPLICATION | src/vs/workbench/contrib/claude/browser/chat/claudeTendPullRequest.ts:60 | 
+claude.tend.maxTurns | 5 | number  min CLAUDE_TEND_TURN_CAP.min max CLAUDE_TEND_TURN_CAP.max | APPLICATION | src/vs/workbench/contrib/claude/browser/chat/claudeTendPullRequest.ts:52 | 
+claude.tend.pollSeconds | 90 | number  min CLAUDE_TEND_POLL_SECONDS.min max CLAUDE_TEND_POLL_SECONDS.max | APPLICATION | src/vs/workbench/contrib/claude/browser/chat/claudeTendPullRequest.ts:44 | 
+claude.terminal.* (1)
+Key | Default | Type | Scope | Source | 
+claude.terminal.mirrorCommands | true | boolean | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:364 | 
+claude.voice.* (2)
+Key | Default | Type | Scope | Source | 
+claude.voice.autoSend | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/browser/chat/claudeVoiceActions.ts:38 | 
+claude.voice.enabled | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/browser/chat/claudeVoiceActions.ts:32 | 
+claude.worktrees.* (2)
+Key | Default | Type | Scope | Source | 
+claude.worktrees.cleanupAfterDays | 30 | number  min 0 max CLAUDE_WORKTREES_CLEANUP_DAYS_MAX | APPLICATION | src/vs/workbench/contrib/claudeBackground/browser/claudeBackground.contribution.ts:137 | 
+claude.worktrees.max | 20 | number  min 1 | APPLICATION | src/vs/workbench/contrib/claudeBackground/browser/claudeBackground.contribution.ts:130 | 
+klawly.delegation.* (17)
+Key | Default | Type | Scope | Source | 
+klawly.delegation.codingCap | 4 | number  min 1 max CLAUDE_DELEGATE_CODING_CAP_MAX | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1004 | 
+klawly.delegation.costWatcher.cadence | 10 | number  min 1 | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1053 | 
+klawly.delegation.costWatcher.enabled | true | boolean | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1047 | 
+klawly.delegation.costWatcher.refuse | false | boolean | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1060 | 
+klawly.delegation.enabled | true | boolean | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:980 | 
+klawly.delegation.helperWorktrees | true | boolean | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1012 | 
+klawly.delegation.ladder.sessionFailedCalls | 3 | number  min 0 | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1033 | 
+klawly.delegation.ladder.sessionSteps | 30 | number  min 0 | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1040 | 
+klawly.delegation.ladder.workerFailedCalls | 4 | number  min 0 | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1026 | 
+klawly.delegation.maxDepth | 2 | number  min 1 max CLAUDE_DELEGATE_DEPTH_HARD_MAX | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:1018 | 
+klawly.delegation.mergeWithoutAsking | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:593 | 
+klawly.delegation.tierModel.large | "" | string | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:998 | 
+klawly.delegation.tierModel.medium | "sonnet" | string | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:992 | 
+klawly.delegation.tierModel.small | "haiku" | string | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:986 | 
+klawly.delegation.workerProfile | "lean" | string enum [...CLAUDE_WORKER_PROFILES] | WINDOW | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:582 | 
+klawly.delegation.workers.finishedMinutes | 5 | number  min 0 | WINDOW | src/vs/workbench/contrib/claudeBackground/browser/claudeBackground.contribution.ts:145 | 
+klawly.delegation.workers.hungMinutes | 10 | number  min 0 | WINDOW | src/vs/workbench/contrib/claudeBackground/browser/claudeBackground.contribution.ts:152 | 
+klawly.feedback.* (2)
+Key | Default | Type | Scope | Source | 
+klawly.feedback.enabled | true | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:302 | 
+klawly.feedback.endpoint | the relay feedback endpoint (host written in source, omitted here) | string | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:308 | 
+klawly.sync.* (6)
+Key | Default | Type | Scope | Source | 
+klawly.sync.enabled | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:795 | 
+klawly.sync.history.enabled | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:807 | 
+klawly.sync.history.excludedProjects | [] | array | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:827 | 
+klawly.sync.history.keepSessions | 20 | number  min 1 | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:813 | 
+klawly.sync.history.maxKilobytes | 256 | number  min 1 | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:820 | 
+klawly.sync.memory.enabled | false | boolean | APPLICATION | src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts:801 | 
+Hand-added keys
+Key | Default | Type | Scope | Source | 
+claude.maker.active | not verified: registered by hand elsewhere, only the constant name was read | string key | not verified | src/vs/platform/claude/common/claudeMakerPrompt.ts:12 | 
+claude.maker.active is a state key read by the maker prompt. It was not found in a registerConfiguration call in the scanned files (not verified: registered or stored elsewhere).
+Upstream defaults Klawly overrides
+registerClaudeChatDefaults calls registerDefaultConfigurations once with donotCache true and preventExperimentOverride true, source klawlyDefaults. These change defaults of upstream keys; the user can still change them.
+Key | Default | Source | 
+chat AI disabled (ChatAIDisabledSettingId) | true | claudeChatDefaults.ts:66 | 
+workbench.startupEditor | none | claudeChatDefaults.ts:70 | 
+activity bar location | top | claudeChatDefaults.ts:71 | 
+command center | false | claudeChatDefaults.ts:72 | 
+modern UI layout | false | claudeChatDefaults.ts:73 | 
+workbench.layoutControl.type | toggles | claudeChatDefaults.ts:74 | 
+editor.minimap.enabled | false | claudeChatDefaults.ts:76 | 
+editor.fontSize / lineHeight | 13 / 19 | claudeChatDefaults.ts:82 | 
+editor.fontLigatures | true | claudeChatDefaults.ts:84 | 
+USE_MODAL_EDITOR_SETTING | off | claudeChatDefaults.ts:93 | 
+title bar open in Agents window | false | claudeChatDefaults.ts:95 | 
+Other keys in the same block (theme, guides, whitespace, bracket colours, lightbulb, rounded selection, font family, terminal font size and hint, breadcrumbs, window.title) are at claudeChatDefaults.ts:67-92. Line numbers in this table were read from a listing of that block and are within a few lines (not verified one by one).
+Migrations
+Migration | Rule | Source | 
+claude.composer.longPasteCharacters to claude.composer.longPasteChipChars | moved if the new key is unset, old key removed | src/vs/workbench/contrib/claude/common/claudeSettingsMigration.ts:24 | 
+claude.keybindings.cursorLike to claude.keybindings.klawlyKeys | same rule | src/vs/workbench/contrib/claude/common/claudeSettingsMigration.ts:28 | 
+legacy key constants | CLAUDE_LEGACY_LONG_PASTE_SETTING, CLAUDE_LEGACY_KEYBINDINGS_PRESET_SETTING | src/vs/platform/claude/common/claudeConfiguration.ts:27 | 
+Both migrations use includeApplication true and register once.
+Not verified
+Settings of upstream Code - OSS and the Copilot extension were not scanned; only Klawly-registered keys are listed.
+Defaults written as constant names (tend, auto, delegation bounds, otel protocol) were not resolved to numbers.
+Whether every key is read by running code was not checked.

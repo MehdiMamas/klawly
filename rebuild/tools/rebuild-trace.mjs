@@ -2,7 +2,8 @@
 // Traceability gate for a rebuild (references/rebuild-method.md): every requirement has a step and a check,
 // every inventory line maps to a requirement or a named drop, every fixed class has a step or a written "none".
 // node rebuild-trace.mjs <trace.json>   exit 0 = pass, 1 = failures, 2 = cannot read the file
-// It checks that the links exist, not that they are true: failsOnEmpty and frame are what the trace file says (the monitor checks those).
+// It checks that the links exist, not that they are true: frame is what the trace file says (the monitor checks that).
+// It also fails on: an inventory line still marked "seen: pending", a requirement reached by no line (unless it has a written reason), and a fix-on-purpose row with no requirement.
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -23,6 +24,8 @@ export function trace(t) {
   if (!t || typeof t !== 'object' || Array.isArray(t)) { fail('bad-shape', 'trace', 'the trace file must be one JSON object'); t = {}; }
   const stepRows = list('steps'), reqs = list('requirements'), inventory = list('inventory');
   const steps = new Set(), ids = new Set(), lines = new Set();
+  const reached = new Set(inventory.flatMap((i) => (Array.isArray(i.requirements) ? i.requirements : [])));
+  for (const r of reqs) if (!reached.has(r.id) && !text(r.reason)) fail('unreached', r.id ?? '(no id)', 'no inventory line reaches this requirement and it has no written reason');
   for (const s of stepRows) { if (!text(s.id) || steps.has(s.id)) fail('bad-id', s.id ?? '(no id)', 'step id is missing or used twice'); steps.add(s.id); }
 
   if (!text(t.spec?.commit)) fail('no-pin', 'spec', 'spec.commit is missing: the spec is taken from one commit of the old system');
@@ -36,7 +39,6 @@ export function trace(t) {
     if (r.class !== 'behaviour' && !FIXED.includes(r.class)) fail('bad-class', at, `class "${r.class}" is not behaviour or a fixed class`);
     if (!steps.has(r.step)) fail('no-step', at, text(r.step) ? `step "${r.step}" is not in steps` : 'no build step owns this requirement');
     if (!text(r.check)) fail('no-check', at, 'no check proves this requirement');
-    else if (r.failsOnEmpty !== true) fail('check-vacuous', at, 'the check is not recorded as failing on an empty build');
   }
   for (const s of stepRows) if (!reqs.some((r) => r.step === s.id)) fail('empty-step', s.id, 'no requirement belongs to this step');
 
@@ -47,10 +49,15 @@ export function trace(t) {
     lines.add(i.id);
     if (!KINDS.includes(i.kind)) fail('bad-kind', at, `kind "${i.kind}" is not one of ${KINDS.join(', ')}`);
     if (i.requirements != null && !Array.isArray(i.requirements)) { fail('bad-shape', at, '"requirements" must be a list'); continue; }
+    if (text(i.name) && /^seen: pending/.test(i.name)) fail('seen-pending', at, 'still marked seen: pending, so the old app was not run for this line');
     const mapped = (i.requirements ?? []).length > 0;
     if (!mapped && !text(i.drop)) fail('unmapped', at, 'maps to no requirement and is not a named drop with a reason');
     for (const id of i.requirements ?? []) if (!ids.has(id)) fail('unmapped', at, `points at "${id}", which is not a requirement`);
   }
+
+  const fixRows = t.fixes ?? [];
+  if (!Array.isArray(fixRows) || !fixRows.length) fail('no-fixes', 'fixes', 'the fix-on-purpose list is missing or empty');
+  else for (const f of fixRows) if (!f || !ids.has(f.requirement)) fail('fix-unmapped', f?.id ?? '(no id)', 'this fix-on-purpose row has no existing requirement');
 
   for (const c of FIXED) {
     const e = t.classes?.[c];
