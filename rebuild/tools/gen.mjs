@@ -4,18 +4,20 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PIN, steps, reqs, classes, fixes, delta } from './areas.mjs';
 import { rules } from './rules.mjs';
-import { git, constants, commands } from './old-code.mjs';
+import { git, constants, scan } from './old-code.mjs';
 const SRC = new URL('../source/', import.meta.url), OUT = new URL('../', import.meta.url);
-const read = (f) => readFileSync(new URL(f, SRC), 'utf8');
+const read = (f) => readFileSync(new URL(f, SRC), 'utf8').split(String.fromCharCode(13)).join('');
 const problems = [];
 
-const R = reqs.map(([cls, step, frame, given, when, then, check], i) => ({ id: 'R' + (i + 1), class: cls, given, when, then, frame, step, check }));
+const R = reqs.map(([id, cls, step, frame, given, when, then, check], ) => ({ id, class: cls, given, when, then, frame, step, check }));
 const ids = new Set(R.map(r => r.id));
 const inv = [];
 const add = (kind, name, rs, extra = {}) => {
   const list = [...new Set((Array.isArray(rs) ? rs : rs.split(/[ ,]+/)).filter(Boolean))];
   for (const r of list) if (!ids.has(r)) problems.push(`${name}: unknown requirement ${r}`);
-  inv.push({ id: 'I' + (inv.length + 1), kind, name, requirements: list, ...extra });
+  const { key, ...rest } = extra, id = kind + ':' + (key ?? (name.indexOf(' (') > 0 ? name.slice(0, name.indexOf(' (')) : name).slice(0, 90));
+  if (inv.some(i => i.id === id)) problems.push('duplicate inventory id ' + id);
+  inv.push({ id, kind, name, requirements: list, ...rest });
 };
 const ruled = (kind, key, label = key, extra = []) => {
   const hit = rules[kind].find(([re]) => re.test(key));
@@ -43,21 +45,29 @@ for (const k of [['claude.composer.longPasteCharacters', 'old key of claude.comp
 // screens (420)
 for (const s of read('screens.txt').split('\n').filter(Boolean)) ruled('screen', s.replace(/^app-light-/, '').replace(/^app-/, ''), s, s.startsWith('app-light-') ? ['R2'] : ['R2']);
 
-// commands: really registered (registerAction2 or registerCommand), constants resolved, tests excluded
-const cm = commands(PIN, C);
-for (const p of cm.problems) problems.push('command id: ' + p);
+// commands: every registration site of the old code, read with the TypeScript checker (old-code.mjs, scan-ts.mjs)
+const cm = scan(PIN);
+for (const p of cm.problems) problems.push('scan: ' + p);
+console.log(`scan: TypeScript ${cm.ts}, ${cm.files} files, ${cm.programFiles} in program, sites ${JSON.stringify(cm.forms)}, kept sites ${cm.sites.length}, command ids ${cm.ids.size}, settings ${cm.settings.size}, localized strings ${cm.strings.length}, problems ${cm.problems.length}, peak ${cm.rssMB} MB`);
 for (const id of [...cm.ids.keys()].sort()) ruled('control', id, 'command ' + id);
+// ids that earlier reviews found missing must be present
+for (const id of read('../tools/known-misses.txt').split(String.fromCharCode(10)).map(l => l.trim()).filter(l => l && !l.startsWith('#'))) if (!cm.ids.has(id)) problems.push('known miss is absent: ' + id);
+// settings both ways: registered keys (AST) against the settings dump
+const dump = new Set(set.map(c => c[0]));
+for (const k of cm.settings.keys()) if (!dump.has(k)) problems.push('setting registered in code but not in arch-settings.txt: ' + k);
+for (const k of dump) if (!cm.settings.has(k)) problems.push('setting in arch-settings.txt but not registered in code: ' + k);
 
 // text: one line per source file with localized strings in Klawly-owned folders
 const own = /(claude|agentsVoice|klawly)/i;
-const loc = git('grep', '-c', '-E', 'localize[(]', PIN, '--', 'src/vs').split('\n').filter(Boolean).map(l => l.slice(PIN.length + 1)).map(l => [l.slice(0, l.lastIndexOf(':')), +l.slice(l.lastIndexOf(':') + 1)])
-  .filter(([p]) => own.test(p) && !/test/i.test(p) && !/extensions\/copilot|agentHost\/node\/copilot/.test(p));
+const byFile = new Map();
+for (const x of cm.strings) byFile.set(x.file, (byFile.get(x.file) ?? 0) + 1);
+const loc = [...byFile].filter(([p]) => !/test/i.test(p));
 if (loc.length < 250) problems.push('text lines: only ' + loc.length);
 for (const [p, n] of loc) ruled('text', p, `${p} (${n} localized strings)`);
 
 // routes
 const ch = git('grep', '-ohE', 'registerChannel[(](CLAUDE|KLAWLY)_[A-Z_]+', PIN, '--', 'src/vs/code/electron-utility/sharedProcess/sharedProcessMain.ts').split('\n').filter(Boolean).map(l => l.split('(')[1]);
-const chRule = { RUNTIME: 'R4', WORKTREE: 'R49', MACHINE_SESSION: 'R50', PLUGIN: 'R36', REMOTE_FILES: 'R51', FEEDBACK: 'R39 R60', SYNC: 'R40', CHECK_INVESTIGATOR: 'R24', GITHUB_API: 'R28', OS_SCHEDULE: 'R29' };
+const chRule = { RUNTIME: 'R4', WORKTREE: 'R49', MACHINE_SESSION: 'R50', PLUGIN: 'R36', REMOTE_FILES: 'R51', FEEDBACK: 'R39 R60', SYNC: 'R40', CHECK_INVESTIGATOR: 'R24', GITHUB_API: 'R24 R37', OS_SCHEDULE: 'R29' };
 for (const c of ch) { const k = c.replace(/^(CLAUDE|KLAWLY)_|_CHANNEL$/g, ''); if (!chRule[k]) problems.push('no channel rule for ' + c); else add('route', 'shared-process channel ' + c, chRule[k]); }
 add('route', 'POST /mcp/{token}/klawly_permission (127.0.0.1)', 'R8 R10');
 add('route', 'POST /hook/{token}/{event} (127.0.0.1)', 'R38 R10');
@@ -67,9 +77,9 @@ add('route', 'alpha update feed (relay)', 'R39 R78');
 for (const r of ['POST github.com/login/device/code and /login/oauth/access_token', 'GET api.github.com/user and repos/<login>/<repo>/git/...']) add('route', r, 'R40 R37');
 for (const r of ['klawly review [status]', 'klawly automations run', 'klawly chat (--worktree, --resume)', '--agents-layout', '--background-start']) add('route', 'CLI ' + r, 'R34');
 const tools = JSON.parse(read('features.json')).tools, feats = JSON.parse(read('features.json')).features;
-tools.forEach((t, i) => add('route', `MCP tool ${t.tool}: ${t.arguments}`.slice(0, 200), 'R' + (56 + i)));
+tools.forEach(t => add('route', `MCP tool ${t.tool}: ${t.arguments}`.slice(0, 200), t.id, { key: 'MCP tool ' + t.tool }));
 // features (one line each: the service that backs it)
-feats.forEach((f, i) => add('control', `feature ${f.key}: ${f.title}`, 'R' + (67 + i)));
+feats.forEach(f => add('control', `feature ${f.key}: ${f.title}`, f.id, { key: 'feature ' + f.key }));
 
 // jobs
 for (const j of ['minute tick', 'GitHub poll every 3 min', 'lease 60 s with heartbeat 20 s', 'catch-up for a gap over 5 min']) add('job', j, 'R28');
@@ -124,8 +134,12 @@ add('script', 'log files and error reports of the app (claudeDiagnosticsExport, 
 add('script', 'process ownership: CLI child processes live in the window or shared process that spawned them', 'R27');
 
 // seen: pending (needs running app); the gate stays open for these
-const seen = [['Automations list screen', 'R28'], ['Automation Editor screen', 'R28'], ['every runtime state of the setup card on a real signed-out machine', 'R3 R12'], ['Windows and Linux process ownership of a closed window', 'R27'], ['macOS package size and Squirrel update on a real Mac', 'R44 R78'], ['crash card after a real CLI death', 'R7'], ['idle memory and start-to-composer time (frozen baseline, phase 5)', 'R47']];
-for (const [s, r] of seen) add('seen', `seen: pending (needs running app): ${s}`, r);
+const seen = [[`live CommandsRegistry and ConfigurationRegistry dump of the old app equals this inventory (${cm.ids.size} commands, ${cm.settings.size} settings)`, 'R1 R32'], ['Automations list screen', 'R28'], ['Automation Editor screen', 'R28'], ['every runtime state of the setup card on a real signed-out machine', 'R3 R12'], ['Windows and Linux process ownership of a closed window', 'R27'], ['macOS package size and Squirrel update on a real Mac', 'R44 R78'], ['crash card after a real CLI death', 'R7'], ['idle memory and start-to-composer time (frozen baseline, phase 5)', 'R47']];
+for (const [s, r] of seen) add('seen', `seen: pending (needs running app): ${s}`, r, { key: s.slice(0, 90) });
+
+// unresolved constant names in requirement text (real external names are allowed)
+const EXTERNAL = new Set(['CLAUDE_CONFIG_DIR', 'GH_PROMPT_DISABLED', 'CLAUDE_PROJECT_DIR', 'CHANGES_REQUESTED']);
+for (const r of R) for (const k of ['given', 'when', 'then', 'check']) for (const t of r[k].match(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b/g) ?? []) if (!EXTERNAL.has(t)) problems.push(`${r.id} ${k}: unresolved constant ${t}`);
 
 // every requirement is reached by a line, or says why not
 const reached = new Set(inv.flatMap(i => i.requirements));
@@ -137,6 +151,7 @@ if (problems.length) { console.error(`${problems.length} problems:\n` + problems
 
 const trace = { spec: { commit: PIN, canvas: 'klawly/v7 plus v8 wip rounds 6 to 8', delta }, steps, requirements: R, inventory: inv, classes, fixes: fixes.map(([id, old, now, source, step, requirement]) => ({ id, old, now, source, step, requirement })) };
 const w = (f, s) => writeFileSync(new URL(f, OUT), s);
+w('strings.json', JSON.stringify({ commit: PIN, strings: cm.strings.map(({ key, text, file }) => ({ key, text, file })) }, null, 1) + String.fromCharCode(10));
 w('trace.json', JSON.stringify(trace, null, 1) + '\n');
 w('inventory.json', JSON.stringify({ commit: PIN, lines: inv }, null, 1) + '\n');
 const kinds = {}; for (const i of inv) kinds[i.kind] = (kinds[i.kind] || 0) + 1;

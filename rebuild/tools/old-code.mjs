@@ -1,6 +1,9 @@
 // Reads the OLD code at the pin with git (no checkout): command ids with their constants resolved, and constant values.
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 export const git = (...a) => { try { return execFileSync('git', a, { encoding: 'utf8', maxBuffer: 1 << 29, cwd: fileURLToPath(new URL('../../', import.meta.url)) }); } catch { return ''; } };
 const OWN = ['src/vs/workbench/contrib/chat/browser/speechToText', 'src/vs/workbench/contrib/claude', 'src/vs/workbench/services/claude', 'src/vs/platform/claude', 'src/vs/workbench/contrib/claudeBackground', 'src/vs/workbench/contrib/agentsVoice', 'src/vs/workbench/contrib/klawly'];
 
@@ -12,35 +15,22 @@ export function constants(pin) {
 	return out;
 }
 
-// command ids that are really registered: registerAction2 (inline class or a named class) and registerCommand, not tests
-export function commands(pin, consts) {
-	const files = git('grep', '-lE', 'registerAction2|registerCommand|registerEditorCommand', pin, '--', ...OWN, ':!*test*').split('\n').filter(Boolean).map(f => f.slice(pin.length + 1));
-	const ids = new Map(), problems = [];
-	const resolve = (t, f, src) => {
-		t = t.trim();
-		let m = t.match(/^'([^']+)'$/); if (m) return m[1];
-		m = t.match(/^(?:[A-Za-z0-9_]+\.)?([A-Z][A-Z0-9_]+)$/); if (m && consts[m[1]]) return resolve(consts[m[1]], f, src);
-		// `Class.ID` is a `static readonly ID = '...'` of that class in the same file
-		m = t.match(/^([A-Za-z0-9_]+)\.ID$/); if (m) { const d = src.match(new RegExp(String.raw`class ${m[1]}\b[\s\S]{0,300}?static readonly ID = '([^']+)'`)); if (d) return d[1]; }
-		problems.push(`${f}: ${t}`); return null;
-	};
-	for (const f of files) {
-		const s = git('show', `${pin}:${f}`);
-		for (const m of s.matchAll(/(registerAction2\(\s*)?class\s*([A-Za-z0-9_]*)\s+extends\s+\w+(?:<[^>]*>)?[\s\S]{0,1800}?\bid(?::\s*([^,\n]+))?,/g)) {
-			const inline = !!m[1], cls = m[2];
-			const registered = inline || (cls && new RegExp(String.raw`registerAction2\(\s*${cls}\s*\)`).test(s));
-			if (!registered) continue;
-			if (m[3]) { const id = resolve(m[3], f, s); if (id) ids.set(id, f); continue; }
-			// `id,` shorthand: the id is a parameter of the helper function or loop that holds the class
-			const before = s.slice(0, m.index);
-			const fn = before.match(/function (\w+)\(id: string[^{]*\{\s*(?:const [^\n]*\n\s*)?$/);
-			const loop = before.match(/for \(const \[id,[^\]]*\] of \[([\s\S]*?)\](?: as const)?\) \{\s*$/);
-			let found = 0;
-			if (fn) for (const c of s.matchAll(new RegExp(String.raw`\b${fn[1]}\(\s*'([^']+)'`, 'g'))) { ids.set(c[1], f); found++; }
-			else if (loop) for (const c of loop[1].matchAll(/\[\s*'([^']+)'/g)) { ids.set(c[1], f); found++; }
-			if (!found) problems.push(`${f}: id shorthand with no helper or loop to follow, near offset ${m.index}`);
-		}
-		for (const m of s.matchAll(/registerCommand\(\s*(?:\{\s*id:\s*)?([^,\n]+?)\s*[,\n]/g)) { const id = resolve(m[1], f, s); if (id) ids.set(id, f); }
+// The old code is read with the TypeScript checker (classic API, @typescript/typescript6 as the repo pins it) from a git-archive copy of src/vs in a temp folder, never a checkout.
+// scan-ts.mjs does the walk in a child process (about 3 GB). Every registration site yields an id or a recorded problem; generation fails on any problem.
+export function scan(pin) {
+	const tmp = os.tmpdir();
+	const tsPath = path.join(tmp, 'klawly-rebuild-ts', 'node_modules', '@typescript', 'typescript6', 'lib', 'typescript.js');
+	if (!fs.existsSync(tsPath)) throw new Error('@typescript/typescript6 is missing. Install it OUTSIDE the repo: mkdir ' + path.dirname(path.dirname(path.dirname(path.dirname(tsPath)))) + ' && cd there && npm i @typescript/typescript6@^6.0.2 (the repo pins typescript as npm:@typescript/typescript6; the global 7.x has no createProgram)');
+	const root = path.join(tmp, 'klawly-rebuild-' + pin.slice(0, 10));
+	if (!fs.existsSync(path.join(root, 'src', 'vs', 'amdX.ts'))) {
+		fs.mkdirSync(root, { recursive: true });
+		const tar = path.join(root, 'src.tar');
+		execFileSync('git', ['archive', '--format=tar', '-o', tar, pin, 'src/vs'], { cwd: fileURLToPath(new URL('../../', import.meta.url)) });
+		execFileSync('tar', ['-xf', tar, '-C', root]);
+		fs.rmSync(tar);
 	}
-	return { ids, problems };
+	const out = path.join(root, 'scan.json');
+	execFileSync(process.execPath, ['--max-old-space-size=8192', fileURLToPath(new URL('./scan-ts.mjs', import.meta.url)), root, tsPath, out], { stdio: 'inherit', timeout: 600000 });
+	const r = JSON.parse(fs.readFileSync(out, 'utf8'));
+	return { ...r, ids: new Map(r.ids), settings: new Map(r.settings) };
 }

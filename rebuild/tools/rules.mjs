@@ -63,6 +63,7 @@ export const rules = {
   ],
   // text: matched on the source path of a file with localized strings
   text: [
+    [/claudeAgentsSidebar/, 'R25'], [/claudeViewRegistration|claudeViews.ts/, 'R14'],
     [/agentsVoice/, 'R18'], [/claudeVoice|claudeComposerVoice/, 'R18'],
     [/claudeAutoCostGuard|claudeDelegateCostWatcher/, 'R30 R26'], [/claudeAutoReviewRounds/, 'R22'],
     [/claudeLimitBanner/, 'R5'], [/claudeAuto/, 'R13'],
@@ -97,6 +98,7 @@ export const rules = {
     [/claudeAgentsWindowLayout|claudeAgentsWindowActions|QuestionCard/, 'R14'], [/claude.contribution/, 'R32 R14'],
   ],
   control: [
+    [/^agents.(openSessionInVSCode|openVSCodeWindow|returnToVSCodeEditor|shouldShowReturnToVSCodeEditor)$/, 'R25 R15'],
     [/SecurityFindings/, 'R11 R15'], [/agentsVoice|voiceEventStream|voiceTranscripts/, 'R18 R15'],
     [/policyDiagnostics/, 'R69'],
     [/acceptAllChanges|rejectAllChanges|commitAcceptedChanges|followAgentEdits|claude\.review\.|klawly\.review\.|reviewChanges|explainCommit|explainDiff|commitReview|suggestReviewers|splitIntoPullRequests/, 'R22 R15'],
