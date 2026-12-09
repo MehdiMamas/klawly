@@ -1,0 +1,8705 @@
+{
+ "commit": "bd4764f1cdda5394b2b58c9ba686e15dab898104",
+ "lines": [
+  {
+   "id": "I1",
+   "kind": "setting",
+   "name": "agents.voice.agentProgress (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I2",
+   "kind": "setting",
+   "name": "agents.voice.backendUrl (default '', string, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I3",
+   "kind": "setting",
+   "name": "agents.voice.enabled (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I4",
+   "kind": "setting",
+   "name": "agents.voice.handsFree (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I5",
+   "kind": "setting",
+   "name": "agents.voice.language (default 'auto', string enum ['auto', 'en', 'de', 'es', 'fr', 'it', 'pt', 'ja', 'ko', 'zh'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I6",
+   "kind": "setting",
+   "name": "agents.voice.liveTranscript (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I7",
+   "kind": "setting",
+   "name": "agents.voice.sessionAwareness (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I8",
+   "kind": "setting",
+   "name": "agents.voice.showButton (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I9",
+   "kind": "setting",
+   "name": "agents.voice.showTranscript (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I10",
+   "kind": "setting",
+   "name": "agents.voice.speakResponses (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I11",
+   "kind": "setting",
+   "name": "agents.voice.turn.silenceMs (default 800, number, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I12",
+   "kind": "setting",
+   "name": "agents.voice.turn.stopPhrases (default ['send it'], array, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I13",
+   "kind": "setting",
+   "name": "agents.voice.useBYOKVoiceModel (default '', string, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I14",
+   "kind": "setting",
+   "name": "agents.voice.voice (default 'birch_neutral', string enum ['harper_neutral', 'birch_neutral', 'junho_neutral', 'oak_neutral'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I15",
+   "kind": "setting",
+   "name": "claude.accounts.defaultAccount (default '', string, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I16",
+   "kind": "setting",
+   "name": "claude.accounts.limitOptions (default {}, object, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I17",
+   "kind": "setting",
+   "name": "claude.accounts.onLimit (default 'ask', string enum ['ask', 'extraUsage', 'apiKey', 'otherAccount'], APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I18",
+   "kind": "setting",
+   "name": "claude.actions.preferClaudeCommands (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I19",
+   "kind": "setting",
+   "name": "claude.agent.allowEverythingConfirm (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I20",
+   "kind": "setting",
+   "name": "claude.agent.autoApproveWorkspaceReads (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I21",
+   "kind": "setting",
+   "name": "claude.agent.autoApproveWorkspaceWrites (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I22",
+   "kind": "setting",
+   "name": "claude.agent.autoMode.allowInstructions (default [], array, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R8"
+   ]
+  },
+  {
+   "id": "I23",
+   "kind": "setting",
+   "name": "claude.agent.autoMode.blockInstructions (default [], array, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R8"
+   ]
+  },
+  {
+   "id": "I24",
+   "kind": "setting",
+   "name": "claude.agent.autoMode.reviewAgentBrowser (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R8"
+   ]
+  },
+  {
+   "id": "I25",
+   "kind": "setting",
+   "name": "claude.agent.autoMode.reviewDeletions (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R8"
+   ]
+  },
+  {
+   "id": "I26",
+   "kind": "setting",
+   "name": "claude.agent.autoMode.reviewOutsideWrites (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R8"
+   ]
+  },
+  {
+   "id": "I27",
+   "kind": "setting",
+   "name": "claude.agent.defaultMode (default 'agent', string enum ['agent', 'plan', 'ask'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I28",
+   "kind": "setting",
+   "name": "claude.agent.defaultPermissionMode (default 'strict', string enum ['strict', 'prompt', 'acceptEdits', 'auto', 'allowEverythingExceptCredentials', 'allowEverything'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I29",
+   "kind": "setting",
+   "name": "claude.agent.enabled (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I30",
+   "kind": "setting",
+   "name": "claude.agent.maxParallelSessions (default 4, number  min 1, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I31",
+   "kind": "setting",
+   "name": "claude.agent.newChatsFirst (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I32",
+   "kind": "setting",
+   "name": "claude.agent.permissions.network (default 'ask', string enum ['ask', 'allow', 'deny'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R8"
+   ]
+  },
+  {
+   "id": "I33",
+   "kind": "setting",
+   "name": "claude.agent.permissions.shellDestructive (default 'ask', string enum ['ask', 'deny'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R8"
+   ]
+  },
+  {
+   "id": "I34",
+   "kind": "setting",
+   "name": "claude.agent.permissions.shellSafe (default 'allow', string enum ['allow', 'ask'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R8"
+   ]
+  },
+  {
+   "id": "I35",
+   "kind": "setting",
+   "name": "claude.agent.permissions.writeOutsideWorkspace (default 'ask', string enum ['ask', 'deny'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R8"
+   ]
+  },
+  {
+   "id": "I36",
+   "kind": "setting",
+   "name": "claude.agent.permissions.writeWorkspace (default 'ask', string enum ['ask', 'allow'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R8"
+   ]
+  },
+  {
+   "id": "I37",
+   "kind": "setting",
+   "name": "claude.agent.replyStyle (default 'default', string enum ['default', 'adhd'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I38",
+   "kind": "setting",
+   "name": "claude.agent.retainSessionDays (default 30, number  min 0, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I39",
+   "kind": "setting",
+   "name": "claude.agent.runtime (default 'live', string enum ['fake', 'live'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I40",
+   "kind": "setting",
+   "name": "claude.agent.runtimePath (default '', string, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I41",
+   "kind": "setting",
+   "name": "claude.agent.saveBeforeCommands (default 'prompt', string enum ['prompt', 'always', 'never'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I42",
+   "kind": "setting",
+   "name": "claude.agent.verifyUiChanges (default 'off', string enum ['off', 'ask', 'always'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I43",
+   "kind": "setting",
+   "name": "claude.agent.workRules (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I44",
+   "kind": "setting",
+   "name": "claude.agents.sessionListLocation (default 'top', string enum ['top', 'side'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I45",
+   "kind": "setting",
+   "name": "claude.agentsWindow.enabled (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I46",
+   "kind": "setting",
+   "name": "claude.auto.context.capTokens (default 150000, number  min CLAUDE_AUTO_CONTEXT_CAP_TOKENS_MIN max CLAUDE_AUTO_CONTEXT_CAP_TOKENS_MAX, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R13"
+   ]
+  },
+  {
+   "id": "I47",
+   "kind": "setting",
+   "name": "claude.auto.cost.notifyUsd (default 25, number  min CLAUDE_AUTO_COST_USD_MIN max CLAUDE_AUTO_COST_USD_MAX, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R28"
+   ]
+  },
+  {
+   "id": "I48",
+   "kind": "setting",
+   "name": "claude.auto.cost.stopUsd (default 50, number  min CLAUDE_AUTO_COST_USD_MIN max CLAUDE_AUTO_COST_USD_MAX, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R28"
+   ]
+  },
+  {
+   "id": "I49",
+   "kind": "setting",
+   "name": "claude.auto.enabled (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R13"
+   ]
+  },
+  {
+   "id": "I50",
+   "kind": "setting",
+   "name": "claude.auto.reuseHelpers (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R13"
+   ]
+  },
+  {
+   "id": "I51",
+   "kind": "setting",
+   "name": "claude.auto.review.maxRounds (default 2, number  min CLAUDE_AUTO_REVIEW_MAX_ROUNDS_MIN max CLAUDE_AUTO_REVIEW_MAX_ROUNDS_MAX, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R13"
+   ]
+  },
+  {
+   "id": "I52",
+   "kind": "setting",
+   "name": "claude.autocomplete.debounceMs (default 300, number  min CLAUDE_AUTOCOMPLETE_DEBOUNCE_MIN_MS max CLAUDE_AUTOCOMPLETE_DEBOUNCE_MAX_MS, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I53",
+   "kind": "setting",
+   "name": "claude.autocomplete.enabled (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I54",
+   "kind": "setting",
+   "name": "claude.autocomplete.model (default '', string, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I55",
+   "kind": "setting",
+   "name": "claude.automations.enabled (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R13"
+   ]
+  },
+  {
+   "id": "I56",
+   "kind": "setting",
+   "name": "claude.automations.githubPollMinutes (default 3, number  min 1, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R13"
+   ]
+  },
+  {
+   "id": "I57",
+   "kind": "setting",
+   "name": "claude.automations.runAtLogin (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R13"
+   ]
+  },
+  {
+   "id": "I58",
+   "kind": "setting",
+   "name": "claude.chat.renderDiagrams (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I59",
+   "kind": "setting",
+   "name": "claude.chatReferences.summaryChars (default 1500, number  min 200, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I60",
+   "kind": "setting",
+   "name": "claude.checkpoints.enabled (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I61",
+   "kind": "setting",
+   "name": "claude.compare.maxBudgetUsd (default 2, number, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I62",
+   "kind": "setting",
+   "name": "claude.composer.longPasteChipChars (default 2000, number  min 1, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I63",
+   "kind": "setting",
+   "name": "claude.composer.pasteAsReference (default true, boolean, WINDOW)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I64",
+   "kind": "setting",
+   "name": "claude.composer.whileWorking (default 'queue', string enum ['queue', 'steer'], WINDOW)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I65",
+   "kind": "setting",
+   "name": "claude.customize.useClaudeCodeSetup (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I66",
+   "kind": "setting",
+   "name": "claude.debug.includeTerminalOutput (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I67",
+   "kind": "setting",
+   "name": "claude.debug.retainRawEvents (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I68",
+   "kind": "setting",
+   "name": "claude.diagnostics.autoVerify (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I69",
+   "kind": "setting",
+   "name": "claude.diagnostics.maxVerifyCycles (default 2, number  min 1 max CLAUDE_DIAGNOSTICS_HARD_CAP, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I70",
+   "kind": "setting",
+   "name": "claude.diagnostics.settleMs (default 750, number  min CLAUDE_DIAGNOSTICS_SETTLE_MIN_MS max CLAUDE_DIAGNOSTICS_SETTLE_MAX_MS, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I71",
+   "kind": "setting",
+   "name": "claude.editor.followAgentEdits (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I72",
+   "kind": "setting",
+   "name": "claude.editor.followAgentEditsDiff (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I73",
+   "kind": "setting",
+   "name": "claude.editor.lineAttribution (default false, boolean, WINDOW)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I74",
+   "kind": "setting",
+   "name": "claude.editor.lineAttribution.gitNotes (default false, boolean, WINDOW)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I75",
+   "kind": "setting",
+   "name": "claude.editor.selectionToolbar (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I76",
+   "kind": "setting",
+   "name": "claude.git.branchPrefix (default \"agent/\", string, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I77",
+   "kind": "setting",
+   "name": "claude.git.commitAttribution (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I78",
+   "kind": "setting",
+   "name": "claude.git.prAttribution (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I79",
+   "kind": "setting",
+   "name": "claude.git.reviewAfterCommit (default 'off', string enum ['off', 'quick', 'deep'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I80",
+   "kind": "setting",
+   "name": "claude.git.reviewFixSendsAtOnce (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I81",
+   "kind": "setting",
+   "name": "claude.git.workflowInstructions (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I82",
+   "kind": "setting",
+   "name": "claude.git.worktreeBase (default 'fresh', string enum ['fresh', 'head'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I83",
+   "kind": "setting",
+   "name": "claude.goal.maxBudgetUsd (default 5, number  min 0, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I84",
+   "kind": "setting",
+   "name": "claude.goal.maxTurns (default 10, number  min 1, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I85",
+   "kind": "setting",
+   "name": "claude.inlineEdit.model (default '', string, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I86",
+   "kind": "setting",
+   "name": "claude.inlineEdit.rejectOnEscape (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I87",
+   "kind": "setting",
+   "name": "claude.instructions.agentsMd (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I88",
+   "kind": "setting",
+   "name": "claude.instructions.agentsSkills (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I89",
+   "kind": "setting",
+   "name": "claude.keybindings.klawlyKeys (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I90",
+   "kind": "setting",
+   "name": "claude.managedSettings (default {}, object, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I91",
+   "kind": "setting",
+   "name": "claude.mergeConflicts.stageAfterKeep (default false, boolean, WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I92",
+   "kind": "setting",
+   "name": "claude.models.auto (default 'off', string enum ['off', 'auto', 'cost', 'balance', 'intelligence'], APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I93",
+   "kind": "setting",
+   "name": "claude.models.custom (default [], array, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I94",
+   "kind": "setting",
+   "name": "claude.models.default (default '', string, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I95",
+   "kind": "setting",
+   "name": "claude.models.effort (default {}, object, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I96",
+   "kind": "setting",
+   "name": "claude.models.enabled (default [], array, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I97",
+   "kind": "setting",
+   "name": "claude.models.fastMode (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I98",
+   "kind": "setting",
+   "name": "claude.models.ultracode (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I99",
+   "kind": "setting",
+   "name": "claude.models.warnOnSwitch (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I100",
+   "kind": "setting",
+   "name": "claude.notifications.approval (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R28"
+   ]
+  },
+  {
+   "id": "I101",
+   "kind": "setting",
+   "name": "claude.notifications.finished (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R28"
+   ]
+  },
+  {
+   "id": "I102",
+   "kind": "setting",
+   "name": "claude.notifications.sound (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R28"
+   ]
+  },
+  {
+   "id": "I103",
+   "kind": "setting",
+   "name": "claude.plugins.builtInMarketplaces (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R36"
+   ]
+  },
+  {
+   "id": "I104",
+   "kind": "setting",
+   "name": "claude.preview.enabled (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R14"
+   ]
+  },
+  {
+   "id": "I105",
+   "kind": "setting",
+   "name": "claude.privacy.explorerDecorations (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I106",
+   "kind": "setting",
+   "name": "claude.review.autoKeep (default 'off', string enum ['off', 'thisChat', 'always'], WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I107",
+   "kind": "setting",
+   "name": "claude.review.categories (default ['security','bug','logic','performance','tests'] (CLAUDE_REVIEW_DEFAULT_CATEGORIES, claudeReviewLoop.ts:64), array, WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I108",
+   "kind": "setting",
+   "name": "claude.review.configFile (default \".claude/review.json\", string, WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I109",
+   "kind": "setting",
+   "name": "claude.review.depth (default 'auto', string enum [...CLAUDE_REVIEW_DEPTHS], WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I110",
+   "kind": "setting",
+   "name": "claude.review.impactContext (default 'symbols', string enum [...CLAUDE_REVIEW_IMPACT_CONTEXTS], WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I111",
+   "kind": "setting",
+   "name": "claude.review.learnAfter (default 3, integer  min 1, WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I112",
+   "kind": "setting",
+   "name": "claude.review.maxTurns (default 0, number  min 0 max 100, WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I113",
+   "kind": "setting",
+   "name": "claude.review.minSeverity (default 'low', string enum [...CLAUDE_REVIEW_SEVERITIES], WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I114",
+   "kind": "setting",
+   "name": "claude.review.model (default '', string, WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I115",
+   "kind": "setting",
+   "name": "claude.review.openAfterAgentEdit (default true, boolean, WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I116",
+   "kind": "setting",
+   "name": "claude.review.postStatus (default false, boolean, WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I117",
+   "kind": "setting",
+   "name": "claude.review.showReadiness (default true, boolean, WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I118",
+   "kind": "setting",
+   "name": "claude.review.strictness (default 'balanced', string enum ['relaxed', 'balanced', 'strict'], WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I119",
+   "kind": "setting",
+   "name": "claude.review.summary (default 'summary', string enum [...CLAUDE_REVIEW_SUMMARY_MODES], WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I120",
+   "kind": "setting",
+   "name": "claude.review.ticketPatterns (default ['\\\\b[A-Z][A-Z0-9]+-\\\\d+\\\\b', '(?<![\\\\w&])#\\\\d+\\\\b'] (claudeReviewTickets.ts:14), array, WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I121",
+   "kind": "setting",
+   "name": "claude.review.useTickets (default false, boolean, WINDOW)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I122",
+   "kind": "setting",
+   "name": "claude.sandbox.allowLocalBinding (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R8"
+   ]
+  },
+  {
+   "id": "I123",
+   "kind": "setting",
+   "name": "claude.sandbox.allowUnsandboxedCommands (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R8"
+   ]
+  },
+  {
+   "id": "I124",
+   "kind": "setting",
+   "name": "claude.sandbox.autoAllowBash (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R8"
+   ]
+  },
+  {
+   "id": "I125",
+   "kind": "setting",
+   "name": "claude.sandbox.enabled (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R8"
+   ]
+  },
+  {
+   "id": "I126",
+   "kind": "setting",
+   "name": "claude.security.scanAttachmentsForSecrets (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R8"
+   ]
+  },
+  {
+   "id": "I127",
+   "kind": "setting",
+   "name": "claude.share.links (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I128",
+   "kind": "setting",
+   "name": "claude.statusLine.enabled (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I129",
+   "kind": "setting",
+   "name": "claude.statusLine.showCost (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I130",
+   "kind": "setting",
+   "name": "claude.subagents.builtInAgents (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I131",
+   "kind": "setting",
+   "name": "claude.subagents.openOnStart (default false, boolean, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I132",
+   "kind": "setting",
+   "name": "claude.telemetry.enabled (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I133",
+   "kind": "setting",
+   "name": "claude.telemetry.otel.endpoint (default '', string, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I134",
+   "kind": "setting",
+   "name": "claude.telemetry.otel.headers (default '', string, APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I135",
+   "kind": "setting",
+   "name": "claude.telemetry.otel.protocol (default 'http/protobuf', string enum [...CLAUDE_OTEL_PROTOCOLS], APPLICATION)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I136",
+   "kind": "setting",
+   "name": "claude.tend.ignoreAuthors (default [], array, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I137",
+   "kind": "setting",
+   "name": "claude.tend.maxTurns (default 5, number  min CLAUDE_TEND_TURN_CAP.min max CLAUDE_TEND_TURN_CAP.max, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I138",
+   "kind": "setting",
+   "name": "claude.tend.pollSeconds (default 90, number  min CLAUDE_TEND_POLL_SECONDS.min max CLAUDE_TEND_POLL_SECONDS.max, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R22"
+   ]
+  },
+  {
+   "id": "I139",
+   "kind": "setting",
+   "name": "claude.terminal.mirrorCommands (default true, boolean, WINDOW)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I140",
+   "kind": "setting",
+   "name": "claude.voice.autoSend (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I141",
+   "kind": "setting",
+   "name": "claude.voice.enabled (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R18"
+   ]
+  },
+  {
+   "id": "I142",
+   "kind": "setting",
+   "name": "claude.worktrees.cleanupAfterDays (default 30, number  min 0 max CLAUDE_WORKTREES_CLEANUP_DAYS_MAX, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I143",
+   "kind": "setting",
+   "name": "claude.worktrees.max (default 20, number  min 1, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I144",
+   "kind": "setting",
+   "name": "klawly.delegation.codingCap (default 4, number  min 1 max CLAUDE_DELEGATE_CODING_CAP_MAX, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I145",
+   "kind": "setting",
+   "name": "klawly.delegation.costWatcher.cadence (default 10, number  min 1, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I146",
+   "kind": "setting",
+   "name": "klawly.delegation.costWatcher.enabled (default true, boolean, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I147",
+   "kind": "setting",
+   "name": "klawly.delegation.costWatcher.refuse (default false, boolean, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I148",
+   "kind": "setting",
+   "name": "klawly.delegation.enabled (default true, boolean, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I149",
+   "kind": "setting",
+   "name": "klawly.delegation.helperWorktrees (default true, boolean, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I150",
+   "kind": "setting",
+   "name": "klawly.delegation.ladder.sessionFailedCalls (default 3, number  min 0, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I151",
+   "kind": "setting",
+   "name": "klawly.delegation.ladder.sessionSteps (default 30, number  min 0, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I152",
+   "kind": "setting",
+   "name": "klawly.delegation.ladder.workerFailedCalls (default 4, number  min 0, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I153",
+   "kind": "setting",
+   "name": "klawly.delegation.maxDepth (default 2, number  min 1 max CLAUDE_DELEGATE_DEPTH_HARD_MAX, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I154",
+   "kind": "setting",
+   "name": "klawly.delegation.mergeWithoutAsking (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I155",
+   "kind": "setting",
+   "name": "klawly.delegation.tierModel.large (default \"\", string, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I156",
+   "kind": "setting",
+   "name": "klawly.delegation.tierModel.medium (default \"sonnet\", string, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I157",
+   "kind": "setting",
+   "name": "klawly.delegation.tierModel.small (default \"haiku\", string, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I158",
+   "kind": "setting",
+   "name": "klawly.delegation.workerProfile (default \"lean\", string enum [...CLAUDE_WORKER_PROFILES], WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I159",
+   "kind": "setting",
+   "name": "klawly.delegation.workers.finishedMinutes (default 5, number  min 0, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I160",
+   "kind": "setting",
+   "name": "klawly.delegation.workers.hungMinutes (default 10, number  min 0, WINDOW)",
+   "requirements": [
+    "R32",
+    "R25"
+   ]
+  },
+  {
+   "id": "I161",
+   "kind": "setting",
+   "name": "klawly.feedback.enabled (default true, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R39"
+   ]
+  },
+  {
+   "id": "I162",
+   "kind": "setting",
+   "name": "klawly.feedback.endpoint (default the relay feedback endpoint (host written in source, omitted here), string, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R39"
+   ]
+  },
+  {
+   "id": "I163",
+   "kind": "setting",
+   "name": "klawly.sync.enabled (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R39"
+   ]
+  },
+  {
+   "id": "I164",
+   "kind": "setting",
+   "name": "klawly.sync.history.enabled (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R39"
+   ]
+  },
+  {
+   "id": "I165",
+   "kind": "setting",
+   "name": "klawly.sync.history.excludedProjects (default [], array, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R39"
+   ]
+  },
+  {
+   "id": "I166",
+   "kind": "setting",
+   "name": "klawly.sync.history.keepSessions (default 20, number  min 1, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R39"
+   ]
+  },
+  {
+   "id": "I167",
+   "kind": "setting",
+   "name": "klawly.sync.history.maxKilobytes (default 256, number  min 1, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R39"
+   ]
+  },
+  {
+   "id": "I168",
+   "kind": "setting",
+   "name": "klawly.sync.memory.enabled (default false, boolean, APPLICATION)",
+   "requirements": [
+    "R32",
+    "R39"
+   ]
+  },
+  {
+   "id": "I169",
+   "kind": "setting",
+   "name": "claude.maker.active (default not verified: registered by hand elsewhere, only the constant name was read, string key, not verified)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I170",
+   "kind": "screen",
+   "name": "app-agent-at-terminal",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I171",
+   "kind": "screen",
+   "name": "app-agent-bypass-mode-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I172",
+   "kind": "screen",
+   "name": "app-agent-command-terminal",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I173",
+   "kind": "screen",
+   "name": "app-agent-composer-focused",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I174",
+   "kind": "screen",
+   "name": "app-agent-composer-todos",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I175",
+   "kind": "screen",
+   "name": "app-agent-delegate-done",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I176",
+   "kind": "screen",
+   "name": "app-agent-delegate-question",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I177",
+   "kind": "screen",
+   "name": "app-agent-delegate-working",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I178",
+   "kind": "screen",
+   "name": "app-agent-edit-message",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I179",
+   "kind": "screen",
+   "name": "app-agent-effort-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I180",
+   "kind": "screen",
+   "name": "app-agent-empty",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I181",
+   "kind": "screen",
+   "name": "app-agent-failed-auth",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I182",
+   "kind": "screen",
+   "name": "app-agent-failed-crash",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I183",
+   "kind": "screen",
+   "name": "app-agent-failed-network",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I184",
+   "kind": "screen",
+   "name": "app-agent-failed-runtime-version",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I185",
+   "kind": "screen",
+   "name": "app-agent-failed-tool",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I186",
+   "kind": "screen",
+   "name": "app-agent-failed-unknown",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I187",
+   "kind": "screen",
+   "name": "app-agent-failed-workspace",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I188",
+   "kind": "screen",
+   "name": "app-agent-find-in-chat",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I189",
+   "kind": "screen",
+   "name": "app-agent-image-attached-hover",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I190",
+   "kind": "screen",
+   "name": "app-agent-image-attached",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I191",
+   "kind": "screen",
+   "name": "app-agent-image-read-group",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I192",
+   "kind": "screen",
+   "name": "app-agent-image-read",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I193",
+   "kind": "screen",
+   "name": "app-agent-image-sent",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I194",
+   "kind": "screen",
+   "name": "app-agent-mode-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I195",
+   "kind": "screen",
+   "name": "app-agent-model-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I196",
+   "kind": "screen",
+   "name": "app-agent-model-switch-notice-hc",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I197",
+   "kind": "screen",
+   "name": "app-agent-model-switch-notice",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I198",
+   "kind": "screen",
+   "name": "app-agent-multitask-attachment",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I199",
+   "kind": "screen",
+   "name": "app-agent-multitask-read-only",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I200",
+   "kind": "screen",
+   "name": "app-agent-multitask-reload",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I201",
+   "kind": "screen",
+   "name": "app-agent-paste-pill",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I202",
+   "kind": "screen",
+   "name": "app-agent-permission-denied",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I203",
+   "kind": "screen",
+   "name": "app-agent-permission",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I204",
+   "kind": "screen",
+   "name": "app-agent-question",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I205",
+   "kind": "screen",
+   "name": "app-agent-reply-run-command",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I206",
+   "kind": "screen",
+   "name": "app-agent-reply-selected",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I207",
+   "kind": "screen",
+   "name": "app-agent-reply-selection-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I208",
+   "kind": "screen",
+   "name": "app-agent-setup-failed",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I209",
+   "kind": "screen",
+   "name": "app-agent-setup-installing",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I210",
+   "kind": "screen",
+   "name": "app-agent-setup-stalled",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I211",
+   "kind": "screen",
+   "name": "app-agent-subagent-todos",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I212",
+   "kind": "screen",
+   "name": "app-agent-tool-rows-open",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I213",
+   "kind": "screen",
+   "name": "app-agent-turn-finished-top",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I214",
+   "kind": "screen",
+   "name": "app-agent-turn-finished",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I215",
+   "kind": "screen",
+   "name": "app-agent-turn-limit",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I216",
+   "kind": "screen",
+   "name": "app-agent-turn-running",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I217",
+   "kind": "screen",
+   "name": "app-agent-usage-limit",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I218",
+   "kind": "screen",
+   "name": "app-automation-editor-edit",
+   "requirements": [
+    "R28",
+    "R2"
+   ]
+  },
+  {
+   "id": "I219",
+   "kind": "screen",
+   "name": "app-automation-editor-error",
+   "requirements": [
+    "R28",
+    "R2"
+   ]
+  },
+  {
+   "id": "I220",
+   "kind": "screen",
+   "name": "app-automation-editor-new",
+   "requirements": [
+    "R28",
+    "R2"
+   ]
+  },
+  {
+   "id": "I221",
+   "kind": "screen",
+   "name": "app-automation-list-empty",
+   "requirements": [
+    "R28",
+    "R2"
+   ]
+  },
+  {
+   "id": "I222",
+   "kind": "screen",
+   "name": "app-automation-list",
+   "requirements": [
+    "R28",
+    "R2"
+   ]
+  },
+  {
+   "id": "I223",
+   "kind": "screen",
+   "name": "app-automation-run-now",
+   "requirements": [
+    "R28",
+    "R2"
+   ]
+  },
+  {
+   "id": "I224",
+   "kind": "screen",
+   "name": "app-chat-agent-in-editor",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I225",
+   "kind": "screen",
+   "name": "app-chat-compare",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I226",
+   "kind": "screen",
+   "name": "app-chat-composer-typed",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I227",
+   "kind": "screen",
+   "name": "app-chat-debug-mode",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I228",
+   "kind": "screen",
+   "name": "app-chat-goal",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I229",
+   "kind": "screen",
+   "name": "app-chat-loop",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I230",
+   "kind": "screen",
+   "name": "app-chat-mcp-form",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I231",
+   "kind": "screen",
+   "name": "app-chat-mcp-sign-in",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I232",
+   "kind": "screen",
+   "name": "app-chat-new-project",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I233",
+   "kind": "screen",
+   "name": "app-chat-plan-mode",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I234",
+   "kind": "screen",
+   "name": "app-chat-side-question",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I235",
+   "kind": "screen",
+   "name": "app-chat-slash-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I236",
+   "kind": "screen",
+   "name": "app-check-investigate",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I237",
+   "kind": "screen",
+   "name": "app-cloud-bring-back",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I238",
+   "kind": "screen",
+   "name": "app-cloud-start",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I239",
+   "kind": "screen",
+   "name": "app-context-at-picker",
+   "requirements": [
+    "R19",
+    "R2"
+   ]
+  },
+  {
+   "id": "I240",
+   "kind": "screen",
+   "name": "app-editor-inline-edit",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I241",
+   "kind": "screen",
+   "name": "app-editor-line-attribution",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I242",
+   "kind": "screen",
+   "name": "app-editor-selection-toolbar",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I243",
+   "kind": "screen",
+   "name": "app-editor-tab-completion",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I244",
+   "kind": "screen",
+   "name": "app-editor-tabs",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I245",
+   "kind": "screen",
+   "name": "app-editor-terminal-prompt",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I246",
+   "kind": "screen",
+   "name": "app-explorer-focused-selection",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I247",
+   "kind": "screen",
+   "name": "app-explorer-hover",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I248",
+   "kind": "screen",
+   "name": "app-explorer-inactive-selection",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I249",
+   "kind": "screen",
+   "name": "app-explorer-keyboard-focus",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I250",
+   "kind": "screen",
+   "name": "app-feedback-form-filled",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I251",
+   "kind": "screen",
+   "name": "app-feedback-form-needs-title",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I252",
+   "kind": "screen",
+   "name": "app-feedback-form-signed-out",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I253",
+   "kind": "screen",
+   "name": "app-github-merge-conflicts",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I254",
+   "kind": "screen",
+   "name": "app-github-tend-pr",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I255",
+   "kind": "screen",
+   "name": "app-guide-ask-about-klawly",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I256",
+   "kind": "screen",
+   "name": "app-history-session-tabs",
+   "requirements": [
+    "R19",
+    "R2"
+   ]
+  },
+  {
+   "id": "I257",
+   "kind": "screen",
+   "name": "app-home-empty-editor",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I258",
+   "kind": "screen",
+   "name": "app-home-window",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I259",
+   "kind": "screen",
+   "name": "app-keyboard-agent-empty",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I260",
+   "kind": "screen",
+   "name": "app-keyboard-agent-turn",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I261",
+   "kind": "screen",
+   "name": "app-keyboard-command-palette",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I262",
+   "kind": "screen",
+   "name": "app-keyboard-explorer",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I263",
+   "kind": "screen",
+   "name": "app-keyboard-feedback",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I264",
+   "kind": "screen",
+   "name": "app-keyboard-permission",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I265",
+   "kind": "screen",
+   "name": "app-keyboard-plan",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I266",
+   "kind": "screen",
+   "name": "app-keyboard-question",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I267",
+   "kind": "screen",
+   "name": "app-keyboard-review",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I268",
+   "kind": "screen",
+   "name": "app-keyboard-settings",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I269",
+   "kind": "screen",
+   "name": "app-keyboard-shell",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I270",
+   "kind": "screen",
+   "name": "app-light-agent-at-terminal",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I271",
+   "kind": "screen",
+   "name": "app-light-agent-bypass-mode-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I272",
+   "kind": "screen",
+   "name": "app-light-agent-command-terminal",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I273",
+   "kind": "screen",
+   "name": "app-light-agent-composer-focused",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I274",
+   "kind": "screen",
+   "name": "app-light-agent-composer-todos",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I275",
+   "kind": "screen",
+   "name": "app-light-agent-delegate-done",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I276",
+   "kind": "screen",
+   "name": "app-light-agent-delegate-question",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I277",
+   "kind": "screen",
+   "name": "app-light-agent-delegate-working",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I278",
+   "kind": "screen",
+   "name": "app-light-agent-edit-message",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I279",
+   "kind": "screen",
+   "name": "app-light-agent-effort-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I280",
+   "kind": "screen",
+   "name": "app-light-agent-empty",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I281",
+   "kind": "screen",
+   "name": "app-light-agent-failed-auth",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I282",
+   "kind": "screen",
+   "name": "app-light-agent-failed-crash",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I283",
+   "kind": "screen",
+   "name": "app-light-agent-failed-network",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I284",
+   "kind": "screen",
+   "name": "app-light-agent-failed-runtime-version",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I285",
+   "kind": "screen",
+   "name": "app-light-agent-failed-tool",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I286",
+   "kind": "screen",
+   "name": "app-light-agent-failed-unknown",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I287",
+   "kind": "screen",
+   "name": "app-light-agent-failed-workspace",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I288",
+   "kind": "screen",
+   "name": "app-light-agent-find-in-chat",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I289",
+   "kind": "screen",
+   "name": "app-light-agent-image-attached-hover",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I290",
+   "kind": "screen",
+   "name": "app-light-agent-image-attached",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I291",
+   "kind": "screen",
+   "name": "app-light-agent-image-read-group",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I292",
+   "kind": "screen",
+   "name": "app-light-agent-image-read",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I293",
+   "kind": "screen",
+   "name": "app-light-agent-image-sent",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I294",
+   "kind": "screen",
+   "name": "app-light-agent-mode-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I295",
+   "kind": "screen",
+   "name": "app-light-agent-model-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I296",
+   "kind": "screen",
+   "name": "app-light-agent-model-switch-notice-hc",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I297",
+   "kind": "screen",
+   "name": "app-light-agent-model-switch-notice",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I298",
+   "kind": "screen",
+   "name": "app-light-agent-multitask-attachment",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I299",
+   "kind": "screen",
+   "name": "app-light-agent-multitask-read-only",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I300",
+   "kind": "screen",
+   "name": "app-light-agent-multitask-reload",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I301",
+   "kind": "screen",
+   "name": "app-light-agent-paste-pill",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I302",
+   "kind": "screen",
+   "name": "app-light-agent-permission-denied",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I303",
+   "kind": "screen",
+   "name": "app-light-agent-permission",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I304",
+   "kind": "screen",
+   "name": "app-light-agent-question",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I305",
+   "kind": "screen",
+   "name": "app-light-agent-reply-run-command",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I306",
+   "kind": "screen",
+   "name": "app-light-agent-reply-selected",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I307",
+   "kind": "screen",
+   "name": "app-light-agent-reply-selection-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I308",
+   "kind": "screen",
+   "name": "app-light-agent-setup-failed",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I309",
+   "kind": "screen",
+   "name": "app-light-agent-setup-installing",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I310",
+   "kind": "screen",
+   "name": "app-light-agent-setup-stalled",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I311",
+   "kind": "screen",
+   "name": "app-light-agent-subagent-todos",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I312",
+   "kind": "screen",
+   "name": "app-light-agent-tool-rows-open",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I313",
+   "kind": "screen",
+   "name": "app-light-agent-turn-finished-top",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I314",
+   "kind": "screen",
+   "name": "app-light-agent-turn-finished",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I315",
+   "kind": "screen",
+   "name": "app-light-agent-turn-limit",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I316",
+   "kind": "screen",
+   "name": "app-light-agent-turn-running",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I317",
+   "kind": "screen",
+   "name": "app-light-agent-usage-limit",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I318",
+   "kind": "screen",
+   "name": "app-light-automation-editor-edit",
+   "requirements": [
+    "R28",
+    "R2"
+   ]
+  },
+  {
+   "id": "I319",
+   "kind": "screen",
+   "name": "app-light-automation-editor-error",
+   "requirements": [
+    "R28",
+    "R2"
+   ]
+  },
+  {
+   "id": "I320",
+   "kind": "screen",
+   "name": "app-light-automation-editor-new",
+   "requirements": [
+    "R28",
+    "R2"
+   ]
+  },
+  {
+   "id": "I321",
+   "kind": "screen",
+   "name": "app-light-automation-list-empty",
+   "requirements": [
+    "R28",
+    "R2"
+   ]
+  },
+  {
+   "id": "I322",
+   "kind": "screen",
+   "name": "app-light-automation-list",
+   "requirements": [
+    "R28",
+    "R2"
+   ]
+  },
+  {
+   "id": "I323",
+   "kind": "screen",
+   "name": "app-light-automation-run-now",
+   "requirements": [
+    "R28",
+    "R2"
+   ]
+  },
+  {
+   "id": "I324",
+   "kind": "screen",
+   "name": "app-light-chat-agent-in-editor",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I325",
+   "kind": "screen",
+   "name": "app-light-chat-compare",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I326",
+   "kind": "screen",
+   "name": "app-light-chat-composer-typed",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I327",
+   "kind": "screen",
+   "name": "app-light-chat-debug-mode",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I328",
+   "kind": "screen",
+   "name": "app-light-chat-goal",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I329",
+   "kind": "screen",
+   "name": "app-light-chat-loop",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I330",
+   "kind": "screen",
+   "name": "app-light-chat-mcp-form",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I331",
+   "kind": "screen",
+   "name": "app-light-chat-mcp-sign-in",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I332",
+   "kind": "screen",
+   "name": "app-light-chat-new-project",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I333",
+   "kind": "screen",
+   "name": "app-light-chat-plan-mode",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I334",
+   "kind": "screen",
+   "name": "app-light-chat-side-question",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I335",
+   "kind": "screen",
+   "name": "app-light-chat-slash-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I336",
+   "kind": "screen",
+   "name": "app-light-check-investigate",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I337",
+   "kind": "screen",
+   "name": "app-light-cloud-bring-back",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I338",
+   "kind": "screen",
+   "name": "app-light-cloud-start",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I339",
+   "kind": "screen",
+   "name": "app-light-context-at-picker",
+   "requirements": [
+    "R19",
+    "R2"
+   ]
+  },
+  {
+   "id": "I340",
+   "kind": "screen",
+   "name": "app-light-editor-inline-edit",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I341",
+   "kind": "screen",
+   "name": "app-light-editor-line-attribution",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I342",
+   "kind": "screen",
+   "name": "app-light-editor-selection-toolbar",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I343",
+   "kind": "screen",
+   "name": "app-light-editor-tab-completion",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I344",
+   "kind": "screen",
+   "name": "app-light-editor-tabs",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I345",
+   "kind": "screen",
+   "name": "app-light-editor-terminal-prompt",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I346",
+   "kind": "screen",
+   "name": "app-light-explorer-focused-selection",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I347",
+   "kind": "screen",
+   "name": "app-light-explorer-hover",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I348",
+   "kind": "screen",
+   "name": "app-light-explorer-inactive-selection",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I349",
+   "kind": "screen",
+   "name": "app-light-explorer-keyboard-focus",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I350",
+   "kind": "screen",
+   "name": "app-light-feedback-form-filled",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I351",
+   "kind": "screen",
+   "name": "app-light-feedback-form-needs-title",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I352",
+   "kind": "screen",
+   "name": "app-light-feedback-form-signed-out",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I353",
+   "kind": "screen",
+   "name": "app-light-github-merge-conflicts",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I354",
+   "kind": "screen",
+   "name": "app-light-github-tend-pr",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I355",
+   "kind": "screen",
+   "name": "app-light-guide-ask-about-klawly",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I356",
+   "kind": "screen",
+   "name": "app-light-history-session-tabs",
+   "requirements": [
+    "R19",
+    "R2"
+   ]
+  },
+  {
+   "id": "I357",
+   "kind": "screen",
+   "name": "app-light-home-empty-editor",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I358",
+   "kind": "screen",
+   "name": "app-light-home-window",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I359",
+   "kind": "screen",
+   "name": "app-light-keyboard-agent-empty",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I360",
+   "kind": "screen",
+   "name": "app-light-keyboard-agent-turn",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I361",
+   "kind": "screen",
+   "name": "app-light-keyboard-command-palette",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I362",
+   "kind": "screen",
+   "name": "app-light-keyboard-explorer",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I363",
+   "kind": "screen",
+   "name": "app-light-keyboard-feedback",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I364",
+   "kind": "screen",
+   "name": "app-light-keyboard-permission",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I365",
+   "kind": "screen",
+   "name": "app-light-keyboard-plan",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I366",
+   "kind": "screen",
+   "name": "app-light-keyboard-question",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I367",
+   "kind": "screen",
+   "name": "app-light-keyboard-review",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I368",
+   "kind": "screen",
+   "name": "app-light-keyboard-settings",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I369",
+   "kind": "screen",
+   "name": "app-light-keyboard-shell",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I370",
+   "kind": "screen",
+   "name": "app-light-outline-go-to-turn",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I371",
+   "kind": "screen",
+   "name": "app-light-overlay-accounts-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I372",
+   "kind": "screen",
+   "name": "app-light-overlay-command-palette",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I373",
+   "kind": "screen",
+   "name": "app-light-overlay-dialog",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I374",
+   "kind": "screen",
+   "name": "app-light-overlay-hover",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I375",
+   "kind": "screen",
+   "name": "app-light-overlay-notification-center",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I376",
+   "kind": "screen",
+   "name": "app-light-overlay-notification",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I377",
+   "kind": "screen",
+   "name": "app-light-overlay-terminal-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I378",
+   "kind": "screen",
+   "name": "app-light-overlay-terminal-selection-bar",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I379",
+   "kind": "screen",
+   "name": "app-light-plan-card",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I380",
+   "kind": "screen",
+   "name": "app-light-plan-editor",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I381",
+   "kind": "screen",
+   "name": "app-light-profile-open",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I382",
+   "kind": "screen",
+   "name": "app-light-review-auto-keep-hc",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I383",
+   "kind": "screen",
+   "name": "app-light-review-auto-keep-menu",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I384",
+   "kind": "screen",
+   "name": "app-light-review-auto-keep",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I385",
+   "kind": "screen",
+   "name": "app-light-review-inline-changes",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I386",
+   "kind": "screen",
+   "name": "app-light-review-keep-all-hc",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I387",
+   "kind": "screen",
+   "name": "app-light-review-keep-all-two-turns",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I388",
+   "kind": "screen",
+   "name": "app-light-review-keep-options",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I389",
+   "kind": "screen",
+   "name": "app-light-review-review-editor",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I390",
+   "kind": "screen",
+   "name": "app-light-review-security-findings",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I391",
+   "kind": "screen",
+   "name": "app-light-review-split-prs",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I392",
+   "kind": "screen",
+   "name": "app-light-rewind-restore-confirm",
+   "requirements": [
+    "R20",
+    "R2"
+   ]
+  },
+  {
+   "id": "I393",
+   "kind": "screen",
+   "name": "app-light-rewind-restore-picker",
+   "requirements": [
+    "R20",
+    "R2"
+   ]
+  },
+  {
+   "id": "I394",
+   "kind": "screen",
+   "name": "app-light-rewind-stopped-changes",
+   "requirements": [
+    "R20",
+    "R2"
+   ]
+  },
+  {
+   "id": "I395",
+   "kind": "screen",
+   "name": "app-light-settings-agents-security",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I396",
+   "kind": "screen",
+   "name": "app-light-settings-agents",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I397",
+   "kind": "screen",
+   "name": "app-light-settings-auto-keep",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I398",
+   "kind": "screen",
+   "name": "app-light-settings-beta",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I399",
+   "kind": "screen",
+   "name": "app-light-settings-classic",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I400",
+   "kind": "screen",
+   "name": "app-light-settings-customize-discover",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I401",
+   "kind": "screen",
+   "name": "app-light-settings-customize",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I402",
+   "kind": "screen",
+   "name": "app-light-settings-general",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I403",
+   "kind": "screen",
+   "name": "app-light-settings-git",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I404",
+   "kind": "screen",
+   "name": "app-light-settings-models",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I405",
+   "kind": "screen",
+   "name": "app-light-settings-narrow-rail",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I406",
+   "kind": "screen",
+   "name": "app-light-settings-plan-usage",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I407",
+   "kind": "screen",
+   "name": "app-light-settings-privacy",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I408",
+   "kind": "screen",
+   "name": "app-light-settings-tab",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I409",
+   "kind": "screen",
+   "name": "app-light-share-link",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I410",
+   "kind": "screen",
+   "name": "app-light-share-to-phone",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I411",
+   "kind": "screen",
+   "name": "app-light-shell-window",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I412",
+   "kind": "screen",
+   "name": "app-light-status-claude-status",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I413",
+   "kind": "screen",
+   "name": "app-light-ux-chat-more-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I414",
+   "kind": "screen",
+   "name": "app-light-ux-classic-settings-auto-keep",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I415",
+   "kind": "screen",
+   "name": "app-light-ux-classic-settings-claude",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I416",
+   "kind": "screen",
+   "name": "app-light-ux-classic-settings-permission",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I417",
+   "kind": "screen",
+   "name": "app-light-ux-help-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I418",
+   "kind": "screen",
+   "name": "app-light-ux-history",
+   "requirements": [
+    "R19",
+    "R2"
+   ]
+  },
+  {
+   "id": "I419",
+   "kind": "screen",
+   "name": "app-light-ux-palette-agents-window",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I420",
+   "kind": "screen",
+   "name": "app-light-ux-palette-allow-everything",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I421",
+   "kind": "screen",
+   "name": "app-light-ux-palette-auto-approve",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I422",
+   "kind": "screen",
+   "name": "app-light-ux-palette-autocomplete",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I423",
+   "kind": "screen",
+   "name": "app-light-ux-palette-billing",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I424",
+   "kind": "screen",
+   "name": "app-light-ux-palette-bug",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I425",
+   "kind": "screen",
+   "name": "app-light-ux-palette-bypass",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I426",
+   "kind": "screen",
+   "name": "app-light-ux-palette-checkpoint",
+   "requirements": [
+    "R20",
+    "R2"
+   ]
+  },
+  {
+   "id": "I427",
+   "kind": "screen",
+   "name": "app-light-ux-palette-copy-chat",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I428",
+   "kind": "screen",
+   "name": "app-light-ux-palette-customize",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I429",
+   "kind": "screen",
+   "name": "app-light-ux-palette-export-chat",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I430",
+   "kind": "screen",
+   "name": "app-light-ux-palette-feedback",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I431",
+   "kind": "screen",
+   "name": "app-light-ux-palette-github",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I432",
+   "kind": "screen",
+   "name": "app-light-ux-palette-help",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I433",
+   "kind": "screen",
+   "name": "app-light-ux-palette-history",
+   "requirements": [
+    "R19",
+    "R2"
+   ]
+  },
+  {
+   "id": "I434",
+   "kind": "screen",
+   "name": "app-light-ux-palette-hooks",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I435",
+   "kind": "screen",
+   "name": "app-light-ux-palette-keep-all",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I436",
+   "kind": "screen",
+   "name": "app-light-ux-palette-limits",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I437",
+   "kind": "screen",
+   "name": "app-light-ux-palette-login",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I438",
+   "kind": "screen",
+   "name": "app-light-ux-palette-mcp",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I439",
+   "kind": "screen",
+   "name": "app-light-ux-palette-model",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I440",
+   "kind": "screen",
+   "name": "app-light-ux-palette-new-agent",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I441",
+   "kind": "screen",
+   "name": "app-light-ux-palette-new-chat",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I442",
+   "kind": "screen",
+   "name": "app-light-ux-palette-old-chats",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I443",
+   "kind": "screen",
+   "name": "app-light-ux-palette-opus",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I444",
+   "kind": "screen",
+   "name": "app-light-ux-palette-parallel",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I445",
+   "kind": "screen",
+   "name": "app-light-ux-palette-permissions",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I446",
+   "kind": "screen",
+   "name": "app-light-ux-palette-plan-mode",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I447",
+   "kind": "screen",
+   "name": "app-light-ux-palette-plugin",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I448",
+   "kind": "screen",
+   "name": "app-light-ux-palette-report",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I449",
+   "kind": "screen",
+   "name": "app-light-ux-palette-resume",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I450",
+   "kind": "screen",
+   "name": "app-light-ux-palette-revert",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I451",
+   "kind": "screen",
+   "name": "app-light-ux-palette-rules",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I452",
+   "kind": "screen",
+   "name": "app-light-ux-palette-save-chat",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I453",
+   "kind": "screen",
+   "name": "app-light-ux-palette-settings",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I454",
+   "kind": "screen",
+   "name": "app-light-ux-palette-share-chat",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I455",
+   "kind": "screen",
+   "name": "app-light-ux-palette-skill",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I456",
+   "kind": "screen",
+   "name": "app-light-ux-palette-undo",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I457",
+   "kind": "screen",
+   "name": "app-light-ux-palette-update",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I458",
+   "kind": "screen",
+   "name": "app-light-ux-palette-usage",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I459",
+   "kind": "screen",
+   "name": "app-light-ux-palette-voice",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I460",
+   "kind": "screen",
+   "name": "app-light-ux-palette-yolo",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I461",
+   "kind": "screen",
+   "name": "app-light-ux-settings-auto-approve",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I462",
+   "kind": "screen",
+   "name": "app-light-ux-settings-bypass",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I463",
+   "kind": "screen",
+   "name": "app-light-ux-settings-feedback",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I464",
+   "kind": "screen",
+   "name": "app-light-ux-settings-mcp",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I465",
+   "kind": "screen",
+   "name": "app-light-ux-settings-permissions",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I466",
+   "kind": "screen",
+   "name": "app-light-ux-settings-skills",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I467",
+   "kind": "screen",
+   "name": "app-light-ux-settings-theme",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I468",
+   "kind": "screen",
+   "name": "app-light-ux-settings-update",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I469",
+   "kind": "screen",
+   "name": "app-light-ux-settings-usage",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I470",
+   "kind": "screen",
+   "name": "app-light-ux-settings-yolo",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I471",
+   "kind": "screen",
+   "name": "app-light-ux-status-bar",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I472",
+   "kind": "screen",
+   "name": "app-light-workbench-extensions",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I473",
+   "kind": "screen",
+   "name": "app-light-workbench-find-widget",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I474",
+   "kind": "screen",
+   "name": "app-light-workbench-menus",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I475",
+   "kind": "screen",
+   "name": "app-light-workbench-panel",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I476",
+   "kind": "screen",
+   "name": "app-light-workbench-problems",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I477",
+   "kind": "screen",
+   "name": "app-light-workbench-quick-open",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I478",
+   "kind": "screen",
+   "name": "app-light-workbench-run-debug",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I479",
+   "kind": "screen",
+   "name": "app-light-workbench-search",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I480",
+   "kind": "screen",
+   "name": "app-outline-go-to-turn",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I481",
+   "kind": "screen",
+   "name": "app-overlay-accounts-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I482",
+   "kind": "screen",
+   "name": "app-overlay-command-palette",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I483",
+   "kind": "screen",
+   "name": "app-overlay-dialog",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I484",
+   "kind": "screen",
+   "name": "app-overlay-hover",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I485",
+   "kind": "screen",
+   "name": "app-overlay-notification-center",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I486",
+   "kind": "screen",
+   "name": "app-overlay-notification",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I487",
+   "kind": "screen",
+   "name": "app-overlay-terminal-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I488",
+   "kind": "screen",
+   "name": "app-overlay-terminal-selection-bar",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I489",
+   "kind": "screen",
+   "name": "app-plan-card",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I490",
+   "kind": "screen",
+   "name": "app-plan-editor",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I491",
+   "kind": "screen",
+   "name": "app-profile-open",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I492",
+   "kind": "screen",
+   "name": "app-review-auto-keep-hc",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I493",
+   "kind": "screen",
+   "name": "app-review-auto-keep-menu",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I494",
+   "kind": "screen",
+   "name": "app-review-auto-keep",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I495",
+   "kind": "screen",
+   "name": "app-review-inline-changes",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I496",
+   "kind": "screen",
+   "name": "app-review-keep-all-hc",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I497",
+   "kind": "screen",
+   "name": "app-review-keep-all-two-turns",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I498",
+   "kind": "screen",
+   "name": "app-review-keep-options",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I499",
+   "kind": "screen",
+   "name": "app-review-review-editor",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I500",
+   "kind": "screen",
+   "name": "app-review-security-findings",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I501",
+   "kind": "screen",
+   "name": "app-review-split-prs",
+   "requirements": [
+    "R22",
+    "R2"
+   ]
+  },
+  {
+   "id": "I502",
+   "kind": "screen",
+   "name": "app-rewind-restore-confirm",
+   "requirements": [
+    "R20",
+    "R2"
+   ]
+  },
+  {
+   "id": "I503",
+   "kind": "screen",
+   "name": "app-rewind-restore-picker",
+   "requirements": [
+    "R20",
+    "R2"
+   ]
+  },
+  {
+   "id": "I504",
+   "kind": "screen",
+   "name": "app-rewind-stopped-changes",
+   "requirements": [
+    "R20",
+    "R2"
+   ]
+  },
+  {
+   "id": "I505",
+   "kind": "screen",
+   "name": "app-settings-agents-security",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I506",
+   "kind": "screen",
+   "name": "app-settings-agents",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I507",
+   "kind": "screen",
+   "name": "app-settings-auto-keep",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I508",
+   "kind": "screen",
+   "name": "app-settings-beta",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I509",
+   "kind": "screen",
+   "name": "app-settings-classic",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I510",
+   "kind": "screen",
+   "name": "app-settings-customize-discover",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I511",
+   "kind": "screen",
+   "name": "app-settings-customize",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I512",
+   "kind": "screen",
+   "name": "app-settings-general",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I513",
+   "kind": "screen",
+   "name": "app-settings-git",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I514",
+   "kind": "screen",
+   "name": "app-settings-models",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I515",
+   "kind": "screen",
+   "name": "app-settings-narrow-rail",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I516",
+   "kind": "screen",
+   "name": "app-settings-plan-usage",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I517",
+   "kind": "screen",
+   "name": "app-settings-privacy",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I518",
+   "kind": "screen",
+   "name": "app-settings-tab",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I519",
+   "kind": "screen",
+   "name": "app-share-link",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I520",
+   "kind": "screen",
+   "name": "app-share-to-phone",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I521",
+   "kind": "screen",
+   "name": "app-shell-window",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I522",
+   "kind": "screen",
+   "name": "app-status-claude-status",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I523",
+   "kind": "screen",
+   "name": "app-ux-chat-more-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I524",
+   "kind": "screen",
+   "name": "app-ux-classic-settings-auto-keep",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I525",
+   "kind": "screen",
+   "name": "app-ux-classic-settings-claude",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I526",
+   "kind": "screen",
+   "name": "app-ux-classic-settings-permission",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I527",
+   "kind": "screen",
+   "name": "app-ux-help-menu",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I528",
+   "kind": "screen",
+   "name": "app-ux-history",
+   "requirements": [
+    "R19",
+    "R2"
+   ]
+  },
+  {
+   "id": "I529",
+   "kind": "screen",
+   "name": "app-ux-palette-agents-window",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I530",
+   "kind": "screen",
+   "name": "app-ux-palette-allow-everything",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I531",
+   "kind": "screen",
+   "name": "app-ux-palette-auto-approve",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I532",
+   "kind": "screen",
+   "name": "app-ux-palette-autocomplete",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I533",
+   "kind": "screen",
+   "name": "app-ux-palette-billing",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I534",
+   "kind": "screen",
+   "name": "app-ux-palette-bug",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I535",
+   "kind": "screen",
+   "name": "app-ux-palette-bypass",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I536",
+   "kind": "screen",
+   "name": "app-ux-palette-checkpoint",
+   "requirements": [
+    "R20",
+    "R2"
+   ]
+  },
+  {
+   "id": "I537",
+   "kind": "screen",
+   "name": "app-ux-palette-copy-chat",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I538",
+   "kind": "screen",
+   "name": "app-ux-palette-customize",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I539",
+   "kind": "screen",
+   "name": "app-ux-palette-export-chat",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I540",
+   "kind": "screen",
+   "name": "app-ux-palette-feedback",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I541",
+   "kind": "screen",
+   "name": "app-ux-palette-github",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I542",
+   "kind": "screen",
+   "name": "app-ux-palette-help",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I543",
+   "kind": "screen",
+   "name": "app-ux-palette-history",
+   "requirements": [
+    "R19",
+    "R2"
+   ]
+  },
+  {
+   "id": "I544",
+   "kind": "screen",
+   "name": "app-ux-palette-hooks",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I545",
+   "kind": "screen",
+   "name": "app-ux-palette-keep-all",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I546",
+   "kind": "screen",
+   "name": "app-ux-palette-limits",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I547",
+   "kind": "screen",
+   "name": "app-ux-palette-login",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I548",
+   "kind": "screen",
+   "name": "app-ux-palette-mcp",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I549",
+   "kind": "screen",
+   "name": "app-ux-palette-model",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I550",
+   "kind": "screen",
+   "name": "app-ux-palette-new-agent",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I551",
+   "kind": "screen",
+   "name": "app-ux-palette-new-chat",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I552",
+   "kind": "screen",
+   "name": "app-ux-palette-old-chats",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I553",
+   "kind": "screen",
+   "name": "app-ux-palette-opus",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I554",
+   "kind": "screen",
+   "name": "app-ux-palette-parallel",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I555",
+   "kind": "screen",
+   "name": "app-ux-palette-permissions",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I556",
+   "kind": "screen",
+   "name": "app-ux-palette-plan-mode",
+   "requirements": [
+    "R25",
+    "R2"
+   ]
+  },
+  {
+   "id": "I557",
+   "kind": "screen",
+   "name": "app-ux-palette-plugin",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I558",
+   "kind": "screen",
+   "name": "app-ux-palette-report",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I559",
+   "kind": "screen",
+   "name": "app-ux-palette-resume",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I560",
+   "kind": "screen",
+   "name": "app-ux-palette-revert",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I561",
+   "kind": "screen",
+   "name": "app-ux-palette-rules",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I562",
+   "kind": "screen",
+   "name": "app-ux-palette-save-chat",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I563",
+   "kind": "screen",
+   "name": "app-ux-palette-settings",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I564",
+   "kind": "screen",
+   "name": "app-ux-palette-share-chat",
+   "requirements": [
+    "R39",
+    "R2"
+   ]
+  },
+  {
+   "id": "I565",
+   "kind": "screen",
+   "name": "app-ux-palette-skill",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I566",
+   "kind": "screen",
+   "name": "app-ux-palette-undo",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I567",
+   "kind": "screen",
+   "name": "app-ux-palette-update",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I568",
+   "kind": "screen",
+   "name": "app-ux-palette-usage",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I569",
+   "kind": "screen",
+   "name": "app-ux-palette-voice",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I570",
+   "kind": "screen",
+   "name": "app-ux-palette-yolo",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I571",
+   "kind": "screen",
+   "name": "app-ux-settings-auto-approve",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I572",
+   "kind": "screen",
+   "name": "app-ux-settings-bypass",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I573",
+   "kind": "screen",
+   "name": "app-ux-settings-feedback",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I574",
+   "kind": "screen",
+   "name": "app-ux-settings-mcp",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I575",
+   "kind": "screen",
+   "name": "app-ux-settings-permissions",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I576",
+   "kind": "screen",
+   "name": "app-ux-settings-skills",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I577",
+   "kind": "screen",
+   "name": "app-ux-settings-theme",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I578",
+   "kind": "screen",
+   "name": "app-ux-settings-update",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I579",
+   "kind": "screen",
+   "name": "app-ux-settings-usage",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I580",
+   "kind": "screen",
+   "name": "app-ux-settings-yolo",
+   "requirements": [
+    "R35",
+    "R2"
+   ]
+  },
+  {
+   "id": "I581",
+   "kind": "screen",
+   "name": "app-ux-status-bar",
+   "requirements": [
+    "R14",
+    "R2"
+   ]
+  },
+  {
+   "id": "I582",
+   "kind": "screen",
+   "name": "app-workbench-extensions",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I583",
+   "kind": "screen",
+   "name": "app-workbench-find-widget",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I584",
+   "kind": "screen",
+   "name": "app-workbench-menus",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I585",
+   "kind": "screen",
+   "name": "app-workbench-panel",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I586",
+   "kind": "screen",
+   "name": "app-workbench-problems",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I587",
+   "kind": "screen",
+   "name": "app-workbench-quick-open",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I588",
+   "kind": "screen",
+   "name": "app-workbench-run-debug",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I589",
+   "kind": "screen",
+   "name": "app-workbench-search",
+   "requirements": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "I590",
+   "kind": "control",
+   "name": "command claude.agents.cloud.bringBack",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I591",
+   "kind": "control",
+   "name": "command claude.agents.cloud.open",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I592",
+   "kind": "control",
+   "name": "command claude.agents.cloud.remove",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I593",
+   "kind": "control",
+   "name": "command claude.agents.cloud.send",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I594",
+   "kind": "control",
+   "name": "command claude.browser.offer",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I595",
+   "kind": "control",
+   "name": "command claude.canvas.open",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I596",
+   "kind": "control",
+   "name": "command claude.canvas.openFile",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I597",
+   "kind": "control",
+   "name": "command claude.composer.addContext",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I598",
+   "kind": "control",
+   "name": "command claude.composer.attachImage",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I599",
+   "kind": "control",
+   "name": "command claude.composer.multitask",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I600",
+   "kind": "control",
+   "name": "command claude.composer.preview",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I601",
+   "kind": "control",
+   "name": "command claude.composer.sideQuestion",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I602",
+   "kind": "control",
+   "name": "command claude.context.compact",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I603",
+   "kind": "control",
+   "name": "command claude.context.show",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I604",
+   "kind": "control",
+   "name": "command claude.continueWithoutAI.undo",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I605",
+   "kind": "control",
+   "name": "command claude.history.archive",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I606",
+   "kind": "control",
+   "name": "command claude.history.copyMarkdown",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I607",
+   "kind": "control",
+   "name": "command claude.history.delete",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I608",
+   "kind": "control",
+   "name": "command claude.history.exportJson",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I609",
+   "kind": "control",
+   "name": "command claude.history.exportMd",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I610",
+   "kind": "control",
+   "name": "command claude.history.fork",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I611",
+   "kind": "control",
+   "name": "command claude.history.open",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I612",
+   "kind": "control",
+   "name": "command claude.history.openInAgentPane",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I613",
+   "kind": "control",
+   "name": "command claude.history.openInAgentsWindow",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I614",
+   "kind": "control",
+   "name": "command claude.history.pin",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I615",
+   "kind": "control",
+   "name": "command claude.history.reference",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I616",
+   "kind": "control",
+   "name": "command claude.history.rename",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I617",
+   "kind": "control",
+   "name": "command claude.history.reveal",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I618",
+   "kind": "control",
+   "name": "command claude.history.shareLink",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I619",
+   "kind": "control",
+   "name": "command claude.maker",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I620",
+   "kind": "control",
+   "name": "command claude.more.copySessionId",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I621",
+   "kind": "control",
+   "name": "command claude.more.preview",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I622",
+   "kind": "control",
+   "name": "command claude.more.resumeInTerminal",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I623",
+   "kind": "control",
+   "name": "command claude.more.settings",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I624",
+   "kind": "control",
+   "name": "command claude.preview.open",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I625",
+   "kind": "control",
+   "name": "command claude.preview.toggleDesignMode",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I626",
+   "kind": "control",
+   "name": "command claude.readyHint",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I627",
+   "kind": "control",
+   "name": "command claude.readyHint.importSettings",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I628",
+   "kind": "control",
+   "name": "command claude.readyHint.openAgent",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I629",
+   "kind": "control",
+   "name": "command claude.readyHint.trust",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I630",
+   "kind": "control",
+   "name": "command claude.review.regenerateKnowledge",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I631",
+   "kind": "control",
+   "name": "command claude.sessions.cleanUp",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I632",
+   "kind": "control",
+   "name": "command claude.sessions.delete",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I633",
+   "kind": "control",
+   "name": "command claude.sessions.kill",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I634",
+   "kind": "control",
+   "name": "command claude.sessions.open",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I635",
+   "kind": "control",
+   "name": "command claude.sessions.resume",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I636",
+   "kind": "control",
+   "name": "command claude.sessions.show",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I637",
+   "kind": "control",
+   "name": "command claude.sessions.stop",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I638",
+   "kind": "control",
+   "name": "command claude.showAutoReport",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I639",
+   "kind": "control",
+   "name": "command claude.showCommandTerminal",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I640",
+   "kind": "control",
+   "name": "command claude.split.pushDrafts",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I641",
+   "kind": "control",
+   "name": "command claude.tab.reference",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I642",
+   "kind": "control",
+   "name": "command claude.timeline.copySelection",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I643",
+   "kind": "control",
+   "name": "command claude.timeline.quoteSelection",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I644",
+   "kind": "control",
+   "name": "command claude.workers.handoff",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I645",
+   "kind": "control",
+   "name": "command claude.workers.message",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I646",
+   "kind": "control",
+   "name": "command claude.workers.restart",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I647",
+   "kind": "control",
+   "name": "command claude.workers.stop",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I648",
+   "kind": "control",
+   "name": "command claudeCodeSetup",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I649",
+   "kind": "control",
+   "name": "command claudeTool",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I650",
+   "kind": "control",
+   "name": "command klawly.feedback.openBan",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I651",
+   "kind": "control",
+   "name": "command klawly.feedback.openUnsent",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I652",
+   "kind": "control",
+   "name": "command klawly.review.acceptHunk",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I653",
+   "kind": "control",
+   "name": "command klawly.review.nextChange",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I654",
+   "kind": "control",
+   "name": "command klawly.review.previousChange",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I655",
+   "kind": "control",
+   "name": "command klawly.review.rejectHunk",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I656",
+   "kind": "control",
+   "name": "command klawly.shellCommand.offer",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I657",
+   "kind": "control",
+   "name": "command klawlyKeys",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I658",
+   "kind": "control",
+   "name": "command klawlytest",
+   "requirements": [
+    "R15"
+   ]
+  },
+  {
+   "id": "I659",
+   "kind": "text",
+   "name": "src/vs/platform/agentHost/common/claudeModelConfig.ts (2 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I660",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/claudeAutoApproach.ts (10 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I661",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/claudeAutoContextGuard.ts (2 localized strings)",
+   "requirements": [
+    "R8"
+   ]
+  },
+  {
+   "id": "I662",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/claudeAutoCostGuard.ts (4 localized strings)",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I663",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/claudeAutoReviewRounds.ts (1 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I664",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/claudeAutoTaskLog.ts (27 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I665",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/claudeCloud.ts (9 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I666",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/claudeDelegateCostWatcher.ts (3 localized strings)",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I667",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/claudeExecutionTarget.ts (6 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I668",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/claudeGoalLoop.ts (3 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I669",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/claudeMachineSessions.ts (22 localized strings)",
+   "requirements": [
+    "R19"
+   ]
+  },
+  {
+   "id": "I670",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/claudeRelease.ts (3 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I671",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/claudeReviewDepth.ts (9 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I672",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/claudeReviewLearning.ts (14 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I673",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/claudeSecurityConfiguration.ts (12 localized strings)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I674",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/klawlySyncModel.ts (32 localized strings)",
+   "requirements": [
+    "R39"
+   ]
+  },
+  {
+   "id": "I675",
+   "kind": "text",
+   "name": "src/vs/platform/claude/common/klawlySyncRuntime.ts (2 localized strings)",
+   "requirements": [
+    "R39"
+   ]
+  },
+  {
+   "id": "I676",
+   "kind": "text",
+   "name": "src/vs/platform/claude/node/claudeCliQuery.ts (2 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I677",
+   "kind": "text",
+   "name": "src/vs/platform/claude/node/claudeExecutionTarget.ts (10 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I678",
+   "kind": "text",
+   "name": "src/vs/sessions/contrib/providers/agentHost/browser/agentHostClaudePermissionModePicker.ts (3 localized strings)",
+   "requirements": [
+    "R8"
+   ]
+  },
+  {
+   "id": "I679",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution.ts (33 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I680",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/agentsVoiceSessionsPicker.ts (2 localized strings)",
+   "requirements": [
+    "R19"
+   ]
+  },
+  {
+   "id": "I681",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/agentsVoiceWidget.ts (25 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I682",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/agentsVoiceWidgetBinding.ts (3 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I683",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/components/confirmationComponent.ts (3 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I684",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/components/feedbackDialog.ts (8 localized strings)",
+   "requirements": [
+    "R39"
+   ]
+  },
+  {
+   "id": "I685",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/components/headerComponent.ts (16 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I686",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/components/onboardingComponent.ts (12 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I687",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/components/sessionListComponent.ts (9 localized strings)",
+   "requirements": [
+    "R19"
+   ]
+  },
+  {
+   "id": "I688",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/components/statusRowsComponent.ts (5 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I689",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/components/voiceBarComponent.ts (3 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I690",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/transcriptsView/voiceEventStream.contribution.ts (2 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I691",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/transcriptsView/voiceEventStreamView.ts (1 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I692",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/transcriptsView/voiceTranscripts.contribution.ts (5 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I693",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/transcriptsView/voiceTranscriptsView.ts (7 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I694",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/browser/voiceModeOnboarding.ts (28 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I695",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/common/agentsVoiceColors.ts (2 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I696",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/agentsVoice/common/voiceTranscriptStore.ts (1 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I697",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/chat/browser/claudePluginRecommendations.ts (3 localized strings)",
+   "requirements": [
+    "R36"
+   ]
+  },
+  {
+   "id": "I698",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/chat/browser/widget/chatContentParts/chatDisabledClaudeHooksContentPart.ts (3 localized strings)",
+   "requirements": [
+    "R36"
+   ]
+  },
+  {
+   "id": "I699",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeAgentEditorActions.ts (3 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I700",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeAgentEditorInput.ts (17 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I701",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeAgentsColumn.ts (45 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I702",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeChatOutline.ts (2 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I703",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeChatShare.ts (32 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I704",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeChatWidget.ts (84 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I705",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeCheckInvestigation.ts (14 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I706",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeComposer.ts (98 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I707",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeComposerTodos.ts (5 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I708",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeComposerVoice.ts (8 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I709",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeContextPicker.ts (53 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I710",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeContextRing.ts (4 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I711",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeDelegateCard.ts (27 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I712",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeDepartmentCardView.ts (6 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I713",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeDiagramBlocks.ts (14 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I714",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeElicitationCard.ts (41 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I715",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeEmptyState.ts (4 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I716",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeGitHubCard.ts (19 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I717",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeGoalLoopService.ts (8 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I718",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeGoalLoopStrip.ts (33 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I719",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeHandoffCard.ts (6 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I720",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeMcpAppView.ts (6 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I721",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeModeMenu.ts (8 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I722",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeModelMenu.ts (21 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I723",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeModelSwitchNotice.ts (7 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I724",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeModes.ts (13 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I725",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeMultitaskCards.ts (19 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I726",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeNoFolderStrip.ts (3 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I727",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudePermissionCard.ts (32 localized strings)",
+   "requirements": [
+    "R8"
+   ]
+  },
+  {
+   "id": "I728",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudePluginRestartNotice.ts (4 localized strings)",
+   "requirements": [
+    "R36"
+   ]
+  },
+  {
+   "id": "I729",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeQuestionCard.ts (25 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I730",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeReviewerSuggestions.ts (5 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I731",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeRunInPicker.ts (19 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I732",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeSessionActions.ts (17 localized strings)",
+   "requirements": [
+    "R19"
+   ]
+  },
+  {
+   "id": "I733",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeSessionHistoryPopover.ts (15 localized strings)",
+   "requirements": [
+    "R19"
+   ]
+  },
+  {
+   "id": "I734",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeSessionSwitches.ts (19 localized strings)",
+   "requirements": [
+    "R19"
+   ]
+  },
+  {
+   "id": "I735",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeSessionTabs.ts (7 localized strings)",
+   "requirements": [
+    "R19"
+   ]
+  },
+  {
+   "id": "I736",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeShareToPhone.ts (19 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I737",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeSideQuestion.ts (12 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I738",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeStatusLine.ts (3 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I739",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeStoppedChanges.ts (6 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I740",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeTendPullRequest.ts (25 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I741",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeTimelineRenderer.ts (84 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I742",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeTimelineSelection.ts (2 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I743",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeToolCardView.ts (52 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I744",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeUsageIndicator.ts (6 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I745",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeViewPane.ts (3 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I746",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeVoiceActions.ts (8 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I747",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/chat/claudeVoiceInputService.ts (4 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I748",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeAccountCommands.ts (7 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I749",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeActionService.ts (10 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I750",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeActions.ts (4 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I751",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeAttention.ts (17 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I752",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeAttributionContribution.ts (12 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I753",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeAutocompleteContribution.ts (4 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I754",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeCanvas.contribution.ts (3 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I755",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeCanvasEditor.ts (17 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I756",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeColors.ts (6 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I757",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeComingFromTerminal.ts (3 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I758",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeCommandTerminal.ts (1 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I759",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeCommands.ts (38 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I760",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeCommitReview.ts (7 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I761",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeCommitReviewState.ts (2 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I762",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeCommitReviewStatus.ts (26 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I763",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeCommitReviewThreads.ts (4 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I764",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeContextActions.ts (3 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I765",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeDebugCleanup.ts (2 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I766",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeDiagnosticsActions.ts (4 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I767",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeFileTouchDecorations.ts (6 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I768",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeFollowAgentEdits.ts (6 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I769",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeGitActions.ts (48 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I770",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeGuide.ts (6 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I771",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeImport.ts (61 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I772",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeLiveDiffView.ts (3 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I773",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeMakerService.ts (1 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I774",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeMenus.ts (7 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I775",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeMergeConflictActions.ts (1 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I776",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudePolicyDiagnostics.ts (24 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I777",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudePreview.contribution.ts (1 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I778",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudePreviewActions.ts (1 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I779",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudePreviewEditor.ts (25 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I780",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudePreviewFreeze.ts (18 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I781",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeProjectSwitcher.ts (3 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I782",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeProjects.ts (11 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I783",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeReadRulesDecorations.ts (7 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I784",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeReviewConfigCommand.ts (2 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I785",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeRunTargetNotices.ts (6 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I786",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeSaveBeforeCommands.ts (4 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I787",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeScmReviewSection.ts (5 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I788",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeSecurityFindingsView.ts (14 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I789",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeSetup.ts (20 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I790",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeSetupCard.ts (26 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I791",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeSplit.contribution.ts (1 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I792",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeSplitEditor.ts (23 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I793",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeStatus.ts (8 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I794",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeTabStatus.ts (13 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I795",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeTerminalBrowserCommand.ts (3 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I796",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeTerminalPluginCommands.ts (9 localized strings)",
+   "requirements": [
+    "R36"
+   ]
+  },
+  {
+   "id": "I797",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeTerminalRuns.ts (2 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I798",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeTerminalSessionsCommand.ts (2 localized strings)",
+   "requirements": [
+    "R19"
+   ]
+  },
+  {
+   "id": "I799",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/claudeTerminalWorkersCommand.ts (5 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I800",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/feedback/claudeFeedbackForm.ts (38 localized strings)",
+   "requirements": [
+    "R39"
+   ]
+  },
+  {
+   "id": "I801",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/home/claudeHome.ts (16 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I802",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/inline/claudeInlineAsk.ts (4 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I803",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/inline/claudeInlineController.ts (23 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I804",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/inline/claudeInlineDiff.ts (6 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I805",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/inline/claudeSelectionToolbar.ts (4 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I806",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/klawlyProfile.ts (3 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I807",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/plan/claudeBuildButton.ts (10 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I808",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/plan/claudePlan.contribution.ts (10 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I809",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/plan/claudePlanEditor.ts (33 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I810",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/plan/claudePlanParallel.ts (1 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I811",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/review/claudeChangeNavigator.ts (12 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I812",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/review/claudeChangesCard.ts (38 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I813",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/review/claudeHunkWidget.ts (3 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I814",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/review/claudeKeepAll.ts (8 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I815",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/review/claudeNotebookCellBar.ts (12 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I816",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewBotService.ts (13 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I817",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewEditor.ts (89 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I818",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewEditorActions.ts (2 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I819",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewEvidence.ts (10 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I820",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewFeedback.ts (9 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I821",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewFindings.ts (52 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I822",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewPane.ts (4 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I823",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/review/claudeReviewSummary.ts (34 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I824",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/settings/claudeCodeImporter.ts (8 localized strings)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I825",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/settings/claudeCustomizeDiscover.ts (77 localized strings)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I826",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/settings/claudeCustomizeFiles.ts (2 localized strings)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I827",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/settings/claudeSettingsEditor.ts (301 localized strings)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I828",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/settings/claudeSettingsEditorActions.ts (6 localized strings)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I829",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/settings/claudeSettingsEditorInput.ts (1 localized strings)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I830",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/terminal/claudeTerminalPrompt.ts (9 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I831",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/terminal/claudeTerminalSelectionBar.ts (3 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I832",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/browser/titlebar/claudeTitleBar.ts (4 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I833",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeAccountActions.ts (31 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I834",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeAccountContinue.ts (12 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I835",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeAgentsList.ts (24 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I836",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeAnnouncer.ts (8 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I837",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeAutoStatus.ts (24 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I838",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeAutoSwitch.ts (2 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I839",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeAutomationDraft.ts (43 localized strings)",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I840",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeAutomationTemplates.ts (7 localized strings)",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I841",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeChatOutline.ts (4 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I842",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeCommandMirror.ts (13 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I843",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeContextKeys.ts (9 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I844",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeCustomizeCreate.ts (18 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I845",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeFeedback.ts (6 localized strings)",
+   "requirements": [
+    "R39"
+   ]
+  },
+  {
+   "id": "I846",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeGitHubCards.ts (18 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I847",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeImageAttachments.ts (1 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I848",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeImport.ts (73 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I849",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeKeepAll.ts (17 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I850",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeLimitBanner.ts (27 localized strings)",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I851",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeMcpAppBridge.ts (4 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I852",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeModelControls.ts (36 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I853",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudePastePill.ts (2 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I854",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudePermissionLevels.ts (6 localized strings)",
+   "requirements": [
+    "R8"
+   ]
+  },
+  {
+   "id": "I855",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudePreview.ts (8 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I856",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudePreviewDesign.ts (1 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I857",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudePrivacy.ts (11 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I858",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeReviewerSuggestions.ts (10 localized strings)",
+   "requirements": [
+    "R22"
+   ]
+  },
+  {
+   "id": "I859",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeRuntimeStatus.ts (48 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I860",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeSecretGuard.ts (12 localized strings)",
+   "requirements": [
+    "R8"
+   ]
+  },
+  {
+   "id": "I861",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeSettingsPages.ts (316 localized strings)",
+   "requirements": [
+    "R32"
+   ]
+  },
+  {
+   "id": "I862",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeSlashMenu.ts (9 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I863",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeTabProvider.ts (1 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I864",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeTerminalAttachment.ts (2 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I865",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeTimelineModel.ts (18 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I866",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeUsageRow.ts (7 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I867",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeVersionUpdates.ts (18 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I868",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/common/claudeVoiceInput.ts (3 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I869",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/electron-browser/claude.contribution.ts (183 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I870",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/electron-browser/claudeAgentEntryPoints.ts (18 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I871",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/electron-browser/claudeAgentsWindowActions.ts (1 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I872",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/electron-browser/claudeAgentsWindowLayout.ts (5 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I873",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/electron-browser/claudeBrowserOffer.ts (2 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I874",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/electron-browser/claudeBrowserToolHandler.ts (17 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I875",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/electron-browser/claudeCloudAgents.ts (27 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I876",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/electron-browser/claudeDiagnosticsExport.ts (4 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I877",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/electron-browser/claudeFeedback.ts (15 localized strings)",
+   "requirements": [
+    "R39"
+   ]
+  },
+  {
+   "id": "I878",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/electron-browser/claudeShellCommandOffer.ts (2 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I879",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claude/electron-browser/klawlySyncStatusBar.ts (25 localized strings)",
+   "requirements": [
+    "R39"
+   ]
+  },
+  {
+   "id": "I880",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeAutomations.ts (13 localized strings)",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I881",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeBackground.contribution.ts (13 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I882",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeBackgroundViewPane.ts (5 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I883",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeCompareModels.ts (15 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I884",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeComparisonEditor.ts (25 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I885",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeMachineSessionsViewPane.ts (37 localized strings)",
+   "requirements": [
+    "R19"
+   ]
+  },
+  {
+   "id": "I886",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeMultitask.ts (1 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I887",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeWorkerActions.ts (5 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I888",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeWorkersViewPane.ts (34 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I889",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeWorktreeCommands.ts (6 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I890",
+   "kind": "text",
+   "name": "src/vs/workbench/contrib/claudeBackground/browser/claudeWorktreeRetention.ts (10 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I891",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeAgentService.ts (38 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I892",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeAgentState.ts (35 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I893",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeAutomationService.ts (13 localized strings)",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I894",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeBackgroundAgent.ts (17 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I895",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeBackgroundCards.ts (19 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I896",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeCheckpointService.ts (4 localized strings)",
+   "requirements": [
+    "R19"
+   ]
+  },
+  {
+   "id": "I897",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeComparison.ts (14 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I898",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeDelegation.ts (14 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I899",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeDelegationModel.ts (4 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I900",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeElicitationService.ts (2 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I901",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeExtensionAgentService.ts (6 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I902",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeFileTouchService.ts (2 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I903",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeInlineEdit.ts (19 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I904",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeMultitask.ts (12 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I905",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeNotebookSnapshotFileSystem.ts (2 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I906",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudePermissionService.ts (11 localized strings)",
+   "requirements": [
+    "R8"
+   ]
+  },
+  {
+   "id": "I907",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeRemoteFileSystemProvider.ts (3 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I908",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeRewind.ts (10 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I909",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeSessionInspector.ts (19 localized strings)",
+   "requirements": [
+    "R19"
+   ]
+  },
+  {
+   "id": "I910",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeToolCards.ts (25 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I911",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeWorkerControls.ts (15 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I912",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/claudeWorkersView.ts (30 localized strings)",
+   "requirements": [
+    "R25"
+   ]
+  },
+  {
+   "id": "I913",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/common/klawlyProfileMenu.ts (5 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I914",
+   "kind": "text",
+   "name": "src/vs/workbench/services/claude/electron-browser/claude.contribution.ts (3 localized strings)",
+   "requirements": [
+    "R14"
+   ]
+  },
+  {
+   "id": "I915",
+   "kind": "route",
+   "name": "shared-process channel CLAUDE_RUNTIME_CHANNEL",
+   "requirements": [
+    "R4"
+   ]
+  },
+  {
+   "id": "I916",
+   "kind": "route",
+   "name": "shared-process channel CLAUDE_WORKTREE_CHANNEL",
+   "requirements": [
+    "R4"
+   ]
+  },
+  {
+   "id": "I917",
+   "kind": "route",
+   "name": "shared-process channel CLAUDE_MACHINE_SESSION_CHANNEL",
+   "requirements": [
+    "R4"
+   ]
+  },
+  {
+   "id": "I918",
+   "kind": "route",
+   "name": "shared-process channel CLAUDE_PLUGIN_CHANNEL",
+   "requirements": [
+    "R4"
+   ]
+  },
+  {
+   "id": "I919",
+   "kind": "route",
+   "name": "shared-process channel CLAUDE_REMOTE_FILES_CHANNEL",
+   "requirements": [
+    "R4"
+   ]
+  },
+  {
+   "id": "I920",
+   "kind": "route",
+   "name": "shared-process channel CLAUDE_FEEDBACK_CHANNEL",
+   "requirements": [
+    "R4"
+   ]
+  },
+  {
+   "id": "I921",
+   "kind": "route",
+   "name": "shared-process channel KLAWLY_SYNC_CHANNEL",
+   "requirements": [
+    "R4"
+   ]
+  },
+  {
+   "id": "I922",
+   "kind": "route",
+   "name": "shared-process channel CLAUDE_CHECK_INVESTIGATOR_CHANNEL",
+   "requirements": [
+    "R4"
+   ]
+  },
+  {
+   "id": "I923",
+   "kind": "route",
+   "name": "shared-process channel CLAUDE_GITHUB_API_CHANNEL",
+   "requirements": [
+    "R4"
+   ]
+  },
+  {
+   "id": "I924",
+   "kind": "route",
+   "name": "shared-process channel CLAUDE_OS_SCHEDULE_CHANNEL",
+   "requirements": [
+    "R4"
+   ]
+  },
+  {
+   "id": "I925",
+   "kind": "route",
+   "name": "POST /mcp/{token}/klawly_permission (127.0.0.1)",
+   "requirements": [
+    "R8",
+    "R38"
+   ]
+  },
+  {
+   "id": "I926",
+   "kind": "route",
+   "name": "POST /hook/{token}/{event} (127.0.0.1)",
+   "requirements": [
+    "R8",
+    "R38"
+   ]
+  },
+  {
+   "id": "I927",
+   "kind": "route",
+   "name": "klawly://agent/new",
+   "requirements": [
+    "R33"
+   ]
+  },
+  {
+   "id": "I928",
+   "kind": "route",
+   "name": "klawly://agent/open",
+   "requirements": [
+    "R33"
+   ]
+  },
+  {
+   "id": "I929",
+   "kind": "route",
+   "name": "klawly://agent/import",
+   "requirements": [
+    "R33"
+   ]
+  },
+  {
+   "id": "I930",
+   "kind": "route",
+   "name": "POST klawly-feedback.vercel.app/api/feedback",
+   "requirements": [
+    "R39"
+   ]
+  },
+  {
+   "id": "I931",
+   "kind": "route",
+   "name": "GET klawly-feedback.vercel.app/api/feedback/status",
+   "requirements": [
+    "R39"
+   ]
+  },
+  {
+   "id": "I932",
+   "kind": "route",
+   "name": "alpha update feed (relay)",
+   "requirements": [
+    "R39"
+   ]
+  },
+  {
+   "id": "I933",
+   "kind": "route",
+   "name": "POST github.com/login/device/code and /login/oauth/access_token",
+   "requirements": [
+    "R40"
+   ]
+  },
+  {
+   "id": "I934",
+   "kind": "route",
+   "name": "GET api.github.com/user and repos/<login>/<repo>/git/...",
+   "requirements": [
+    "R40"
+   ]
+  },
+  {
+   "id": "I935",
+   "kind": "route",
+   "name": "CLI klawly review [status]",
+   "requirements": [
+    "R34"
+   ]
+  },
+  {
+   "id": "I936",
+   "kind": "route",
+   "name": "CLI klawly automations run",
+   "requirements": [
+    "R34"
+   ]
+  },
+  {
+   "id": "I937",
+   "kind": "route",
+   "name": "CLI klawly chat (--worktree, --resume)",
+   "requirements": [
+    "R34"
+   ]
+  },
+  {
+   "id": "I938",
+   "kind": "route",
+   "name": "CLI --agents-layout",
+   "requirements": [
+    "R34"
+   ]
+  },
+  {
+   "id": "I939",
+   "kind": "route",
+   "name": "CLI --background-start",
+   "requirements": [
+    "R34"
+   ]
+  },
+  {
+   "id": "I940",
+   "kind": "job",
+   "name": "minute tick",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I941",
+   "kind": "job",
+   "name": "GitHub poll every 3 min",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I942",
+   "kind": "job",
+   "name": "lease 60 s with heartbeat 20 s",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I943",
+   "kind": "job",
+   "name": "catch-up for a gap over 5 min",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I944",
+   "kind": "job",
+   "name": "OS schedule (launchd, Task Scheduler, systemd)",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I945",
+   "kind": "job",
+   "name": "run-at-login item",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I946",
+   "kind": "job",
+   "name": "Klawly Sync every 5 min and 3 s after a change",
+   "requirements": [
+    "R40"
+   ]
+  },
+  {
+   "id": "I947",
+   "kind": "job",
+   "name": "plan usage poll every 5 min while focused",
+   "requirements": [
+    "R31"
+   ]
+  },
+  {
+   "id": "I948",
+   "kind": "job",
+   "name": "plugin catalog cache 5 min",
+   "requirements": [
+    "R36"
+   ]
+  },
+  {
+   "id": "I949",
+   "kind": "job",
+   "name": "feedback auto-send retries 5 min, 30 min, hourly",
+   "requirements": [
+    "R39"
+   ]
+  },
+  {
+   "id": "I950",
+   "kind": "job",
+   "name": "CI wait poll every 30 s",
+   "requirements": [
+    "R24"
+   ]
+  },
+  {
+   "id": "I951",
+   "kind": "job",
+   "name": "chat search index save debounced 1 s",
+   "requirements": [
+    "R19"
+   ]
+  },
+  {
+   "id": "I952",
+   "kind": "data",
+   "name": "agent-sessions/<id>/events.jsonl, session.json, reviews.json",
+   "requirements": [
+    "R9",
+    "R46"
+   ]
+  },
+  {
+   "id": "I953",
+   "kind": "data",
+   "name": "agent database schemaVersion 2 (SessionIndexRecord)",
+   "requirements": [
+    "R9",
+    "R46"
+   ]
+  },
+  {
+   "id": "I954",
+   "kind": "data",
+   "name": "checkpoints/<id>.json and checkpoint-objects blobs",
+   "requirements": [
+    "R20",
+    "R46"
+   ]
+  },
+  {
+   "id": "I955",
+   "kind": "data",
+   "name": "agent-sessions/search-index.json",
+   "requirements": [
+    "R9",
+    "R46"
+   ]
+  },
+  {
+   "id": "I956",
+   "kind": "data",
+   "name": "automations.json",
+   "requirements": [
+    "R9",
+    "R46"
+   ]
+  },
+  {
+   "id": "I957",
+   "kind": "data",
+   "name": "permission grants (session and workspace)",
+   "requirements": [
+    "R9",
+    "R46"
+   ]
+  },
+  {
+   "id": "I958",
+   "kind": "data",
+   "name": "klawly-sync local root ~/.klawly/claude with .syncbase and conflict files",
+   "requirements": [
+    "R9",
+    "R46"
+   ]
+  },
+  {
+   "id": "I959",
+   "kind": "data",
+   "name": "plugin catalog cache with etag",
+   "requirements": [
+    "R9",
+    "R46"
+   ]
+  },
+  {
+   "id": "I960",
+   "kind": "permission",
+   "name": "permission modes (incl. Allow Everything, Auto)",
+   "requirements": [
+    "R8",
+    "R9",
+    "R10",
+    "R11"
+   ]
+  },
+  {
+   "id": "I961",
+   "kind": "permission",
+   "name": "session and workspace grants",
+   "requirements": [
+    "R8",
+    "R9",
+    "R10",
+    "R11"
+   ]
+  },
+  {
+   "id": "I962",
+   "kind": "permission",
+   "name": "secret guard dialog (Send Anyway, Remove Secrets, Cancel)",
+   "requirements": [
+    "R8",
+    "R9",
+    "R10",
+    "R11"
+   ]
+  },
+  {
+   "id": "I963",
+   "kind": "permission",
+   "name": "loopback token",
+   "requirements": [
+    "R8",
+    "R9",
+    "R10",
+    "R11"
+   ]
+  },
+  {
+   "id": "I964",
+   "kind": "signing",
+   "name": "macOS Developer ID plus notary profile",
+   "requirements": [
+    "R41"
+   ]
+  },
+  {
+   "id": "I965",
+   "kind": "signing",
+   "name": "macOS ad-hoc fallback",
+   "requirements": [
+    "R41"
+   ]
+  },
+  {
+   "id": "I966",
+   "kind": "signing",
+   "name": "Windows unsigned (no Authenticode)",
+   "requirements": [
+    "R41"
+   ]
+  },
+  {
+   "id": "I967",
+   "kind": "signing",
+   "name": "Linux tar.gz unsigned",
+   "requirements": [
+    "R41"
+   ]
+  },
+  {
+   "id": "I968",
+   "kind": "script",
+   "name": "build/klawly/auto-status-shots.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I969",
+   "kind": "script",
+   "name": "build/klawly/batch-check.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I970",
+   "kind": "script",
+   "name": "build/klawly/bench-auto-delegation.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I971",
+   "kind": "script",
+   "name": "build/klawly/bundled-dictation.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I972",
+   "kind": "script",
+   "name": "build/klawly/check-held.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I973",
+   "kind": "script",
+   "name": "build/klawly/check-icons.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I974",
+   "kind": "script",
+   "name": "build/klawly/check-licenses.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I975",
+   "kind": "script",
+   "name": "build/klawly/check-names.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I976",
+   "kind": "script",
+   "name": "build/klawly/check-package.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I977",
+   "kind": "script",
+   "name": "build/klawly/check-release-notes.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I978",
+   "kind": "script",
+   "name": "build/klawly/contrast.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I979",
+   "kind": "script",
+   "name": "build/klawly/design-accepts.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I980",
+   "kind": "script",
+   "name": "build/klawly/design-parity.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I981",
+   "kind": "script",
+   "name": "build/klawly/design-sync.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I982",
+   "kind": "script",
+   "name": "build/klawly/electron-icons.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I983",
+   "kind": "script",
+   "name": "build/klawly/generate-icons.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I984",
+   "kind": "script",
+   "name": "build/klawly/guide-bundle.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I985",
+   "kind": "script",
+   "name": "build/klawly/integration-queue.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I986",
+   "kind": "script",
+   "name": "build/klawly/merge-design-sync.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I987",
+   "kind": "script",
+   "name": "build/klawly/redesign-shots.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I988",
+   "kind": "script",
+   "name": "build/klawly/sample-mcp-app-server.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I989",
+   "kind": "script",
+   "name": "build/klawly/sign-darwin.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I990",
+   "kind": "script",
+   "name": "build/klawly/sourcemaps.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I991",
+   "kind": "script",
+   "name": "build/klawly/test-tier.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I992",
+   "kind": "script",
+   "name": "build/klawly/worktree-setup.ts",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I993",
+   "kind": "ci",
+   "name": ".github/workflows/ci.yml",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I994",
+   "kind": "ci",
+   "name": ".github/workflows/codeql.yml",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I995",
+   "kind": "ci",
+   "name": ".github/workflows/dependency-scan.yml",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I996",
+   "kind": "ci",
+   "name": ".github/workflows/heavy-tests.yml",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I997",
+   "kind": "ci",
+   "name": ".github/workflows/klawly-capture.yml",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I998",
+   "kind": "ci",
+   "name": ".github/workflows/package.yml",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I999",
+   "kind": "ci",
+   "name": ".github/workflows/pr-ripple.yml",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I1000",
+   "kind": "ci",
+   "name": ".github/workflows/scorecard.yml",
+   "requirements": [
+    "R43"
+   ]
+  },
+  {
+   "id": "I1001",
+   "kind": "data",
+   "name": "extensions/theme-klawly/.vscodeignore",
+   "requirements": [
+    "R36",
+    "R41"
+   ]
+  },
+  {
+   "id": "I1002",
+   "kind": "data",
+   "name": "extensions/theme-klawly/package.json",
+   "requirements": [
+    "R36",
+    "R41"
+   ]
+  },
+  {
+   "id": "I1003",
+   "kind": "data",
+   "name": "extensions/theme-klawly/package.nls.json",
+   "requirements": [
+    "R36",
+    "R41"
+   ]
+  },
+  {
+   "id": "I1004",
+   "kind": "data",
+   "name": "extensions/theme-klawly/themes/klawly-dark.json",
+   "requirements": [
+    "R36",
+    "R41"
+   ]
+  },
+  {
+   "id": "I1005",
+   "kind": "data",
+   "name": "extensions/theme-klawly/themes/klawly-light.json",
+   "requirements": [
+    "R36",
+    "R41"
+   ]
+  },
+  {
+   "id": "I1006",
+   "kind": "script",
+   "name": "plugins/klawly/.claude-plugin/plugin.json",
+   "requirements": [
+    "R36"
+   ]
+  },
+  {
+   "id": "I1007",
+   "kind": "script",
+   "name": "plugins/klawly/skills/klawly/SKILL.md",
+   "requirements": [
+    "R36"
+   ]
+  },
+  {
+   "id": "I1008",
+   "kind": "seen",
+   "name": "seen: pending (needs running app): Automations list screen",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I1009",
+   "kind": "seen",
+   "name": "seen: pending (needs running app): Automation Editor screen",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I1010",
+   "kind": "seen",
+   "name": "seen: pending (needs running app): every runtime state of the setup card on a real signed-out machine",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I1011",
+   "kind": "seen",
+   "name": "seen: pending (needs running app): Windows and Linux process ownership of a closed window",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I1012",
+   "kind": "seen",
+   "name": "seen: pending (needs running app): macOS package size and Squirrel update on a real Mac",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I1013",
+   "kind": "seen",
+   "name": "seen: pending (needs running app): crash card after a real CLI death",
+   "requirements": [
+    "R28"
+   ]
+  },
+  {
+   "id": "I1014",
+   "kind": "seen",
+   "name": "seen: pending (needs running app): idle memory and start-to-composer time (frozen baseline, phase 5)",
+   "requirements": [
+    "R28"
+   ]
+  }
+ ]
+}
