@@ -1,87 +1,148 @@
 // Generates rebuild/{inventory.json,inventory.md,requirements.md,fixed-classes.md,fix-on-purpose.md,trace.json}.
-// Reads the OLD code at the pin with git (no checkout) and a local copy of the canvas hub.
-// Usage: HUB=<dir of the klawly canvas> TXT=<dir of text dumps of the architecture frames> node gen.mjs
-import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+// Reads the OLD code at the pin with git (no checkout) and the text dumps under rebuild/source (see source/README.md).
+// Usage: node rebuild/tools/gen.mjs        Fails when an inventory line matches no rule in rules.mjs.
+import { readFileSync, writeFileSync } from 'node:fs';
 import { PIN, steps, reqs, classes, fixes, delta } from './areas.mjs';
-const HUB = process.env.HUB, TXT = process.env.TXT, OUT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
-const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\n').filter(Boolean);
+import { rules } from './rules.mjs';
+import { git, constants, commands } from './old-code.mjs';
+const SRC = new URL('../source/', import.meta.url), OUT = new URL('../', import.meta.url);
+const read = (f) => readFileSync(new URL(f, SRC), 'utf8');
+const problems = [];
 
-// requirements
-const R = reqs.map(([cls, step, frame, given, when, then, check], i) => ({ id: 'R' + (i + 1), class: cls, given, when, then, frame, step, check, failsOnEmpty: true }));
-const pick = (re) => R.filter(r => re.test(r.then + ' ' + r.given + ' ' + r.when + ' ' + r.frame)).map(r => r.id);
-const by = (step, re) => R.filter(r => r.step === step && (!re || re.test(r.given + r.then + r.frame))).map(r => r.id);
-const cfg = R.find(r => r.class === 'config').id;
+const R = reqs.map(([cls, step, frame, given, when, then, check], i) => ({ id: 'R' + (i + 1), class: cls, given, when, then, frame, step, check }));
+const ids = new Set(R.map(r => r.id));
 const inv = [];
-const add = (kind, name, rs) => inv.push({ id: 'I' + (inv.length + 1), kind, name, requirements: [...new Set(rs.filter(Boolean))] });
-const first = (step, re) => by(step, re)[0] || by(step)[0];
+const add = (kind, name, rs, extra = {}) => {
+  const list = [...new Set((Array.isArray(rs) ? rs : rs.split(/[ ,]+/)).filter(Boolean))];
+  for (const r of list) if (!ids.has(r)) problems.push(`${name}: unknown requirement ${r}`);
+  inv.push({ id: 'I' + (inv.length + 1), kind, name, requirements: list, ...extra });
+};
+const ruled = (kind, key, label = key, extra = []) => {
+  const hit = rules[kind].find(([re]) => re.test(key));
+  if (!hit) { problems.push(`no ${kind} rule for ${key}`); return; }
+  add(kind, label, [...hit[1].split(' '), ...extra]);
+};
 
-// settings (168) from the canvas settings frame
-const prefixStep = [
-  [/^(agents\.voice|claude\.voice)/, 'S4', /voice/], [/^claude\.(security|sandbox|agent\.permissions|agent\.autoMode)/, 'S3', /permission|Auto/],
-  [/^claude\.(review|git|mergeConflicts|tend)/, 'S6'], [/^claude\.(models|composer|agent|editor|inlineEdit|autocomplete|preview)/, 'S4'],
-  [/^klawly\.delegation|^claude\.(subagents|worktrees|goal)/, 'S7'], [/^claude\.auto\.cost/, 'S8', /cost/], [/^claude\.auto/, 'S3', /Auto/],
-  [/^claude\.(automations|notifications)/, 'S8'], [/^klawly\.(sync|feedback)/, 'S11'], [/^claude\.plugins/, 'S10'],
-];
-const set = readFileSync(TXT + '/arch-settings.txt', 'utf8').split('\n').map(l => l.split(' | ')).filter(c => c.length >= 5 && /^[a-zA-Z]+(\.[A-Za-z]+)+$/.test(c[0]));
-for (const c of set) { const p = prefixStep.find(([re]) => re.test(c[0])); add('setting', `${c[0]} (default ${c[1]}, ${c[2]}, ${c[3]})`, [cfg, p ? first(p[1], p[2]) : first('S9')]); }
-// screens (421)
-const scr = readdirSync(HUB + '/pages/screens/frames').filter(f => f.endsWith('.html') && f !== 'index.html');
-const scrStep = (n) => /review/.test(n) ? ['S6', /Review/] : /settings/.test(n) ? ['S9', /Settings is open/] : /automation/.test(n) ? ['S8', /minute tick/] : /rewind|checkpoint/.test(n) ? ['S5', /Rewind/] : /feedback|share/.test(n) ? ['S11', /feedback/] : /keyboard/.test(n) ? ['S4', /Klawly command id/] : /workbench|explorer|outline|editor|shell/.test(n) ? ['S1', /workbench/] : /plan|cloud|github/.test(n) ? ['S7', /several agents/] : /history|context/.test(n) ? ['S5', /chats exist/] : ['S4', /Agent pane/];
-for (const f of scr) { const [s, re] = scrStep(f); add('screen', f.replace('.html', ''), [first(s, re), R.find(r => /workbench is open/.test(r.given))?.id]); }
-// commands (69)
-const cmds = git('grep', '-ohE', "id: '(claude|klawly)[A-Za-z0-9_.]+'", PIN, '--', 'src/vs').map(l => l.slice(5, -1)).sort();
-for (const c of [...new Set(cmds)]) add('control', 'command ' + c, [R.find(r => /Klawly command id/.test(r.given + r.when))?.id]);
-// text: files with localize( in Klawly-owned folders (one line per source file; strings are in the canvas lit frames)
+// constants resolved to the values the old app uses (types that name a constant)
+const C = constants(PIN);
+const val = (name) => { const e = (C[name] ?? '').replace(/\s+as const\s*$/, '').replace(/(\d)_(\d)/g, '$1$2'); try { return Function('"use strict";return (' + e + ')')(); } catch { return undefined; } };
+const resolveType = (t, key) => t
+  .replace(/\[\.\.\.([A-Z][A-Z0-9_]+)\]/g, (m, n) => (val(n) ? JSON.stringify(val(n)) : (problems.push(`${key}: ${n}`), m)))
+  .replace(/\b([A-Z][A-Z0-9_]+)\.(min|max)\b/g, (m, n, k) => (val(n)?.[k] ?? (problems.push(`${key}: ${m}`), m)))
+  .replace(/\b([A-Z][A-Z0-9_]{3,})\b/g, (m, n) => (val(n) !== undefined ? String(val(n)) : (problems.push(`${key}: ${m}`), m)));
+
+// settings (169 in the canvas settings frame; the two migration keys come from claudeSettingsMigration.ts)
+const set = read('arch-settings.txt').split('\n').map(l => l.split(' | ')).filter(c => c.length >= 5 && /^[a-zA-Z]+(\.[A-Za-z]+)+$/.test(c[0]));
+for (const c of set) {
+  const dflt = c[1].replace(/\s*\(CLAUDE_[A-Z_]+, [^)]*\)/, '');
+  ruled('setting', c[0], `${c[0]} (default ${dflt}, ${resolveType(c[2], c[0])}, ${c[3]})`, ['R32']);
+}
+for (const k of [['claude.composer.longPasteCharacters', 'old key of claude.composer.longPasteChipChars, read once by the migration (claudeSettingsMigration.ts:24)'], ['claude.keybindings.cursorLike', 'old keybindings preset key, read once by the migration (claudeSettingsMigration.ts:28)']])
+  ruled('setting', 'migrated old key ' + k[0], `${k[0]} (${k[1]})`, ['R32']);
+
+// screens (420)
+for (const s of read('screens.txt').split('\n').filter(Boolean)) ruled('screen', s.replace(/^app-light-/, '').replace(/^app-/, ''), s, s.startsWith('app-light-') ? ['R2'] : ['R2']);
+
+// commands: really registered (registerAction2 or registerCommand), constants resolved, tests excluded
+const cm = commands(PIN, C);
+for (const p of cm.problems) if (!/MenuId\.EditorTitle|agentsVoice/.test(p)) problems.push('command id: ' + p);
+for (const id of [...cm.ids.keys()].filter(k => /^(claude|klawly|_claude)/.test(k)).sort()) ruled('control', id, 'command ' + id);
+
+// text: one line per source file with localized strings in Klawly-owned folders
 const own = /(claude|agentsVoice|klawly)/i;
-const loc = git('grep', '-cE', 'localize\\(', PIN, '--', 'src/vs').map(l => l.replace(PIN + ':', '')).map(l => [l.slice(0, l.lastIndexOf(':')), +l.slice(l.lastIndexOf(':') + 1)])
+const loc = git('grep', '-c', '-E', 'localize[(]', PIN, '--', 'src/vs').split('\n').filter(Boolean).map(l => l.slice(PIN.length + 1)).map(l => [l.slice(0, l.lastIndexOf(':')), +l.slice(l.lastIndexOf(':') + 1)])
   .filter(([p]) => own.test(p) && !/test/i.test(p) && !/extensions\/copilot|agentHost\/node\/copilot/.test(p));
-const txtStep = (p) => /review/i.test(p) ? 'S6' : /setting|configuration/i.test(p) ? 'S9' : /automation|limit|cost/i.test(p) ? 'S8' : /plugin|signin|hook/i.test(p) ? 'S10' : /feedback|sync/i.test(p) ? 'S11' : /permission|secret|guard/i.test(p) ? 'S3' : /checkpoint|session|history/i.test(p) ? 'S5' : /agent|worker|delegat|worktree|remote|machine|plan|goal/i.test(p) ? 'S7' : 'S4';
-for (const [p, n] of loc) add('text', `${p} (${n} localized strings)`, [first(txtStep(p))]);
-// shared-process channels and local routes
-const ch = git('grep', '-ohE', 'registerChannel\\((CLAUDE|KLAWLY)_[A-Z_]+', PIN, '--', 'src/vs/code/electron-utility/sharedProcess/sharedProcessMain.ts').map(l => l.split('(')[1]);
-for (const c of ch) add('route', 'shared-process channel ' + c, [first('S2', /one stream-json/)]);
-add('route', 'POST /mcp/{token}/klawly_permission (127.0.0.1)', pick(/bridge receives/));
-add('route', 'POST /hook/{token}/{event} (127.0.0.1)', pick(/bridge receives/).concat(pick(/Claude fires a hook/)));
-for (const r of ['klawly://agent/new', 'klawly://agent/open', 'klawly://agent/import']) add('route', r, [R.find(r2 => /klawly:\/\/ link/.test(r2.given)).id]);
-for (const r of ['POST klawly-feedback.vercel.app/api/feedback', 'GET klawly-feedback.vercel.app/api/feedback/status', 'alpha update feed (relay)']) add('route', r, [R.find(r2 => /relay is called/.test(r2.when)).id]);
-for (const r of ['POST github.com/login/device/code and /login/oauth/access_token', 'GET api.github.com/user and repos/<login>/<repo>/git/...']) add('route', r, [R.find(r2 => /sync is turned on/.test(r2.given)).id]);
-for (const r of ['klawly review [status]', 'klawly automations run', 'klawly chat (--worktree, --resume)', '--agents-layout', '--background-start']) add('route', 'CLI ' + r, [R.find(r2 => /command line/.test(r2.given)).id]);
+if (loc.length < 250) problems.push('text lines: only ' + loc.length);
+for (const [p, n] of loc) ruled('text', p, `${p} (${n} localized strings)`);
+
+// routes
+const ch = git('grep', '-ohE', 'registerChannel[(](CLAUDE|KLAWLY)_[A-Z_]+', PIN, '--', 'src/vs/code/electron-utility/sharedProcess/sharedProcessMain.ts').split('\n').filter(Boolean).map(l => l.split('(')[1]);
+for (const c of ch) add('route', 'shared-process channel ' + c, 'R4');
+add('route', 'POST /mcp/{token}/klawly_permission (127.0.0.1)', 'R8 R10');
+add('route', 'POST /hook/{token}/{event} (127.0.0.1)', 'R38 R10');
+for (const r of ['klawly://agent/new', 'klawly://agent/open', 'klawly://agent/import']) add('route', r, 'R33');
+for (const r of ['POST klawly-feedback.vercel.app/api/feedback', 'GET klawly-feedback.vercel.app/api/feedback/status']) add('route', r, 'R39 R60');
+add('route', 'alpha update feed (relay)', 'R39 R78');
+for (const r of ['POST github.com/login/device/code and /login/oauth/access_token', 'GET api.github.com/user and repos/<login>/<repo>/git/...']) add('route', r, 'R40 R37');
+for (const r of ['klawly review [status]', 'klawly automations run', 'klawly chat (--worktree, --resume)', '--agents-layout', '--background-start']) add('route', 'CLI ' + r, 'R34');
+const tools = JSON.parse(read('features.json')).tools, feats = JSON.parse(read('features.json')).features;
+tools.forEach((t, i) => add('route', `MCP tool ${t.tool}: ${t.arguments}`.slice(0, 200), 'R' + (56 + i)));
+// features (one line each: the service that backs it)
+feats.forEach((f, i) => add('control', `feature ${f.key}: ${f.title}`, 'R' + (67 + i)));
+
 // jobs
-const jobsR = R.find(r => /minute tick/.test(r.when)).id;
-for (const j of ['minute tick', 'GitHub poll every 3 min', 'lease 60 s with heartbeat 20 s', 'catch-up for a gap over 5 min', 'OS schedule (launchd, Task Scheduler, systemd)', 'run-at-login item']) add('job', j, [jobsR]);
-add('job', 'Klawly Sync every 5 min and 3 s after a change', [R.find(r => /sync is turned on/.test(r.given)).id]);
-add('job', 'plan usage poll every 5 min while focused', [R.find(r => /usage poll/.test(r.when)).id]);
-add('job', 'plugin catalog cache 5 min', [R.find(r => /catalog is shown/.test(r.given)).id]);
-add('job', 'feedback auto-send retries 5 min, 30 min, hourly', [R.find(r => /relay is called/.test(r.when)).id]);
-add('job', 'CI wait poll every 30 s', [R.find(r => /PR is being watched/.test(r.given)).id]);
-add('job', 'chat search index save debounced 1 s', [R.find(r => /chats exist/.test(r.given)).id]);
+for (const j of ['minute tick', 'GitHub poll every 3 min', 'lease 60 s with heartbeat 20 s', 'catch-up for a gap over 5 min']) add('job', j, 'R28');
+for (const j of ['OS schedule (launchd, Task Scheduler, systemd)', 'run-at-login item']) add('job', j, 'R29');
+add('job', 'turn silence watchdog: kills the turn after 10 minutes without output', 'R6');
+add('job', 'Klawly Sync every 5 min and 3 s after a change', 'R40');
+add('job', 'plan usage poll every 5 min while focused', 'R31');
+add('job', 'plugin catalog cache 5 min', 'R36');
+add('job', 'feedback auto-send retries 5 min, 30 min, hourly', 'R39');
+add('job', 'CI wait poll every 30 s', 'R24');
+add('job', 'chat search index save debounced 1 s', 'R19');
+add('job', 'update check 30 s after start (macOS, signed builds)', 'R78');
+add('job', 'tend poll (default 90 s)', 'R75');
+add('job', 'worktree cleanup after claude.worktrees.cleanupAfterDays', 'R49');
+
 // data stores
-for (const d of ['agent-sessions/<id>/events.jsonl, session.json, reviews.json', 'agent database schemaVersion 2 (SessionIndexRecord)', 'checkpoints/<id>.json and checkpoint-objects blobs', 'agent-sessions/search-index.json', 'automations.json', 'permission grants (session and workspace)', 'klawly-sync local root ~/.klawly/claude with .syncbase and conflict files', 'plugin catalog cache with etag']) add('data', d, [R.find(r => /chats exist|turn is about to change|permission mode|automations exist|sync is turned on|catalog is shown/.test(r.given) && (d.includes('checkpoint') ? /checkpoint|turn is about/.test(r.given + r.frame) : true))?.id || R.find(r => r.class === 'migration').id, R.find(r => r.class === 'migration').id]);
+add('data', 'agent-sessions/<id>/events.jsonl, session.json, reviews.json', 'R19 R46');
+add('data', 'agent database schemaVersion 2 (SessionIndexRecord)', 'R19 R46');
+add('data', 'checkpoints/<id>.json and checkpoint-objects blobs', 'R20 R46');
+add('data', 'agent-sessions/search-index.json', 'R19');
+add('data', 'automations.json', 'R28 R46');
+add('data', 'permission grants (session and workspace)', 'R9 R46');
+add('data', 'klawly-sync local root ~/.klawly/claude with .syncbase and conflict files', 'R40');
+add('data', 'plugin catalog cache with etag', 'R36');
+add('data', 'worktrees under <userData>/worktrees and <repo>/.worktrees', 'R49');
+add('data', 'compare history (last 50) and goal-loop state', 'R53 R54');
+
 // permissions, signing
-for (const m of ['permission modes (incl. Allow Everything, Auto)', 'session and workspace grants', 'secret guard dialog (Send Anyway, Remove Secrets, Cancel)', 'loopback token']) add('permission', m, R.filter(r => r.class === 'permissions' || r.class === 'security').map(r => r.id).slice(0, 4));
-for (const s of ['macOS Developer ID plus notary profile', 'macOS ad-hoc fallback', 'Windows unsigned (no Authenticode)', 'Linux tar.gz unsigned']) add('signing', s, [R.find(r => r.class === 'signing').id]);
-// scripts, ci, plugin files
-const sc = git('ls-tree', '-r', '--name-only', PIN, 'build/klawly');
-for (const f of sc.filter(f => !f.includes('/test/'))) add('script', f, [first('S12', /scripts|workflows/)]);
-for (const f of git('ls-tree', '--name-only', PIN, '.github/workflows/')) add('ci', f, [R.find(r => r.class === 'scripts-ci').id]);
-for (const f of git('ls-tree', '-r', '--name-only', PIN, 'plugins/klawly', 'extensions/theme-klawly')) add(/theme/.test(f) ? 'data' : 'script', f, [first('S10', /bundled klawly skill|catalog/), f.startsWith('ext') ? R.find(r => /packag/.test(r.when)).id : null]);
-// seen: pending (needs running app)
-for (const s of ['Automations list screen', 'Automation Editor screen', 'every runtime state of the setup card on a real signed-out machine', 'Windows and Linux process ownership of a closed window', 'macOS package size and Squirrel update on a real Mac', 'crash card after a real CLI death', 'idle memory and start-to-composer time (frozen baseline, phase 5)']) add('seen', `seen: pending (needs running app): ${s}`, [R.find(r => /automations exist/.test(r.given)).id]);
+add('permission', 'permission modes (incl. Allow Everything, Auto)', 'R9 R13');
+add('permission', 'session and workspace grants', 'R9');
+add('permission', 'secret guard dialog (Send Anyway, Remove Secrets, Cancel)', 'R11');
+add('permission', 'loopback token', 'R10');
+add('permission', 'managed-settings policy file', 'R69');
+for (const s of ['macOS Developer ID plus notary profile', 'macOS ad-hoc fallback', 'Windows unsigned (no Authenticode)', 'Linux tar.gz unsigned']) add('signing', s, 'R41');
 
-const bad = inv.filter(i => !i.requirements.length); if (bad.length) { console.error('no requirement for', bad.slice(0, 5)); process.exit(1); }
+// scripts, ci, plugin and theme files
+const scriptRule = [[/check-package|generate-icons|electron-icons|guide-bundle|bundled-dictation|sourcemaps|check-icons|check-licenses/, 'R44'], [/sign-darwin/, 'R41'], [/check-release-notes/, 'R42'], [/worktree-setup/, 'R49'], [/bench-|auto-status-shots|redesign-shots|sample-mcp|test-tier|batch-check|integration-queue/, 'R47'], [/check-names|check-held|contrast|design-|merge-design-sync/, 'R43 R79']];
+for (const f of git('ls-tree', '-r', '--name-only', PIN, 'build/klawly').split('\n').filter(f => f && !f.includes('/test/'))) {
+  const h = scriptRule.find(([re]) => re.test(f)); if (!h) { problems.push('no script rule ' + f); continue; } add('script', f, h[1]);
+}
+const ciRule = [[/package/, 'R41 R42'], [/heavy-tests|capture/, 'R47'], [/ci|codeql|dependency|scorecard|ripple/, 'R43']];
+for (const f of git('ls-tree', '--name-only', PIN, '.github/workflows/').split('\n').filter(Boolean)) { const h = ciRule.find(([re]) => re.test(f)); if (!h) { problems.push('no ci rule ' + f); continue; } add('ci', f, h[1]); }
+for (const f of git('ls-tree', '-r', '--name-only', PIN, 'plugins/klawly', 'extensions/theme-klawly').split('\n').filter(Boolean)) {
+  if (/themes\//.test(f)) add('data', f, 'R2'); else if (/^plugins/.test(f)) add('script', f, 'R36'); else add('script', f, 'R2 R44');
+}
+add('script', 'UPSTREAM.md and the list of upstream files Klawly edits', 'R48');
+add('script', 'src/vs/{platform,workbench/services}/claude and workbench/contrib/{claude,claudeBackground,klawly} folder layout', 'R1');
+add('script', 'files over 800 lines in Klawly folders (claudeAgentService.ts has 3,625)', 'R80');
+add('script', 'rule and lint set in docs/rules and npm run precommit', 'R79 R43');
+add('script', 'unit and integration tests under test/ folders of the Klawly folders', 'R47');
+add('script', 'log files and error reports of the app (claudeDiagnosticsExport, debug.retainRawEvents)', 'R45');
+add('script', 'process ownership: CLI child processes live in the window or shared process that spawned them', 'R27');
+
+// seen: pending (needs running app); the gate stays open for these
+const seen = [['Automations list screen', 'R28'], ['Automation Editor screen', 'R28'], ['every runtime state of the setup card on a real signed-out machine', 'R3 R12'], ['Windows and Linux process ownership of a closed window', 'R27'], ['macOS package size and Squirrel update on a real Mac', 'R44 R78'], ['crash card after a real CLI death', 'R7'], ['idle memory and start-to-composer time (frozen baseline, phase 5)', 'R47']];
+for (const [s, r] of seen) add('seen', `seen: pending (needs running app): ${s}`, r);
+
+// every requirement is reached by a line, or says why not
+const reached = new Set(inv.flatMap(i => i.requirements));
+for (const r of R) if (!reached.has(r.id) && !r.reason) problems.push(`${r.id} is reached by no inventory line`);
 // frames must exist
-const okF = (f) => { const [p, n] = f.split('/'); return existsSync(p === 'architecture' ? `${TXT}/${n}.txt` : `${HUB}/pages/${p}/frames/${n}.html`) || existsSync(`${TXT}/../${p}/${n}.txt`); };
-for (const r of R) if (!okF(r.frame)) { console.error('missing frame', r.frame); process.exit(1); }
+const frames = new Set(read('frames.txt').split('\n').filter(Boolean)), screens = new Set(read('screens.txt').split('\n').filter(Boolean));
+for (const r of R) if (!frames.has(r.frame) && !(r.frame.startsWith('screens/') && screens.has(r.frame.slice(8)))) problems.push(`${r.id}: frame ${r.frame} is not in source/frames.txt`);
+if (problems.length) { console.error(`${problems.length} problems:\n` + problems.slice(0, 60).join('\n')); process.exit(1); }
 
-const trace = { spec: { commit: PIN, canvas: 'klawly/v7 plus v8 wip rounds 6 to 8', delta }, steps, requirements: R, inventory: inv, classes };
-const w = (f, s) => writeFileSync(OUT + f, s);
+const trace = { spec: { commit: PIN, canvas: 'klawly/v7 plus v8 wip rounds 6 to 8', delta }, steps, requirements: R, inventory: inv, classes, fixes: fixes.map(([id, old, now, source, step, requirement]) => ({ id, old, now, source, step, requirement })) };
+const w = (f, s) => writeFileSync(new URL(f, OUT), s);
 w('trace.json', JSON.stringify(trace, null, 1) + '\n');
 w('inventory.json', JSON.stringify({ commit: PIN, lines: inv }, null, 1) + '\n');
 const kinds = {}; for (const i of inv) kinds[i.kind] = (kinds[i.kind] || 0) + 1;
-w('inventory.md', `# Inventory at ${PIN.slice(0, 10)}\n\nGenerated by tools/gen.mjs; inventory.json holds every line. ${inv.length} lines.\n\n| kind | lines |\n|---|---|\n${Object.entries(kinds).map(([k, n]) => `| ${k} | ${n} |`).join('\n')}\n\nGranularity: settings, screens, commands, channels, routes, jobs, data stores, scripts and workflows are one line each. Text is one line per source file with localized strings (the strings themselves are in the canvas architecture lit frames), not one line per string. Lines marked seen: pending need the running app.\n\n| id | kind | name | requirements |\n|---|---|---|---|\n${inv.map(i => `| ${i.id} | ${i.kind} | ${i.name.replace(/\|/g, '/')} | ${i.requirements.join(', ')} |`).join('\n')}\n`);
-w('requirements.md', `# Requirements at ${PIN.slice(0, 10)}\n\nEach is given / when / then, with class, canvas frame, build step and check. The check text says what the test-writer role must write in phase 4; none exists yet (failsOnEmpty is declared, not proven).\n\n${steps.map(s => `## ${s.id} ${s.title}\n\n${R.filter(r => r.step === s.id).map(r => `### ${r.id} (${r.class})\n- Given: ${r.given}\n- When: ${r.when}\n- Then: ${r.then}\n- Frame: ${r.frame}\n- Check: ${r.check}\n`).join('\n')}`).join('\n')}`);
+const pending = inv.filter(i => i.name.startsWith('seen: pending')).length;
+w('inventory.md', `# Inventory at ${PIN.slice(0, 10)}\n\nGenerated by tools/gen.mjs from the old code at the pin (git, no checkout) and rebuild/source. inventory.json holds every line. ${inv.length} lines.\n\n| kind | lines |\n|---|---|\n${Object.entries(kinds).map(([k, n]) => `| ${k} | ${n} |`).join('\n')}\n\nGranularity: settings, screens, commands, channels, routes, jobs, data stores, scripts and workflows are one line each. Text is one line per source file with localized strings (the strings are in the canvas architecture lit frames). Every line maps through an explicit rule in tools/rules.mjs; a line with no rule stops the generator.\n\n${pending} lines are marked seen: pending (needs running app). The phase 3 gate stays open for them until the old app has been run and each is seen; the checker fails on them on purpose.\n\n| id | kind | name | requirements |\n|---|---|---|---|\n${inv.map(i => `| ${i.id} | ${i.kind} | ${i.name.replace(/\|/g, '/')} | ${i.requirements.join(', ')} |`).join('\n')}\n`);
+w('requirements.md', `# Requirements at ${PIN.slice(0, 10)}\n\nEach is given / when / then, with class, canvas frame, build step and check. The check text says what the test-writer role must write in phase 4; no check exists yet.\n\n${steps.map(s => `## ${s.id} ${s.title}\n\n${R.filter(r => r.step === s.id).map(r => `### ${r.id} (${r.class})\n- Given: ${r.given}\n- When: ${r.when}\n- Then: ${r.then}\n- Frame: ${r.frame}\n- Check: ${r.check}\n`).join('\n')}`).join('\n')}`);
 w('fixed-classes.md', `# Fixed classes\n\n| class | build step | requirements or reason |\n|---|---|---|\n${Object.entries(classes).map(([c, v]) => `| ${c} | ${v.step || 'none'} | ${v.step ? R.filter(r => r.class === c).map(r => r.id).join(', ') : v.none} |`).join('\n')}\n`);
-w('fix-on-purpose.md', `# Fix on purpose\n\nThe rebuild differs from the old app here, on purpose. Numbers marked proposal are frozen at phase 5 from old-app measurements. Seeded from the canvas postmortem (decisions page, pm2 frames) and the plan change "a window owns its processes".\n\n| id | old app | rebuild | source | step |\n|---|---|---|---|---|\n${fixes.map(f => `| ${f.join(' | ')} |`).join('\n')}\n`);
+w('fix-on-purpose.md', `# Fix on purpose\n\nThe rebuild differs from the old app here, on purpose. Numbers marked proposal are frozen at phase 5 from old-app measurements. Seeded from the canvas postmortem (decisions page, pm2 frames) and the plan change "a window owns its processes".\n\n| id | old app | rebuild | source | step | requirement |\n|---|---|---|---|---|---|\n${fixes.map(f => `| ${f.join(' | ')} |`).join('\n')}\n`);
 const none = Object.values(classes).filter(v => v.none).length;
 console.log(`inventory ${inv.length}, requirements ${R.length}, classes with none ${none}, fix-on-purpose ${fixes.length}`, JSON.stringify(kinds));
