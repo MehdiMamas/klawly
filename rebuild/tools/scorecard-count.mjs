@@ -12,6 +12,8 @@ const OTHER = ['extensions/theme-klawly', 'build/klawly', 'resources/klawly', 'p
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 1 << 28 });
 
 const dir = mkdtempSync(join(tmpdir(), 'klawly-scorecard-'));
+let out;
+try {
 execFileSync('sh', ['-c', `git archive ${PIN} ${CORE.join(' ')} ${OTHER.join(' ')} build/lib/test/klawlyDictation.test.ts build/lib/test/klawlyPackage.test.ts | tar -x -C "${dir}"`]);
 const walk = (d) => readdirSync(d).flatMap(n => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const rel = (p) => p.slice(dir.length + 1).split('\\').join('/');
@@ -57,7 +59,7 @@ for (const p of named) {
 	else missing.push(p);
 }
 
-const out = JSON.stringify({
+out = JSON.stringify({
 	pin: PIN,
 	testFiles: tests.length, testCases: tests.reduce((n, f) => n + cases(text(f)), 0),
 	testHelperAndFixtureFiles: all.filter(f => isTest(f) && !/\.test\.ts$/.test(f)).length,
@@ -66,5 +68,5 @@ const out = JSON.stringify({
 	over800: big.filter(b => b[0] > 800).length, over1500: big.filter(b => b[0] > 1500).length, largest: big.slice(0, 8),
 	upstreamFilesNamedInUPSTREAM: edited.size, upstreamFolderEntries: dirs.size, upstreamEntriesNotAtPin: missing.length,
 }, null, 1);
-rmSync(dir, { recursive: true, force: true });
+} finally { rmSync(dir, { recursive: true, force: true }); }
 console.log(out);

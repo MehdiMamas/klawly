@@ -29,8 +29,9 @@ const commandLines = inventory.filter(l => l.id.startsWith('control:command ')).
 const redactions = [
 	[/Two optional links sit under the buttons: "Import settings from EDITORS\.\.\." \([^)]*\) and "Sign in/, 'One optional link sits under the buttons: "Sign in'],
 	[new RegExp(`the count at the pin is ${commandLines}, `), `the count at the pin is ${commandLines - heldCommandLines}, `],
-	[new RegExp(`(the number of control lines of kind command in inventory.json)`), '$1 minus the held-out feature\'s commands'],
 ];
+// The full-app command count also sits in inventory line names (the registry dump line); it must read the reduced count.
+const fixCount = (t) => t.replaceAll(`${commandLines} commands`, `${commandLines - heldCommandLines} commands`);
 
 export function steps() { return [...read('requirements.md').matchAll(/^## (S\d+) /gm)].map(m => m[1]); }
 
@@ -45,7 +46,7 @@ export function pack(step) {
 	let reqText = blocks.map(b => '### ' + b.text).join('\n');
 	for (const [re, to] of redactions) reqText = reqText.replace(re, to);
 	const ids = blocks.map(b => b.id);
-	const lines = inventory.filter(l => !heldLine(l) && l.requirements.some(r => ids.includes(r))).map(l => `- ${l.id} | ${l.name} | ${l.requirements.join(',')}`);
+	const lines = inventory.filter(l => !heldLine(l) && l.requirements.some(r => ids.includes(r))).map(l => `- ${l.id} | ${fixCount(l.name)} | ${l.requirements.join(',')}`);
 	const frames = [...new Set([...reqText.matchAll(/^- Frame: (.+)$/gm)].map(m => m[1]))].filter(f => f !== heldFrame);
 	return `## ${step} requirements\n\n${reqText}\n## ${step} inventory lines (${lines.length})\n\n${lines.join('\n')}\n\n## ${step} frames\n\n${frames.join('\n')}\n`;
 }
@@ -58,16 +59,20 @@ export function strings() {
 const arg = process.argv[2];
 if (arg === '--self-test') {
 	const all = steps().map(pack).join('\n') + strings();
-	// Every held-out marker, and the redacted sentences, must be gone from every pack.
-	const leaks = [...heldOut, heldFrame, ...heldCommands, ...heldFiles, 'importFrom', 'undoImport', 'claudeImport', 'claudeCodeImporter', 'Import settings from', 'Undo Import', 'ReadyHintImport'];
-	for (const m of leaks) assert(!all.includes(m), `held-out marker leaked into a pack: ${m}`);
+	// Every held-out marker, and the full-app command count, must be gone from every pack.
+	const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	const markers = new RegExp([...heldOut, heldFrame, ...heldCommands, ...heldFiles].map(esc).join('|') + '|undoimport|claudeimport|importfrom|setupimportlink|claudecodeimporter|import settings from|undo import|readyhintimport|' + esc(`${commandLines} commands`) + '|' + esc(`count at the pin is ${commandLines}`), 'i');
+	const leakCheck = (text) => { const m = text.match(markers); assert(!m, `held-out marker leaked into a pack: ${m?.[0]}`); };
+	leakCheck(all);
+	assert.throws(() => leakCheck(all + ' claude.UndoImport'), 'leak check must fail on an injected marker');
+	assert.throws(() => leakCheck(all + ` ${commandLines} commands`), 'leak check must fail on the full command count');
 	for (const [re] of redactions) assert(re.test(read('requirements.md')), `redaction no longer matches: ${re}`);
 	const total = (read('requirements.md').match(/^### R\d+/gm) ?? []).length;
 	const inPacks = (steps().map(pack).join('\n').match(/^### R\d+/gm) ?? []).length;
 	assert(total > 0 && inPacks === total - heldOut.length, `packs hold ${inPacks} of ${total - heldOut.length} expected requirements`);
 	assert(heldCommandLines === heldCommands.length, `inventory has ${heldCommandLines} held-out command lines, feature map lists ${heldCommands.length}`);
 	// The checker must see a leak: put the marker back and expect a failure.
-	assert(new RegExp(heldCommands[0]).test(read('inventory.md')), 'sanity: marker exists in the full inventory');
+	assert(read('inventory.md').includes(heldCommands[0]), 'sanity: marker exists in the full inventory');
 	console.log(`ok: ${heldOut.join(',')} removed from ${steps().length} packs and strings; ${inPacks} of ${total} requirements packed`);
 } else if (arg === '--strings') console.log(strings());
 else console.log(pack(arg));

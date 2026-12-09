@@ -70,9 +70,9 @@ Method: `gh issue list --state open --limit 1000 --json number,labels`. 47 open:
 
 ## 2. Runtime budgets
 
-Old-app column is **pending: needs the old app running (laptop)**; nothing was run on this PC. Phase 5 is therefore not complete for runtime: the baselines below are filled by one laptop run and frozen in S13 (R47).
+Old-app column is **pending: needs the old app running (laptop)**; nothing was run on this PC. Phase 5 is therefore not complete for runtime: the baselines below are filled by `perf-run.mjs` on the same GitHub runners that judge the gate, and frozen in S13 (R47).
 
-**Reference machine (the only place a budget is judged):** a GitHub-hosted runner, `windows-2022` for the Windows job and `macos-14` for the Mac job, plus `ubuntu-22.04` under xvfb for the portable perf job, each running the build against the seeded fake CLI (plan rule: "Perf budgets are checked on GitHub runners (xvfb + fake CLI) on every PR"). Laptop numbers are for the baseline only, never a gate.
+**Reference machine (the only place a budget is judged):** a GitHub-hosted runner, `windows-2022` for the Windows job and `macos-14` for the Mac job, plus `ubuntu-22.04` under xvfb for the portable perf job, each running the build against the seeded fake CLI (plan rule: "Perf budgets are checked on GitHub runners (xvfb + fake CLI) on every PR"). Baseline and gate are measured on the same machines: the old app's baseline comes from `perf-run.mjs` run against the old build on these same runners (never from the laptop, whose hardware differs). Laptop numbers are reference only, never a baseline and never a gate. Every budget must pass on each named runner it applies to (`windows-2022`, `macos-14`, `ubuntu-22.04`); passing on one is not enough.
 
 **Harness and method:** one script, `rebuild/tools/perf-run.mjs` (written in phase 6 step S1, not yet in the repo), launches the app with a clean profile, reads the startup timers from the app's own performance marks, drives a recorded 500-turn chat through the fake CLI, records key-to-paint and longest main-thread task with the Chromium tracing API, samples RSS of all app processes once a second, and runs 10 times; the value judged is the median of 10 (p95 inside the run for latency).
 
@@ -83,13 +83,13 @@ Old-app column is **pending: needs the old app running (laptop)**; nothing was r
 | Start to usable composer | pending | at most 3 s, median of 10 | VS Code docs list 1.6 GHz and 1 GB RAM minimum and a disk footprint under 500 MB ([requirements](https://code.visualstudio.com/docs/supporting/requirements)); no published Code - OSS startup number; our own target |
 | Key to paint, p95, 500-turn chat | pending | at most 50 ms | our own target |
 | Longest main-thread task, S6 review open on a 1,000-file diff | pending | at most 50 ms | our own target (the 50 ms long-task line used by browsers) |
-| Idle memory (one window, no folder) | pending | baseline + 10% once measured | none sourced: the VS Code wiki gives no values ([Performance Issues](https://github.com/microsoft/vscode/wiki/Performance-Issues)); must be measured on our own build |
+| Idle memory (one window, no folder) | pending | interim cap: at most 600 MB RSS, all app processes summed, until the baseline is frozen; then the stricter of the cap or baseline + 10% | our own number, set only so a gross regression fails before a baseline exists (an Electron window with the renderer, main and extension host starts near a few hundred MB); the VS Code wiki gives no values ([Performance Issues](https://github.com/microsoft/vscode/wiki/Performance-Issues)). Revisit once S13 freezes the baseline |
 | 8 agents running | pending | at most 2 GB RSS (all processes, summed) | our own target (postmortem row 1) |
 | First streamed token painted | pending | at most 100 ms after the fake CLI emits it | our own target |
 | Crash-free sessions | pending | at least 99.5%; **watched in alpha, not a build gate**: a session is one app launch to quit, counted from the relay's crash reports (h#1252 shows the report path) against launches seen by the update feed | our own target (postmortem row 8) |
 | Package | 2,432 files and 647 MB (Windows, h#659); macOS never measured | at most 2,432 files and 647 MB, target 500 MB; `check-package` fails above | VS Code download under 200 MB ([requirements](https://code.visualstudio.com/docs/supporting/requirements)) |
 
-Honest note: no authoritative published Code - OSS startup, latency, memory or crash-rate numbers exist; the Microsoft pages only describe how to measure. So the only real baseline is the old app on the laptop.
+Honest note: no authoritative published Code - OSS startup, latency, memory or crash-rate numbers exist; the Microsoft pages only describe how to measure. So the only real baseline is the old app run through `perf-run.mjs` on the GitHub runners.
 
 ## 3. Per-step targets (S1 to S13)
 Every step also keeps: no file over 800 lines; typecheck and `check-names` clean; the step's checks from `requirements.md` pass; no new upstream edit beyond the shared cap (fewer than 20 across the whole build, R48).
@@ -122,6 +122,8 @@ Every step also keeps: no file over 800 lines; typecheck and `check-names` clean
 
 Sum ceiling for phases 5 to 7: 208.5 M (5: 1.5; 6: 4 small steps x 8 = 32, 6 mid x 15 = 90, 3 large x 25 = 75, so 197; 7: 10). If a step is on track to exceed its budget, stop and report; do not widen scope.
 
+Overall: the held-out feature's own 4 M tokens (section 5) are on top of that ceiling, so 208.5 M + 4 M = **212.5 M overall**.
+
 ## 5. Held-out feature
 R77 (settings import), spec in `requirements.md` line 464, rules in `held-out.md`. Builder packs are built by `rebuild/tools/pack.mjs` from requirements, inventory lines, frames and strings, with R77 and everything it owns removed (the 4 import commands, the setup-card import link in R3, the R15 count, the import frame and its strings); `node rebuild/tools/pack.mjs --self-test` fails on any leak. No pack generator existed before this phase; `pack.mjs` is new.
 
@@ -135,7 +137,7 @@ R77 (settings import), spec in `requirements.md` line 464, rules in `held-out.md
 - Per-folder rows in section 1 are `wc -l` raw lines (blanks and comments included); production TypeScript lines are also `wc -l`. `scorecard-count.mjs` gives the tests, skips, production size, over-800 count and the upstream count; cloc gives the code-line table.
 
 ## Pending
-- Old-app startup, key-to-paint, long-task, idle memory, 8-agent RSS, crash-free rate: need the old app running (laptop). **Phase 5 runtime part is not done.**
+- Old-app startup, key-to-paint, long-task, idle memory, 8-agent RSS, crash-free rate: need the old app run through `perf-run.mjs` on the GitHub runners. **Phase 5 runtime part is not done.**
 - `rebuild/tools/perf-run.mjs` is named in the method but is written in phase 6.
 - macOS package size (h#697 open).
 - Issue counts at the pin (only today's counted).
