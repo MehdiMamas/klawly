@@ -36,7 +36,6 @@ export const rules = {
     [/^claude\.worktrees\./, 'R49'], [/^claude\.maker\./, 'R35'],
     [/^klawly\.delegation\.workers|^klawly\.delegation\.workerProfile/, 'R55'], [/^klawly\.delegation\./, 'R26'],
     [/^klawly\.feedback\./, 'R60 R39'], [/^klawly\.sync\./, 'R40'],
-    [/^(claude\.composer\.longPasteCharacters|claude\.keybindings\.cursorLike)$/, 'R46'],
   ],
   // screen: matched on the name without the app- and app-light- prefix
   screen: [

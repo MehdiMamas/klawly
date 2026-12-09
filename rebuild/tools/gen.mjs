@@ -38,7 +38,7 @@ for (const c of set) {
   ruled('setting', c[0], `${c[0]} (default ${dflt}, ${resolveType(c[2], c[0])}, ${c[3]})`, ['R32']);
 }
 for (const k of [['claude.composer.longPasteCharacters', 'old key of claude.composer.longPasteChipChars, read once by the migration (claudeSettingsMigration.ts:24)'], ['claude.keybindings.cursorLike', 'old keybindings preset key, read once by the migration (claudeSettingsMigration.ts:28)']])
-  ruled('setting', k[0], `${k[0]} (${k[1]})`, ['R32']);
+  ruled('setting', 'migrated old key ' + k[0], `${k[0]} (${k[1]})`, ['R32']);
 
 // screens (420)
 for (const s of read('screens.txt').split('\n').filter(Boolean)) ruled('screen', s.replace(/^app-light-/, '').replace(/^app-/, ''), s, s.startsWith('app-light-') ? ['R2'] : ['R2']);
