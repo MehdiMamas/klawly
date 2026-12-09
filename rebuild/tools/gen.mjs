@@ -48,6 +48,8 @@ for (const s of read('screens.txt').split('\n').filter(Boolean)) ruled('screen',
 // commands: every registration site of the old code, read with the TypeScript checker (old-code.mjs, scan-ts.mjs)
 const cm = scan(PIN);
 for (const p of cm.problems) problems.push('scan: ' + p);
+console.log('upstream sites with an id that could not be resolved (not kept, listed in scan.json): ' + cm.upstreamUnresolved.length);
+for (const u of cm.upstreamUnresolved) if (/['"`](claude|klawly|agentsVoice|agents)[.]/.test(u.text)) problems.push('upstream site looks like ours: ' + u.where + ' ' + u.text);
 console.log(`scan: TypeScript ${cm.ts}, ${cm.files} files, ${cm.programFiles} in program, sites ${JSON.stringify(cm.forms)}, kept sites ${cm.sites.length}, command ids ${cm.ids.size}, settings ${cm.settings.size}, localized strings ${cm.strings.length}, problems ${cm.problems.length}, peak ${cm.rssMB} MB`);
 for (const id of [...cm.ids.keys()].sort()) ruled('control', id, 'command ' + id);
 // ids that earlier reviews found missing must be present
@@ -61,7 +63,7 @@ for (const k of dump) if (!cm.settings.has(k)) problems.push('setting in arch-se
 const own = /(claude|agentsVoice|klawly)/i;
 const byFile = new Map();
 for (const x of cm.strings) byFile.set(x.file, (byFile.get(x.file) ?? 0) + 1);
-const loc = [...byFile].filter(([p]) => !/test/i.test(p));
+const loc = [...byFile].filter(([p]) => !/\/test\/|\.test\.ts$/.test(p));
 if (loc.length < 250) problems.push('text lines: only ' + loc.length);
 for (const [p, n] of loc) ruled('text', p, `${p} (${n} localized strings)`);
 

@@ -63,6 +63,7 @@ export const rules = {
   ],
   // text: matched on the source path of a file with localized strings
   text: [
+    [/claudeTestSessionCommand/, 'R15'],
     [/claudeAgentsSidebar/, 'R25'], [/claudeViewRegistration|claudeViews.ts/, 'R14'],
     [/agentsVoice/, 'R18'], [/claudeVoice|claudeComposerVoice/, 'R18'],
     [/claudeAutoCostGuard|claudeDelegateCostWatcher/, 'R30 R26'], [/claudeAutoReviewRounds/, 'R22'],
