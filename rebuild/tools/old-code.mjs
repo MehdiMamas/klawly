@@ -32,5 +32,5 @@ export function scan(pin) {
 	const out = path.join(root, 'scan.json');
 	execFileSync(process.execPath, ['--max-old-space-size=8192', fileURLToPath(new URL('./scan-ts.mjs', import.meta.url)), root, tsPath, out], { stdio: 'inherit', timeout: 600000 });
 	const r = JSON.parse(fs.readFileSync(out, 'utf8'));
-	return { ...r, ids: new Map(r.ids), settings: new Map(r.settings) };
+	return { ...r, path: out, ids: new Map(r.ids), settings: new Map(r.settings) };
 }
