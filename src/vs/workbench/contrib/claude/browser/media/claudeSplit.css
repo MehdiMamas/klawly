@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-/* Split into Pull Requests group editor (issue 970, DL-106): one column per pull request. */
+/* Split into Pull Requests group editor (issue 970, DL-124): one column per pull request. */
 .claude-split {
 	display: flex;
 	flex-direction: column;

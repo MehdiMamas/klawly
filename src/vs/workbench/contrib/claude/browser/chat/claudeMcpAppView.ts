@@ -204,7 +204,7 @@ export class ClaudeMcpAppView extends Disposable implements ClaudeMcpAppMount {
 		};
 	}
 
-	/** DL-102: fullscreen covers the window and picture-in-picture floats in its corner; Esc and Exit go back inline. */
+	/** DL-122: fullscreen covers the window and picture-in-picture floats in its corner; Esc and Exit go back inline. */
 	private setDisplayMode(mode: McpApps.McpUiDisplayMode): McpApps.McpUiDisplayMode {
 		this._mode = mode;
 		this._element.classList.toggle('is-fullscreen', mode === 'fullscreen');

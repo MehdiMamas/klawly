@@ -166,7 +166,7 @@ export function registerClaudeGitActions(): void {
 				notifications.info(localize('claudeNothingToSplitHere', "There are no uncommitted changes to split into pull requests."));
 				return;
 			}
-			// DL-106: the groups are confirmed here, in a group editor, before Claude creates anything.
+			// DL-124: the groups are confirmed here, in a group editor, before Claude creates anything.
 			await openClaudeSplit(editors, patch, async plan => {
 				await views.openView(CLAUDE_AGENT_VIEW_ID, true);
 				await actions.run({

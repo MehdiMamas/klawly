@@ -278,9 +278,9 @@ Each is given / when / then, with class, canvas frame, build step and check. The
 ### R27 (behaviour)
 - Given: a window owns processes
 - When: the window closes, reloads or updates
-- Then: a window owns its processes: they are gone 5 s after close and survive a reload (kill-on-close job object on Windows, scope on Linux, process-tree tracking on macOS), VS Code persistent terminal sessions are off, and the window lists what runs in it (the old app left orphan processes and many terminal windows)
-- Frame: architecture/arch-sw-i-process-lifetime
-- Check: per-OS job: start dev server, detached child and agent command, close, count alive at +5 s
+- Then: a window owns its processes: closing or crashing a window kills its whole process tree within 5 s; a reload or an update restart keeps it. A per-user process host (a small separate process, like the existing pty host) owns every window's processes: a Job Object per window on Windows, a systemd user scope per window on Linux and a tracked process tree on macOS. Windows register with it and send heartbeats. On a close, or when heartbeats are lost (a crash), it kills that window's tree. Before a reload or an update restart the window sends "keep", which gives a 60 s grace period for the same window id to re-register; after that the tree is killed. The process host survives an update restart and the new version adopts it. VS Code persistent terminal sessions are off, and the window lists what runs in it (the old app left orphan processes and many terminal windows)
+- Frame: architecture/arch-v8-process-owner
+- Check: per-OS job: start dev server, detached child and agent command; close and kill the window process, count alive at +5 s (expect 0); reload and update restart, count alive (expect all); 'keep' then no re-register, count alive at +60 s (expect 0)
 
 ### R49 (behaviour)
 - Given: an agent starts work in its own worktree
@@ -533,7 +533,7 @@ Each is given / when / then, with class, canvas frame, build step and check. The
 ### R41 (signing)
 - Given: a macOS build is made
 - When: package.yml runs with mac-signing auto
-- Then: a Developer ID identity and the notary profile are used when present, otherwise ad-hoc; Windows is unsigned and Linux is a tar.gz; the old gaps are recorded, not hidden
+- Then: macOS is signed with a Developer ID identity and notarized with the notary profile when present, otherwise ad-hoc; Windows is unsigned and Linux ships as a tar.gz; the old gaps are recorded, not hidden
 - Frame: architecture/arch-installers
 - Check: signing-mode selection test and a codesign or file check per OS artifact
 
@@ -565,7 +565,7 @@ Each is given / when / then, with class, canvas frame, build step and check. The
 - Frame: decisions/pm2-engineering
 - Check: CI job: a PR that fixes a bug must add or change a test file, or the check fails
 
-## S13 Cross-cutting: logging, seeds, migration, process ownership
+## S13 Cross-cutting: logging, seeds, migration
 
 ### R45 (logging)
 - Given: the app runs in production

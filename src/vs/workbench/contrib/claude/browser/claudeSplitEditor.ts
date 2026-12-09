@@ -26,7 +26,7 @@ const HUNK_MIME = 'application/x-klawly-split-hunk';
 const FILE_MIME = 'application/x-klawly-split-file';
 
 /**
- * The group editor for Split into Pull Requests (issue 970, DL-106). It holds
+ * The group editor for Split into Pull Requests (issue 970, DL-124). It holds
  * the uncommitted diff cut into groups; the plan lives here, so the tab keeps
  * the user's edits while it is open.
  */
@@ -137,7 +137,7 @@ export class ClaudeSplitEditor extends EditorPane {
 		this._continue = append(footer, $('button.claude-split-button.primary')) as HTMLButtonElement;
 		this._continue.textContent = localize('claudeSplitContinue', "Continue with Claude");
 		this._register(addDisposableListener(this._continue, EventType.CLICK, () => void this._split?.continueWithClaude()));
-		// DL-65, DL-106: when Klawly can make the branches itself (issue 971) that is the primary action; it asks first and pushes nothing.
+		// DL-65, DL-124: when Klawly can make the branches itself (issue 971) that is the primary action; it asks first and pushes nothing.
 		// DL-108: stacking is a choice made next to the button it changes.
 		this._stack = append(footer, $('label.claude-split-stack'));
 		this._stackBox = append(this._stack, $('input')) as HTMLInputElement;

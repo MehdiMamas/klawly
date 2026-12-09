@@ -3172,7 +3172,7 @@ a.k-quickinput-row:hover { text-decoration: none; }
 	line-height: 16px;
 	text-align: center;
 }
-/* Unread hand-offs: an outlined count in the group header, a dot and a bold title on the row (DL-121). */
+/* Unread hand-offs: an outlined count in the group header, a dot and a bold title on the row (DL-126). */
 .k-agents-section-badge.is-unread {
 	background: transparent;
 	color: var(--k-brand);
